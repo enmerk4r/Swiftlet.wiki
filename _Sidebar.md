@@ -4,4 +4,4 @@
 - POST, PUT and PATCH
 
 ### Security
-- IP Blacklisting
+- [IP Blacklisting](https://github.com/enmerk4r/Swiftlet/wiki/IP-Blacklisting)
