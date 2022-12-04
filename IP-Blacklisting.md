@@ -1,0 +1,3 @@
+Swiftlet can be configured to block calls to certain IP ranges. This is useful in situations, where you are running Swiftlet in a cloud compute environment and you want to prevent the plugin from making calls to certain hosts on your internal network for security reasons. All you have to do is create an environment variable named `BLOCKED_SUBNETS` and set it to a semicolon-separated list of [CIDR blocks](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_blocks).
+
+Here is an example of a valid `BLOCKED_SUBNETS` value: `192.168.0.0/24;192.168.128.0/17`
