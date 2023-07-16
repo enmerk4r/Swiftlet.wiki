@@ -1,5 +1,3 @@
-## Deploying to Yak
-
 ### Building the package
 1. Create a new folder in the `\Yak` directory following the existing naming convention (for instance, `dist-0.1.9`).
 2. Copy the dlls that need to be distributed to the folder you just created.
