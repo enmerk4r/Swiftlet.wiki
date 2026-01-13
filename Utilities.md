@@ -477,6 +477,7 @@ URL-encodes a string for safe use in URLs.
 Generates a unique identifier (UUID v4).
 
 **Component Name:** `Generate GUID`
+
 **Abbreviation:** `GUID`
 
 | Input | Type | Description |
@@ -492,6 +493,7 @@ Generates a unique identifier (UUID v4).
 Splits text by line breaks.
 
 **Component Name:** `Split Text Into Lines`
+
 **Abbreviation:** `SPLIT`
 
 | Input | Type | Description |
@@ -507,6 +509,7 @@ Splits text by line breaks.
 Replaces empty branches in a data tree with null or a default value.
 
 **Component Name:** `Replace Empty Branches`
+
 **Abbreviation:** `REB`
 
 | Input | Type | Description |
