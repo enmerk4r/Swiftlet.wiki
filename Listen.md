@@ -15,8 +15,8 @@ Swiftlet provides server-side capabilities that let you:
 
 A simple HTTP listener that outputs request information without holding the connection open.
 
-**Component Name:** HTTP Listener
-**Abbreviation:** HL
+**Component Name:** `HTTP Listener`
+**Abbreviation:** `HL`
 
 ### Inputs
 
@@ -47,8 +47,8 @@ A simple HTTP listener that outputs request information without holding the conn
 
 Listens for HTTP requests and outputs contexts that can be responded to.
 
-**Component Name:** Server Input
-**Abbreviation:** SI
+**Component Name:** `Server Input`
+**Abbreviation:** `SI`
 
 ### Inputs
 
@@ -97,8 +97,8 @@ Each output provides a **Listener Request** that must be passed to Server Respon
 
 Sends an HTTP response and closes the connection.
 
-**Component Name:** Server Response
-**Abbreviation:** SR
+**Component Name:** `Server Response`
+**Abbreviation:** `SR`
 
 ### Inputs
 
@@ -131,8 +131,8 @@ Sends an HTTP response and closes the connection.
 
 Extracts data from a Listener Request context.
 
-**Component Name:** Deconstruct Request
-**Abbreviation:** DReq
+**Component Name:** `Deconstruct Request`
+**Abbreviation:** `DReq`
 
 ### Inputs
 
@@ -168,8 +168,8 @@ Extracts data from a Listener Request context.
 
 Connects to a WebSocket server and enables bidirectional messaging.
 
-**Component Name:** WebSocket Client
-**Abbreviation:** WS Client
+**Component Name:** `WebSocket Client`
+**Abbreviation:** `WS Client`
 
 ### Inputs
 
@@ -205,8 +205,8 @@ Connects to a WebSocket server and enables bidirectional messaging.
 
 Accepts WebSocket connections from clients.
 
-**Component Name:** WebSocket Server
-**Abbreviation:** WS Server
+**Component Name:** `WebSocket Server`
+**Abbreviation:** `WS Server`
 
 ### Inputs
 
@@ -237,8 +237,8 @@ Accepts WebSocket connections from clients.
 
 Sends a message through an open WebSocket connection.
 
-**Component Name:** WebSocket Send
-**Abbreviation:** WS Send
+**Component Name:** `WebSocket Send`
+**Abbreviation:** `WS Send`
 
 ### Inputs
 
@@ -285,8 +285,8 @@ Sends a message through an open WebSocket connection.
 
 Listens for UDP datagrams on a specified port.
 
-**Component Name:** UDP Listener
-**Abbreviation:** UDP-L
+**Component Name:** `UDP Listener`
+**Abbreviation:** `UDP-L`
 
 ### Inputs
 

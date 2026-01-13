@@ -19,8 +19,8 @@ Swiftlet uses Newtonsoft.Json internally and exposes JSON as three main types:
 
 Parses a JSON-formatted string into a queryable JToken.
 
-**Component Name:** Parse JSON String
-**Abbreviation:** PJS
+**Component Name:** `Parse JSON String`
+**Abbreviation:** `PJS`
 
 ### Inputs
 
@@ -54,8 +54,8 @@ If the input string is not valid JSON, the component displays an error message.
 
 Extracts all keys and values from a JSON object.
 
-**Component Name:** Read JSON Object
-**Abbreviation:** RJO
+**Component Name:** `Read JSON Object`
+**Abbreviation:** `RJO`
 
 ### Inputs
 
@@ -94,8 +94,8 @@ Input: {"name": "John", "age": 30, "active": true}
 
 Expands a JSON array into a list of individual tokens.
 
-**Component Name:** Read JSON Array
-**Abbreviation:** RJA
+**Component Name:** `Read JSON Array`
+**Abbreviation:** `RJA`
 
 ### Inputs
 
@@ -129,8 +129,8 @@ You can then process each array element individually using Grasshopper's data tr
 
 Converts a JSON primitive value to Grasshopper types.
 
-**Component Name:** Read JSON Value
-**Abbreviation:** RJV
+**Component Name:** `Read JSON Value`
+**Abbreviation:** `RJV`
 
 ### Inputs
 
@@ -175,8 +175,8 @@ Input: 42
 
 Retrieves a specific value from a JSON object by key name.
 
-**Component Name:** Get JSON Object Key
-**Abbreviation:** GJOK
+**Component Name:** `Get JSON Object Key`
+**Abbreviation:** `GJOK`
 
 ### Inputs
 
@@ -221,8 +221,8 @@ Chain multiple Get JSON Object Key components to access nested properties:
 
 Converts any JSON token back to a formatted string.
 
-**Component Name:** Stringify JSON Token
-**Abbreviation:** SJT
+**Component Name:** `Stringify JSON Token`
+**Abbreviation:** `SJT`
 
 ### Inputs
 
@@ -258,8 +258,8 @@ Use this to:
 
 Prettifies a JSON string with proper indentation (without parsing to JToken first).
 
-**Component Name:** Format JSON String
-**Abbreviation:** FJS
+**Component Name:** `Format JSON String`
+**Abbreviation:** `FJS`
 
 ### Inputs
 
@@ -292,8 +292,8 @@ Input: '{"name":"John","age":30}'
 
 Sorts a list of mixed JSON tokens into separate lists by type.
 
-**Component Name:** Separate JSON Tokens
-**Abbreviation:** SJT
+**Component Name:** `Separate JSON Tokens`
+**Abbreviation:** `SJT`
 
 ### Inputs
 

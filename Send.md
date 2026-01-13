@@ -6,8 +6,8 @@ Components for sending HTTP requests and handling responses.
 
 Sends an HTTP GET request to retrieve data from a URL.
 
-**Component Name:** GET Request
-**Abbreviation:** GET
+**Component Name:** `GET Request`
+**Abbreviation:** `GET`
 
 ### Inputs
 
@@ -43,8 +43,8 @@ Sends an HTTP GET request to retrieve data from a URL.
 
 Sends an HTTP POST request to create or submit data.
 
-**Component Name:** POST Request
-**Abbreviation:** POST
+**Component Name:** `POST Request`
+**Abbreviation:** `POST`
 
 ### Inputs
 
@@ -79,8 +79,8 @@ Sends an HTTP POST request to create or submit data.
 
 Sends an HTTP PUT request to update/replace a resource.
 
-**Component Name:** PUT Request
-**Abbreviation:** PUT
+**Component Name:** `PUT Request`
+**Abbreviation:** `PUT`
 
 ### Inputs
 
@@ -105,8 +105,8 @@ Sends an HTTP PUT request to update/replace a resource.
 
 Sends an HTTP DELETE request to remove a resource.
 
-**Component Name:** DELETE Request
-**Abbreviation:** DEL
+**Component Name:** `DELETE Request`
+**Abbreviation:** `DEL`
 
 ### Inputs
 
@@ -140,8 +140,8 @@ Sends an HTTP DELETE request to remove a resource.
 
 Sends an HTTP PATCH request to partially update a resource.
 
-**Component Name:** PATCH Request
-**Abbreviation:** PATCH
+**Component Name:** `PATCH Request`
+**Abbreviation:** `PATCH`
 
 ### Inputs
 
@@ -166,8 +166,8 @@ Sends an HTTP PATCH request to partially update a resource.
 
 A flexible component that supports all HTTP methods including HEAD, TRACE, CONNECT, and OPTIONS.
 
-**Component Name:** HTTP Request
-**Abbreviation:** REQ
+**Component Name:** `HTTP Request`
+**Abbreviation:** `REQ`
 
 ### Inputs
 
@@ -216,8 +216,8 @@ A flexible component that supports all HTTP methods including HEAD, TRACE, CONNE
 
 Sends data as a UDP datagram (for real-time, connectionless communication).
 
-**Component Name:** UDP Stream
-**Abbreviation:** UDP
+**Component Name:** `UDP Stream`
+**Abbreviation:** `UDP`
 
 ### Inputs
 
@@ -246,8 +246,8 @@ Sends data as a UDP datagram (for real-time, connectionless communication).
 
 Adds a delay between requests to respect API rate limits.
 
-**Component Name:** Throttle
-**Abbreviation:** THRTL
+**Component Name:** `Throttle`
+**Abbreviation:** `THRTL`
 
 ### Inputs
 
@@ -280,8 +280,8 @@ Components for extracting data from responses and request primitives.
 
 Extracts all data from an HTTP response.
 
-**Component Name:** Deconstruct Response
-**Abbreviation:** DR
+**Component Name:** `Deconstruct Response`
+**Abbreviation:** `DR`
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -303,8 +303,8 @@ Extracts all data from an HTTP response.
 
 Breaks a URL into its components.
 
-**Component Name:** Deconstruct URL
-**Abbreviation:** DURL
+**Component Name:** `Deconstruct URL`
+**Abbreviation:** `DURL`
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -324,8 +324,8 @@ Breaks a URL into its components.
 
 Extracts key and value from an HTTP header.
 
-**Component Name:** Deconstruct Http Header
-**Abbreviation:** DHH
+**Component Name:** `Deconstruct Http Header`
+**Abbreviation:** `DHH`
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -342,8 +342,8 @@ Extracts key and value from an HTTP header.
 
 Extracts key and value from a query parameter.
 
-**Component Name:** Deconstruct Query Param
-**Abbreviation:** DQP
+**Component Name:** `Deconstruct Query Param`
+**Abbreviation:** `DQP`
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -360,8 +360,8 @@ Extracts key and value from a query parameter.
 
 Extracts content from a request body.
 
-**Component Name:** Deconstruct Body
-**Abbreviation:** DB
+**Component Name:** `Deconstruct Body`
+**Abbreviation:** `DB`
 
 **Inputs:**
 | Input | Abbr | Type | Description |
