@@ -25,6 +25,7 @@ The Model Context Protocol (MCP) is an open standard for connecting AI models to
 Creates a parameter definition for an MCP tool.
 
 **Component Name:** `Define Tool Parameter`
+
 **Abbreviation:** `Param`
 
 ### Inputs
@@ -69,6 +70,7 @@ Creates a parameter definition for an MCP tool.
 Creates a tool definition from a name, description, and parameters.
 
 **Component Name:** `Define Tool`
+
 **Abbreviation:** `Tool`
 
 ### Inputs
@@ -109,6 +111,7 @@ Creates a tool definition from a name, description, and parameters.
 The main component that runs the MCP server and routes tool calls to outputs.
 
 **Component Name:** `MCP Server`
+
 **Abbreviation:** `MCP`
 
 ### Inputs
@@ -150,6 +153,7 @@ The MCP server listens at: `http://localhost:{port}/mcp/`
 Extracts information from an MCP tool call request.
 
 **Component Name:** `Deconstruct Tool Call`
+
 **Abbreviation:** `DTC`
 
 ### Inputs
@@ -183,6 +187,7 @@ Use JSON components to extract argument values:
 Sends a response back to the AI client.
 
 **Component Name:** `MCP Tool Response`
+
 **Abbreviation:** `MCPResp`
 
 ### Inputs

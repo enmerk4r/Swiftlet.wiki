@@ -9,6 +9,7 @@ Utility components for data conversion, encoding, file operations, and more.
 Converts text to a byte array using UTF-8 encoding.
 
 **Component Name:** `Text To Byte Array`
+
 **Abbreviation:** `T2BA`
 
 | Input | Type | Description |
@@ -24,6 +25,7 @@ Converts text to a byte array using UTF-8 encoding.
 Converts a byte array to text using UTF-8 decoding.
 
 **Component Name:** `Byte Array To Text`
+
 **Abbreviation:** `BA2T`
 
 | Input | Type | Description |
@@ -39,6 +41,7 @@ Converts a byte array to text using UTF-8 decoding.
 Converts a byte array to a list of integers (0-255).
 
 **Component Name:** `Byte Array To List`
+
 **Abbreviation:** `BA2L`
 
 | Input | Type | Description |
@@ -54,6 +57,7 @@ Converts a byte array to a list of integers (0-255).
 Converts a list of integers to a byte array.
 
 **Component Name:** `List To Byte Array`
+
 **Abbreviation:** `L2BA`
 
 | Input | Type | Description |
@@ -73,6 +77,7 @@ Converts a list of integers to a byte array.
 Encodes text as a Base64 string.
 
 **Component Name:** `Text To Base64`
+
 **Abbreviation:** `T2B64`
 
 | Input | Type | Description |
@@ -88,6 +93,7 @@ Encodes text as a Base64 string.
 Decodes a Base64 string to text.
 
 **Component Name:** `Base64 To Text`
+
 **Abbreviation:** `B64T`
 
 | Input | Type | Description |
@@ -103,6 +109,7 @@ Decodes a Base64 string to text.
 Encodes binary data as a Base64 string.
 
 **Component Name:** `Byte Array To Base64`
+
 **Abbreviation:** `BA2B64`
 
 | Input | Type | Description |
@@ -118,6 +125,7 @@ Encodes binary data as a Base64 string.
 Decodes a Base64 string to binary data.
 
 **Component Name:** `Base64 To Byte Array`
+
 **Abbreviation:** `B642BA`
 
 | Input | Type | Description |
@@ -143,6 +151,7 @@ Decodes a Base64 string to binary data.
 Reads a file into a byte array.
 
 **Component Name:** `File To Byte Array`
+
 **Abbreviation:** `F2BA`
 
 | Input | Type | Description |
@@ -158,6 +167,7 @@ Reads a file into a byte array.
 Writes a byte array to a file.
 
 **Component Name:** `Byte Array To File`
+
 **Abbreviation:** `BA2F`
 
 | Input | Type | Description |
@@ -175,6 +185,7 @@ Writes a byte array to a file.
 Saves text to a file.
 
 **Component Name:** `Save Text`
+
 **Abbreviation:** `ST`
 
 | Input | Type | Description |
@@ -192,6 +203,7 @@ Saves text to a file.
 Downloads response data directly to a file (useful for binary files).
 
 **Component Name:** `Save Web Response`
+
 **Abbreviation:** `SWR`
 
 | Input | Type | Description |
@@ -221,6 +233,7 @@ Downloads response data directly to a file (useful for binary files).
 Compresses a byte array using GZIP.
 
 **Component Name:** `Compress Data`
+
 **Abbreviation:** `GZIP`
 
 | Input | Type | Description |
@@ -236,6 +249,7 @@ Compresses a byte array using GZIP.
 Decompresses GZIP data.
 
 **Component Name:** `Decompress Data`
+
 **Abbreviation:** `UNGZIP`
 
 | Input | Type | Description |
@@ -261,6 +275,7 @@ Decompresses GZIP data.
 Creates a CSV line from a list of values.
 
 **Component Name:** `Create CSV Line`
+
 **Abbreviation:** `CCSV`
 
 | Input | Type | Description |
@@ -277,6 +292,7 @@ Creates a CSV line from a list of values.
 Parses a CSV line into individual values.
 
 **Component Name:** `Read CSV Line`
+
 **Abbreviation:** `RCSV`
 
 | Input | Type | Description |
@@ -293,6 +309,7 @@ Parses a CSV line into individual values.
 Saves data to a CSV file (includes header row support).
 
 **Component Name:** `Save CSV`
+
 **Abbreviation:** `SCSV`
 
 | Input | Type | Description |
@@ -316,6 +333,7 @@ Saves data to a CSV file (includes header row support).
 Creates a QR code image from text.
 
 **Component Name:** `Generate QR Code`
+
 **Abbreviation:** `QR`
 
 | Input | Type | Description |
@@ -346,6 +364,7 @@ Creates a QR code image from text.
 Converts a bitmap to a PNG byte array.
 
 **Component Name:** `Bitmap To Byte Array`
+
 **Abbreviation:** `BMP2BA`
 
 | Input | Type | Description |
@@ -361,6 +380,7 @@ Converts a bitmap to a PNG byte array.
 Converts image bytes to a bitmap.
 
 **Component Name:** `Byte Array To Bitmap`
+
 **Abbreviation:** `BA2BMP`
 
 | Input | Type | Description |
@@ -376,6 +396,7 @@ Converts image bytes to a bitmap.
 Converts a bitmap to a colored mesh for 3D visualization.
 
 **Component Name:** `Bitmap To Mesh`
+
 **Abbreviation:** `BMP2M`
 
 | Input | Type | Description |
@@ -398,6 +419,7 @@ Converts a bitmap to a colored mesh for 3D visualization.
 Converts a Grasshopper color to a hex string.
 
 **Component Name:** `Color To Hex`
+
 **Abbreviation:** `C2H`
 
 | Input | Type | Description |
@@ -413,6 +435,7 @@ Converts a Grasshopper color to a hex string.
 Converts a hex string to a Grasshopper color.
 
 **Component Name:** `Hex To Color`
+
 **Abbreviation:** `H2C`
 
 | Input | Type | Description |
@@ -432,6 +455,7 @@ Converts a hex string to a Grasshopper color.
 URL-encodes a string for safe use in URLs.
 
 **Component Name:** `URL Encode`
+
 **Abbreviation:** `UENC`
 
 | Input | Type | Description |

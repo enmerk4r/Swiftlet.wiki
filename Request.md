@@ -7,6 +7,7 @@ Components for building HTTP request URLs, headers, query parameters, and body c
 Constructs a URL from its individual components.
 
 **Component Name:** `Create URL`
+
 **Abbreviation:** `CURL`
 
 ### Inputs
@@ -40,6 +41,7 @@ Constructs a URL from its individual components.
 Creates a URL query parameter (key-value pair).
 
 **Component Name:** `Create Query Param`
+
 **Abbreviation:** `CQP`
 
 ### Inputs
@@ -76,6 +78,7 @@ Results in: `https://api.example.com/items?page=1&limit=10`
 Creates a custom HTTP header.
 
 **Component Name:** `Create Http Header`
+
 **Abbreviation:** `CH`
 
 ### Inputs
@@ -105,6 +108,7 @@ Creates a custom HTTP header.
 Creates a request body from text content with support for common MIME types.
 
 **Component Name:** `Create Text Body`
+
 **Abbreviation:** `CTB`
 
 ### Inputs
@@ -153,6 +157,7 @@ The component displays the current content type in its message bubble.
 Creates a request body with a custom Content-Type header (for non-standard MIME types).
 
 **Component Name:** `Create Text Body Custom`
+
 **Abbreviation:** `CTBC`
 
 ### Inputs
@@ -183,6 +188,7 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 Creates a request body from binary data.
 
 **Component Name:** `Create Byte Array Body`
+
 **Abbreviation:** `CBAB`
 
 ### Inputs
@@ -213,6 +219,7 @@ Creates a request body from binary data.
 Creates a request body by reading binary content directly from a file.
 
 **Component Name:** `Create Byte Array Body from File`
+
 **Abbreviation:** `BABFF`
 
 ### Inputs
@@ -242,6 +249,7 @@ Creates a request body by reading binary content directly from a file.
 Creates a multipart/form-data request body for file uploads and form submissions.
 
 **Component Name:** `Create Multipart Form Body`
+
 **Abbreviation:** `CMFB`
 
 ### Inputs
@@ -270,6 +278,7 @@ Creates a multipart/form-data request body for file uploads and form submissions
 Creates a text field for multipart forms.
 
 **Component Name:** `Create Multipart Field Text`
+
 **Abbreviation:** `CMFT`
 
 ### Inputs
@@ -293,6 +302,7 @@ Creates a text field for multipart forms.
 Creates a binary field for multipart forms (for file uploads).
 
 **Component Name:** `Create Multipart Field Bytes`
+
 **Abbreviation:** `CMFBy`
 
 ### Inputs
@@ -335,6 +345,7 @@ Swiftlet provides components to construct JSON payloads programmatically.
 Converts a Grasshopper value into a JSON value.
 
 **Component Name:** `Create JSON Value`
+
 **Abbreviation:** `CJV`
 
 **Inputs:**
@@ -359,6 +370,7 @@ Converts a Grasshopper value into a JSON value.
 Creates a JSON object from key-value pairs.
 
 **Component Name:** `Create JSON Object`
+
 **Abbreviation:** `CJO`
 
 **Inputs:**
@@ -377,6 +389,7 @@ Creates a JSON object from key-value pairs.
 Creates a JSON array from a list of tokens.
 
 **Component Name:** `Create JSON Array`
+
 **Abbreviation:** `CJA`
 
 **Inputs:**
@@ -394,6 +407,7 @@ Creates a JSON array from a list of tokens.
 Adds or updates a key in a JSON object.
 
 **Component Name:** `Set JSON Key`
+
 **Abbreviation:** `SJK`
 
 **Inputs:**
@@ -413,6 +427,7 @@ Adds or updates a key in a JSON object.
 Removes a key from a JSON object.
 
 **Component Name:** `Remove JSON Key`
+
 **Abbreviation:** `RJK`
 
 **Inputs:**

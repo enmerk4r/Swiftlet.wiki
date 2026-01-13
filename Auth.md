@@ -7,6 +7,7 @@ Swiftlet provides components for creating authentication headers that work with 
 Creates an `Authorization` header for HTTP Basic Authentication.
 
 **Component Name:** `Basic Auth`
+
 **Abbreviation:** `BASIC`
 
 ### Inputs
@@ -45,6 +46,7 @@ Basic Auth transmits credentials in an easily reversible format. Always use HTTP
 Creates an `Authorization` header for Bearer Token authentication (commonly used with OAuth 2.0 and JWT tokens).
 
 **Component Name:** `Bearer Token Auth`
+
 **Abbreviation:** `BEARER`
 
 ### Inputs
@@ -76,6 +78,7 @@ Creates an `Authorization: Bearer {token}` header. This is the standard format f
 Creates both an HTTP Header and a Query Parameter for API key authentication. Most APIs require one or the other (not both).
 
 **Component Name:** `API Key`
+
 **Abbreviation:** `API`
 
 ### Inputs
@@ -123,6 +126,7 @@ Use whichever output matches your API's requirements.
 Initiates an OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exchange). Opens the user's browser for authentication and receives the callback.
 
 **Component Name:** `OAuth Authorize`
+
 **Abbreviation:** `OAuth`
 
 ### Inputs
@@ -184,6 +188,7 @@ Initiates an OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exc
 Exchanges an OAuth 2.0 authorization code for access and refresh tokens. Also supports refreshing tokens when they expire.
 
 **Component Name:** `OAuth Token`
+
 **Abbreviation:** `Token`
 
 ### Inputs

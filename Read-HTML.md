@@ -13,6 +13,7 @@ Swiftlet uses HtmlAgilityPack internally to parse HTML. The main data type is `H
 Parses an HTML string into a queryable document.
 
 **Component Name:** `Read HTML`
+
 **Abbreviation:** `HTML`
 
 ### Inputs
@@ -47,6 +48,7 @@ Parses an HTML string into a queryable document.
 Finds a single element by its `id` attribute.
 
 **Component Name:** `Get Element By ID`
+
 **Abbreviation:** `BYID`
 
 ### Inputs
@@ -83,6 +85,7 @@ Finds a single element by its `id` attribute.
 Finds all elements with a specific CSS class.
 
 **Component Name:** `Get Elements By Class Name`
+
 **Abbreviation:** `BYCLASS`
 
 ### Inputs
@@ -125,6 +128,7 @@ Finds all elements with a specific CSS class.
 Finds all elements with a specific HTML tag.
 
 **Component Name:** `Get Elements By Tag Name`
+
 **Abbreviation:** `BYTAG`
 
 ### Inputs
@@ -164,6 +168,7 @@ Finds all elements with a specific HTML tag.
 Finds elements using an XPath expression (most powerful query method).
 
 **Component Name:** `Get Elements By XPath`
+
 **Abbreviation:** `BYXPATH`
 
 ### Inputs
@@ -207,6 +212,7 @@ Finds elements using an XPath expression (most powerful query method).
 Finds elements with a specific attribute value.
 
 **Component Name:** `Get Elements By Attribute Value`
+
 **Abbreviation:** `BYATTR`
 
 ### Inputs
@@ -241,6 +247,7 @@ Finds elements with a specific attribute value.
 Gets the value of a specific attribute from an element.
 
 **Component Name:** `Get Attribute Value`
+
 **Abbreviation:** `GATTR`
 
 ### Inputs
@@ -283,6 +290,7 @@ Gets the value of a specific attribute from an element.
 Gets the HTML content inside an element (not including the element's own tag).
 
 **Component Name:** `Get Inner HTML`
+
 **Abbreviation:** `INNER`
 
 ### Inputs
@@ -316,6 +324,7 @@ Gets the HTML content inside an element (not including the element's own tag).
 Gets all direct child nodes of an element.
 
 **Component Name:** `Get Node Children`
+
 **Abbreviation:** `CHILDREN`
 
 ### Inputs
@@ -337,6 +346,7 @@ Gets all direct child nodes of an element.
 Gets all attributes of an element as key-value pairs.
 
 **Component Name:** `Get Attributes`
+
 **Abbreviation:** `ATTRS`
 
 ### Inputs
@@ -372,6 +382,7 @@ Gets all attributes of an element as key-value pairs.
 Converts an HTML node back to an HTML string (outer HTML).
 
 **Component Name:** `Stringify HTML Node`
+
 **Abbreviation:** `SHTML`
 
 ### Inputs
