@@ -29,12 +29,7 @@ Constructs a URL from its individual components.
 
 ### Example
 
-```
-[Panel: "https"] ──→ Scheme ──┐
-[Panel: "api.example.com"] ──→ Host ────┤
-[Number: 443] ───────────────→ Port ────┼── [Create URL] ── "https://api.example.com:443/v1/users"
-[Panel: "/v1/users"] ────────→ Route ───┘
-```
+![](examples/2_create_url.png)
 
 ---
 
@@ -63,19 +58,7 @@ Creates a URL query parameter (key-value pair).
 
 ### Example
 
-```
-[Panel: "page"] ────→ Key ──┐
-[Panel: "1"] ───────→ Value ┼── [Create Query Param] ──┐
-                                                       │
-[Panel: "limit"] ───→ Key ──┐                          │
-[Panel: "10"] ──────→ Value ┼── [Create Query Param] ──┼── Params ── [GET Request]
-                                                       │
-URL: "https://api.example.com/items" ─────────────────────→ URL
-```
-
-Results in: `https://api.example.com/items?page=1&limit=10`
-
----
+![](examples/2_query_param.png)
 
 ## Create HTTP Header
 
@@ -102,10 +85,7 @@ Creates a custom HTTP header.
 
 ### Example
 
-```
-[Panel: "Accept"] ────────────→ Key ──┐
-[Panel: "application/json"] ──→ Value ┼── [Create HTTP Header] ── Headers ── [GET Request]
-```
+![](examples/2_header.png)
 
 ---
 
