@@ -155,19 +155,7 @@ Initiates an OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exc
 
 ### Example: Google OAuth
 
-```
-[Panel: "https://accounts.google.com/o/oauth2/v2/auth"] ─→ Auth URL
-[Panel: "your-client-id.apps.googleusercontent.com"] ────→ Client ID
-[Panel: "openid email profile"] ─────────────────────────→ Scopes
-[Number: 8888] ──────────────────────────────────────────→ Port
-[Button] ────────────────────────────────────────────────→ Authorize
-
-[OAuth Authorize]
-    │
-    ├── Code ──────────────→ [OAuth Token]
-    ├── Code Verifier ─────→ [OAuth Token]
-    └── Redirect URI ──────→ [OAuth Token]
-```
+![](examples/1_oauth_authorize.png)
 
 ### Notes
 
@@ -224,30 +212,11 @@ Exchanges an OAuth 2.0 authorization code for access and refresh tokens. Also su
 
 ### Example: Complete OAuth Flow
 
-```
-[OAuth Authorize]
-    │
-    ├── Code ─────────────→ Code
-    ├── Code Verifier ────→ Code Verifier
-    └── Redirect URI ─────→ Redirect URI
-
-[Panel: "https://oauth2.googleapis.com/token"] ─→ Token URL
-[Panel: "your-client-id"] ──────────────────────→ Client ID
-
-[OAuth Token]
-    │
-    └── Auth Header ──────→ Headers ── [GET Request] ── URL: "https://api.example.com/user"
-```
+![](examples/1_oauth_token.png)
 
 ### Refreshing Tokens
 
-When your access token expires, use the Refresh input:
-
-```
-[Button] ── Refresh ── [OAuth Token]
-```
-
-A notification bubble appears when Refresh is enabled to remind you to set it back to false after refreshing.
+When your access token expires, use the Refresh input. It is better to use a button param in Grasshopper, so that you don't accidentally keep refreshing the same token.
 
 ### Notes
 
