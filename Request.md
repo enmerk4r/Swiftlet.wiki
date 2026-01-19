@@ -137,27 +137,7 @@ This works in both interactive and headless (Rhino Compute) environments.
 
 ### Example: JSON Body
 
-```
-[Create JSON Object] ── Content ── [Create Text Body] ── Body ── [POST Request]
-                                          │
-                                    (auto-detects JSON)
-```
-
-### Example: XML Body
-
-```
-[Create XML Element] ── Content ── [Create Text Body] ── Body ── [POST Request]
-                                          │
-                                    (auto-detects XML)
-```
-
-### Example: Plain Text Body
-
-```
-[Panel: "Hello World"] ── Content ── [Create Text Body] ── Body ── [POST Request]
-                                             │
-                                       (right-click: Text)
-```
+![](examples/2_text_body_json.png)
 
 ---
 
@@ -184,21 +164,9 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 |--------|------|------|-------------|
 | Body | B | Request Body | The request body |
 
-### Example: GraphQL Request
-
-```
-[Panel: "application/graphql"] ── ContentType ──┐
-                                                │
-[Panel: "{ users { name } }"] ─── Content ──────┼── [Create Text Body Custom] ── Body
-```
-
 ### Example: Custom XML Content Type
 
-```
-[Panel: "application/soap+xml"] ── ContentType ──┐
-                                                 │
-[Create XML Element] ──────────── Content ───────┼── [Create Text Body Custom] ── Body
-```
+![](examples/2_custom_body_xml.png)
 
 ---
 
