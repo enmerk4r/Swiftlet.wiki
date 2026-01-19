@@ -23,6 +23,8 @@ Parses a JSON-formatted string into a queryable JToken.
 
 **Abbreviation:** `PJS`
 
+![Parse JSON String](component-images/4_parse_json_string.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -58,6 +60,8 @@ Extracts all keys and values from a JSON object.
 **Component Name:** `Read JSON Object`
 
 **Abbreviation:** `RJO`
+
+![Read JSON Object](component-images/4_read_json_object.png)
 
 ### Inputs
 
@@ -100,6 +104,8 @@ Expands a JSON array into a list of individual tokens.
 
 **Abbreviation:** `RJA`
 
+![Read JSON Array](component-images/4_read_json_array.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -135,6 +141,8 @@ Converts a JSON primitive value to Grasshopper types.
 **Component Name:** `Read JSON Value`
 
 **Abbreviation:** `RJV`
+
+![Read JSON Value](component-images/4_read_json_value.png)
 
 ### Inputs
 
@@ -183,6 +191,8 @@ Retrieves a specific value from a JSON object by key name.
 
 **Abbreviation:** `GJOK`
 
+![Get JSON Object Key](component-images/4_get_json_object_key.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -230,6 +240,8 @@ Converts any JSON token back to a formatted string.
 
 **Abbreviation:** `SJT`
 
+![Stringify JSON Token](component-images/4_stringify_json_token.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -268,6 +280,8 @@ Prettifies a JSON string with proper indentation (without parsing to JToken firs
 
 **Abbreviation:** `FJS`
 
+![Format JSON String](component-images/4_format_json_string.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -302,6 +316,8 @@ Sorts a list of mixed JSON tokens into separate lists by type.
 **Component Name:** `Separate JSON Tokens`
 
 **Abbreviation:** `SJT`
+
+![Separate JSON Tokens](component-images/4_separate_json_tokens.png)
 
 ### Inputs
 

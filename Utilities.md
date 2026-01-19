@@ -12,6 +12,8 @@ Converts text to a byte array using UTF-8 encoding.
 
 **Abbreviation:** `T2BA`
 
+![Text To Byte Array](component-images/7_text_to_byte_array.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Text | Text | Text to convert |
@@ -27,6 +29,8 @@ Converts a byte array to text using UTF-8 decoding.
 **Component Name:** `Byte Array To Text`
 
 **Abbreviation:** `BA2T`
+
+![Byte Array To Text](component-images/7_byte_array_to_text.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -44,6 +48,8 @@ Converts a byte array to a list of integers (0-255).
 
 **Abbreviation:** `BA2L`
 
+![Byte Array To List](component-images/7_byte_array_to_list.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Byte Array | Byte Array | Bytes to convert |
@@ -59,6 +65,8 @@ Converts a list of integers to a byte array.
 **Component Name:** `List To Byte Array`
 
 **Abbreviation:** `L2BA`
+
+![List To Byte Array](component-images/7_list_to_byte_array.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -80,6 +88,8 @@ Encodes text as a Base64 string.
 
 **Abbreviation:** `T2B64`
 
+![Text To Base64](component-images/7_text_to_base64.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Text | Text | Text to encode |
@@ -95,6 +105,8 @@ Decodes a Base64 string to text.
 **Component Name:** `Base64 To Text`
 
 **Abbreviation:** `B64T`
+
+![Base64 To Text](component-images/7_base64_to_text.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -112,6 +124,8 @@ Encodes binary data as a Base64 string.
 
 **Abbreviation:** `BA2B64`
 
+![Byte Array To Base64](component-images/7_byte_array_to_base64.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Byte Array | Byte Array | Bytes to encode |
@@ -127,6 +141,8 @@ Decodes a Base64 string to binary data.
 **Component Name:** `Base64 To Byte Array`
 
 **Abbreviation:** `B642BA`
+
+![Base64 To Byte Array](component-images/7_base64_to_byte_array.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -154,6 +170,8 @@ Reads a file into a byte array.
 
 **Abbreviation:** `F2BA`
 
+![File To Byte Array](component-images/7_file_to_byte_array.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Path | Text | Path to the file |
@@ -169,6 +187,8 @@ Writes a byte array to a file.
 **Component Name:** `Byte Array To File`
 
 **Abbreviation:** `BA2F`
+
+![Byte Array To File](component-images/7_byte_array_to_file.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -188,6 +208,8 @@ Saves text to a file.
 
 **Abbreviation:** `ST`
 
+![Save Text](component-images/7_save_text.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Path | Text | Output file path |
@@ -205,6 +227,8 @@ Downloads response data directly to a file (useful for binary files).
 **Component Name:** `Save Web Response`
 
 **Abbreviation:** `SWR`
+
+![Save Web Response](component-images/7_save_web_response.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -236,6 +260,8 @@ Compresses a byte array using GZIP.
 
 **Abbreviation:** `GZIP`
 
+![Compress Data](component-images/7_compress_data.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Data | Byte Array | Data to compress |
@@ -251,6 +277,8 @@ Decompresses GZIP data.
 **Component Name:** `Decompress Data`
 
 **Abbreviation:** `UNGZIP`
+
+![Decompress Data](component-images/7_decompress_data.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -278,6 +306,8 @@ Creates a CSV line from a list of values.
 
 **Abbreviation:** `CCSV`
 
+![Create CSV Line](component-images/7_create_csv_line.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Values | Text (List) | Values to join |
@@ -295,6 +325,8 @@ Parses a CSV line into individual values.
 
 **Abbreviation:** `RCSV`
 
+![Read CSV Line](component-images/7_read_csv_line.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Line | Text | CSV line to parse |
@@ -311,6 +343,8 @@ Saves data to a CSV file (includes header row support).
 **Component Name:** `Save CSV`
 
 **Abbreviation:** `SCSV`
+
+![Save CSV](component-images/7_save_csv.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -335,6 +369,8 @@ Creates a QR code image from text.
 **Component Name:** `Generate QR Code`
 
 **Abbreviation:** `QR`
+
+![Generate QR Code](component-images/7_generate_qr_code.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -367,6 +403,8 @@ Converts a bitmap to a PNG byte array.
 
 **Abbreviation:** `BMP2BA`
 
+![Bitmap To Byte Array](component-images/7_bitmap_to_byte_array.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Bitmap | Bitmap | Image to convert |
@@ -383,6 +421,8 @@ Converts image bytes to a bitmap.
 
 **Abbreviation:** `BA2BMP`
 
+![Byte Array To Bitmap](component-images/7_byte_array_to_bitmap.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Byte Array | Byte Array | Image data (PNG, JPEG, etc.) |
@@ -398,6 +438,8 @@ Converts a bitmap to a colored mesh for 3D visualization.
 **Component Name:** `Bitmap To Mesh`
 
 **Abbreviation:** `BMP2M`
+
+![Bitmap To Mesh](component-images/7_bitmap_to_mesh.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -422,6 +464,8 @@ Converts a Grasshopper color to a hex string.
 
 **Abbreviation:** `C2H`
 
+![Color To Hex](component-images/7_color_to_hex.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Color | Colour | Grasshopper color |
@@ -437,6 +481,8 @@ Converts a hex string to a Grasshopper color.
 **Component Name:** `Hex To Color`
 
 **Abbreviation:** `H2C`
+
+![Hex To Color](component-images/7_hex_to_color.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -457,6 +503,8 @@ URL-encodes a string for safe use in URLs.
 **Component Name:** `URL Encode`
 
 **Abbreviation:** `UENC`
+
+![URL Encode](component-images/7_url_encode.png)
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -480,6 +528,8 @@ Generates a unique identifier (UUID v4).
 
 **Abbreviation:** `GUID`
 
+![Generate GUID](component-images/7_generate_guid.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | (none) | | |
@@ -496,6 +546,8 @@ Splits text by line breaks.
 
 **Abbreviation:** `SPLIT`
 
+![Split Text Into Lines](component-images/7_split_text_into_lines.png)
+
 | Input | Type | Description |
 |-------|------|-------------|
 | Text | Text | Multi-line text |
@@ -511,6 +563,8 @@ Replaces empty branches in a data tree with null or a default value.
 **Component Name:** `Replace Empty Branches`
 
 **Abbreviation:** `REB`
+
+![Replace Empty Branches](component-images/7_replace_empty_branches.png)
 
 | Input | Type | Description |
 |-------|------|-------------|

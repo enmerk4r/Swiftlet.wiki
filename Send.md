@@ -10,6 +10,8 @@ Sends an HTTP GET request to retrieve data from a URL.
 
 **Abbreviation:** `GET`
 
+![GET Request](component-images/3_get_request.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -48,6 +50,8 @@ Sends an HTTP POST request to create or submit data.
 
 **Abbreviation:** `POST`
 
+![POST Request](component-images/3_post_request.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -85,6 +89,8 @@ Sends an HTTP PUT request to update/replace a resource.
 
 **Abbreviation:** `PUT`
 
+![PUT Request](component-images/3_put_request.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -111,6 +117,8 @@ Sends an HTTP DELETE request to remove a resource.
 **Component Name:** `DELETE Request`
 
 **Abbreviation:** `DEL`
+
+![DELETE Request](component-images/3_delete_request.png)
 
 ### Inputs
 
@@ -148,6 +156,8 @@ Sends an HTTP PATCH request to partially update a resource.
 
 **Abbreviation:** `PATCH`
 
+![PATCH Request](component-images/3_patch_request.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -174,6 +184,8 @@ A flexible component that supports all HTTP methods including HEAD, TRACE, CONNE
 **Component Name:** `HTTP Request`
 
 **Abbreviation:** `REQ`
+
+![HTTP Request](component-images/3_http_request.png)
 
 ### Inputs
 
@@ -226,6 +238,8 @@ Sends data as a UDP datagram (for real-time, connectionless communication).
 
 **Abbreviation:** `UDP`
 
+![UDP Stream](component-images/3_udp_stream.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -256,6 +270,8 @@ Adds a delay between requests to respect API rate limits.
 **Component Name:** `Throttle`
 
 **Abbreviation:** `THRTL`
+
+![Throttle](component-images/3_throttle.png)
 
 ### Inputs
 
@@ -292,6 +308,8 @@ Extracts all data from an HTTP response.
 
 **Abbreviation:** `DR`
 
+![Deconstruct Response](component-images/3_deconstruct_response.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -316,6 +334,8 @@ Breaks a URL into its components.
 
 **Abbreviation:** `DURL`
 
+![Deconstruct URL](component-images/3_deconstruct_url.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -338,6 +358,8 @@ Extracts key and value from an HTTP header.
 
 **Abbreviation:** `DHH`
 
+![Deconstruct Http Header](component-images/3_deconstruct_http_header.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -357,6 +379,8 @@ Extracts key and value from a query parameter.
 
 **Abbreviation:** `DQP`
 
+![Deconstruct Query Param](component-images/3_deconstruct_query_param.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -375,6 +399,8 @@ Extracts content from a request body.
 **Component Name:** `Deconstruct Body`
 
 **Abbreviation:** `DB`
+
+![Deconstruct Body](component-images/3_deconstruct_body.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -401,6 +427,8 @@ Downloads a file from a URL directly to disk using streaming.
 **Component Name:** `Download File`
 
 **Abbreviation:** `DL`
+
+![Download File](component-images/3_download_file.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -449,6 +477,8 @@ Uploads a file to a URL using streaming.
 
 **Abbreviation:** `UL`
 
+![Upload File](component-images/3_upload_file.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -494,6 +524,8 @@ Uploads a file as multipart/form-data with optional additional form fields.
 **Component Name:** `Upload File Multipart`
 
 **Abbreviation:** `ULMP`
+
+![Upload File Multipart](component-images/3_upload_file_multipart.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |

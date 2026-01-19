@@ -28,6 +28,8 @@ Creates a parameter definition for an MCP tool.
 
 **Abbreviation:** `Param`
 
+![Define Tool Parameter](component-images/9_define_tool_parameter.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -73,6 +75,8 @@ Creates a tool definition from a name, description, and parameters.
 
 **Abbreviation:** `Tool`
 
+![Define Tool](component-images/9_define_tool.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -113,6 +117,8 @@ The main component that runs the MCP server and routes tool calls to outputs.
 **Component Name:** `MCP Server`
 
 **Abbreviation:** `MCP`
+
+![MCP Server](component-images/9_mcp_server.png)
 
 ### Inputs
 
@@ -156,6 +162,8 @@ Extracts information from an MCP tool call request.
 
 **Abbreviation:** `DTC`
 
+![Deconstruct Tool Call](component-images/9_deconstruct_tool_call.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -189,6 +197,8 @@ Sends a response back to the AI client.
 **Component Name:** `MCP Tool Response`
 
 **Abbreviation:** `MCPResp`
+
+![MCP Tool Response](component-images/9_mcp_tool_response.png)
 
 ### Inputs
 

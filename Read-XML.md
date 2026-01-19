@@ -16,6 +16,8 @@ Parses an XML string into a queryable document.
 
 **Abbreviation:** `XML`
 
+![Parse XML](component-images/6_parse_xml.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -51,6 +53,8 @@ Finds all elements with a specific XML tag name.
 **Component Name:** `Get XML Elements By Tag`
 
 **Abbreviation:** `BYTAG`
+
+![Get XML Elements By Tag](component-images/6_get_xml_elements_by_tag.png)
 
 ### Inputs
 
@@ -89,6 +93,8 @@ Finds elements using an XPath expression (most powerful query method).
 **Component Name:** `Get XML Elements By XPath`
 
 **Abbreviation:** `BYXPATH`
+
+![Get XML Elements By XPath](component-images/6_get_xml_elements_by_xpath.png)
 
 ### Inputs
 
@@ -134,6 +140,8 @@ Gets the text content inside an XML element.
 
 **Abbreviation:** `XMLTEXT`
 
+![Get XML Inner Text](component-images/6_get_xml_inner_text.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -170,6 +178,8 @@ Gets all direct child nodes of an XML element.
 
 **Abbreviation:** `XMLCHILDREN`
 
+![Get XML Child Nodes](component-images/6_get_xml_child_nodes.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -196,6 +206,8 @@ Gets the value of a specific attribute from an XML element.
 **Component Name:** `Get XML Attribute Value`
 
 **Abbreviation:** `XMLATTR`
+
+![Get XML Attribute Value](component-images/6_get_xml_attribute_value.png)
 
 ### Inputs
 
@@ -232,6 +244,8 @@ Gets all attributes from an XML element as key-value pairs.
 
 **Abbreviation:** `XMLATTRS`
 
+![Get XML Attributes](component-images/6_get_xml_attributes.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -267,6 +281,8 @@ Converts an XML node back to a formatted XML string.
 **Component Name:** `Stringify XML Node`
 
 **Abbreviation:** `XML2STR`
+
+![Stringify XML Node](component-images/6_stringify_xml_node.png)
 
 ### Inputs
 

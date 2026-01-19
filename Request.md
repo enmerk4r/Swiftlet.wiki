@@ -10,6 +10,8 @@ Constructs a URL from its individual components.
 
 **Abbreviation:** `CURL`
 
+![Create URL](component-images/2_create_url.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -43,6 +45,8 @@ Creates a URL query parameter (key-value pair).
 **Component Name:** `Create Query Param`
 
 **Abbreviation:** `CQP`
+
+![Create Query Param](component-images/2_create_query_param.png)
 
 ### Inputs
 
@@ -81,6 +85,8 @@ Creates a custom HTTP header.
 
 **Abbreviation:** `CH`
 
+![Create HTTP Header](component-images/2_create_http_header.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -110,6 +116,8 @@ Creates a request body from text content with support for common MIME types.
 **Component Name:** `Create Text Body`
 
 **Abbreviation:** `CTB`
+
+![Create Text Body](component-images/2_create_text_body.png)
 
 ### Inputs
 
@@ -181,6 +189,8 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 
 **Abbreviation:** `CTBC`
 
+![Create Text Body Custom](component-images/2_create_text_body_custom.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -219,6 +229,8 @@ Creates a request body from binary data or text content encoded as bytes.
 **Component Name:** `Create Byte Array Body`
 
 **Abbreviation:** `CBAB`
+
+![Create Byte Array Body](component-images/2_create_byte_array_body.png)
 
 ### Inputs
 
@@ -269,6 +281,8 @@ Creates a request body by reading binary content directly from a file.
 
 **Abbreviation:** `BABFF`
 
+![Create Byte Array Body from File](component-images/2_create_byte_array_body_from_file.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -299,6 +313,8 @@ Creates a multipart/form-data request body for file uploads and form submissions
 
 **Abbreviation:** `CMFB`
 
+![Create Multipart Form Body](component-images/2_create_multipart_form_body.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -328,6 +344,8 @@ Creates a text field for multipart forms.
 
 **Abbreviation:** `CMFT`
 
+![Create Multipart Field Text](component-images/2_create_multipart_field_text.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -351,6 +369,8 @@ Creates a binary field for multipart forms (for file uploads).
 **Component Name:** `Create Multipart Field Bytes`
 
 **Abbreviation:** `CMFBy`
+
+![Create Multipart Field Bytes](component-images/2_create_multipart_field_bytes.png)
 
 ### Inputs
 
@@ -395,6 +415,8 @@ Converts a Grasshopper value into a JSON value.
 
 **Abbreviation:** `CJV`
 
+![Create JSON Value](component-images/2_create_json_value.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -420,6 +442,8 @@ Creates a JSON object from key-value pairs.
 
 **Abbreviation:** `CJO`
 
+![Create JSON Object](component-images/2_create_json_object.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -439,6 +463,8 @@ Creates a JSON array from a list of tokens.
 
 **Abbreviation:** `CJA`
 
+![Create JSON Array](component-images/2_create_json_array.png)
+
 **Inputs:**
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
@@ -456,6 +482,8 @@ Adds or updates a key in a JSON object.
 **Component Name:** `Set JSON Key`
 
 **Abbreviation:** `SJK`
+
+![Set JSON Key](component-images/2_set_json_key.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -476,6 +504,8 @@ Removes a key from a JSON object.
 **Component Name:** `Remove JSON Key`
 
 **Abbreviation:** `RJK`
+
+![Remove JSON Key](component-images/2_remove_json_key.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -525,6 +555,8 @@ Creates an XML element with optional attributes and child elements.
 **Component Name:** `Create XML Element`
 
 **Abbreviation:** `CXE`
+
+![Create XML Element](component-images/2_reate_xml_element.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -611,6 +643,8 @@ Creates a request body with `application/x-www-form-urlencoded` content type. Co
 **Component Name:** `Create Form URL Encoded Body`
 
 **Abbreviation:** `CFUEB`
+
+![Create Form URL Encoded Body](component-images/2_create_form_url_encoded_body.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |

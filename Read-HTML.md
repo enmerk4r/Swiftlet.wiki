@@ -16,6 +16,8 @@ Parses an HTML string into a queryable document.
 
 **Abbreviation:** `HTML`
 
+![Read HTML](component-images/5_read_html.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -50,6 +52,8 @@ Finds a single element by its `id` attribute.
 **Component Name:** `Get Element By ID`
 
 **Abbreviation:** `BYID`
+
+![Get Element By ID](component-images/5_get_element_by_id.png)
 
 ### Inputs
 
@@ -87,6 +91,8 @@ Finds all elements with a specific CSS class.
 **Component Name:** `Get Elements By Class Name`
 
 **Abbreviation:** `BYCLASS`
+
+![Get Elements By Class Name](component-images/5_get_elements_by_class_name.png)
 
 ### Inputs
 
@@ -131,6 +137,8 @@ Finds all elements with a specific HTML tag.
 
 **Abbreviation:** `BYTAG`
 
+![Get Elements By Tag Name](component-images/5_get_elements_by_tag_name.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -170,6 +178,8 @@ Finds elements using an XPath expression (most powerful query method).
 **Component Name:** `Get Elements By XPath`
 
 **Abbreviation:** `BYXPATH`
+
+![Get Elements By XPath](component-images/5_get_elements_by_xpath.png)
 
 ### Inputs
 
@@ -215,6 +225,8 @@ Finds elements with a specific attribute value.
 
 **Abbreviation:** `BYATTR`
 
+![Get Elements By Attribute Value](component-images/5_get_elements_by_attribute_value.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -249,6 +261,8 @@ Gets the value of a specific attribute from an element.
 **Component Name:** `Get Attribute Value`
 
 **Abbreviation:** `GATTR`
+
+![Get Attribute Value](component-images/5_get_attribute_value.png)
 
 ### Inputs
 
@@ -293,6 +307,8 @@ Gets the HTML content inside an element (not including the element's own tag).
 
 **Abbreviation:** `INNER`
 
+![Get Inner HTML](component-images/5_get_inner_html.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -327,6 +343,8 @@ Gets all direct child nodes of an element.
 
 **Abbreviation:** `CHILDREN`
 
+![Get Node Children](component-images/5_get_child_nodes.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -348,6 +366,8 @@ Gets all attributes of an element as key-value pairs.
 **Component Name:** `Get Attributes`
 
 **Abbreviation:** `ATTRS`
+
+![Get Attributes](component-images/5_get_html_attributes.png)
 
 ### Inputs
 
@@ -384,6 +404,8 @@ Converts an HTML node back to an HTML string (outer HTML).
 **Component Name:** `Stringify HTML Node`
 
 **Abbreviation:** `SHTML`
+
+![Stringify HTML Node](component-images/5_stringify_html_node.png)
 
 ### Inputs
 

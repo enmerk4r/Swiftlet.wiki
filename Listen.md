@@ -19,6 +19,8 @@ A simple HTTP listener that outputs request information without holding the conn
 
 **Abbreviation:** `HL`
 
+![HTTP Listener](component-images/8_http_listener.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -51,6 +53,8 @@ Listens for HTTP requests and outputs contexts that can be responded to.
 **Component Name:** `Server Input`
 
 **Abbreviation:** `SI`
+
+![Server Input](component-images/8_server_input.png)
 
 ### Inputs
 
@@ -103,6 +107,8 @@ Sends an HTTP response and closes the connection.
 
 **Abbreviation:** `SR`
 
+![Server Response](component-images/8_server_response.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -137,6 +143,8 @@ Extracts data from a Listener Request context.
 **Component Name:** `Deconstruct Request`
 
 **Abbreviation:** `DReq`
+
+![Deconstruct Request](component-images/8_deconstruct_request.png)
 
 ### Inputs
 
@@ -176,6 +184,8 @@ Connects to a WebSocket server and enables bidirectional messaging.
 
 **Abbreviation:** `WS Client`
 
+![WebSocket Client](component-images/8_websocket_client.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -214,6 +224,8 @@ Accepts WebSocket connections from clients.
 
 **Abbreviation:** `WS Server`
 
+![WebSocket Server](component-images/8_websocket_server.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -246,6 +258,8 @@ Sends a message through an open WebSocket connection.
 **Component Name:** `WebSocket Send`
 
 **Abbreviation:** `WS Send`
+
+![WebSocket Send](component-images/8_websocket_send.png)
 
 ### Inputs
 
@@ -295,6 +309,8 @@ Listens for UDP datagrams on a specified port.
 **Component Name:** `UDP Listener`
 
 **Abbreviation:** `UDP-L`
+
+![UDP Listener](component-images/8_udp_listener.png)
 
 ### Inputs
 
