@@ -68,7 +68,7 @@ Creates an `Authorization: Bearer {token}` header. This is the standard format f
 ### Example Usage
 
 ```
-[Panel: "eyJhbGciOiJIUzI1..."] ── Token ── [Bearer Token Auth] ── Header ── [GET Request]
+![](examples/1_bearer_token.png)
 ```
 
 ---
@@ -108,18 +108,10 @@ Use whichever output matches your API's requirements.
 ### Example Usage
 
 **Header-based API Key:**
-```
-[Panel: "X-API-Key"] ─→ Key ──┐
-                              │
-[Panel: "abc123"] ───→ Value ─┼─ [API Key] ─ Header ─ [GET Request]
-```
+![](examples/1_api_key_header.png)
 
 **Query-based API Key:**
-```
-[Panel: "api_key"] ───→ Key ──┐
-                              │
-[Panel: "abc123"] ───→ Value ─┼─ [API Key] ─ Query Param ─ [GET Request]
-```
+![](examples/1_api_key_param.png)
 
 ---
 
