@@ -31,11 +31,7 @@ Basic Auth encodes your username and password as `Base64(username:password)` and
 
 ### Example Usage
 
-```
-[Panel: "admin"] ──────→ Username ──┐
-                                    │
-[Panel: "secret123"] ──→ Password ──┼── [Basic Auth] ── Header ── [GET Request]
-```
+![](examples/1_basic_auth.png)
 
 ### Security Note
 
