@@ -115,7 +115,7 @@ Creates a request body from text content with support for common MIME types.
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Content | C | Generic | Text, JObject, or JArray content (optional) |
+| Content | C | Generic | Text, JObject, JArray, JToken, XML Node, or HTML Node (optional) |
 
 ### Outputs
 
@@ -134,12 +134,33 @@ Right-click the component to select the MIME type:
 
 The component displays the current content type in its message bubble.
 
+### Auto-Detection
+
+When you connect a typed input, the content type is automatically detected:
+
+| Input Type | Auto-Detected Content Type |
+|------------|---------------------------|
+| JObject, JArray, JToken | `application/json` |
+| XML Node | `application/xml` |
+| HTML Node | `text/html` |
+| Text (string) | Keeps current selection |
+
+This works in both interactive and headless (Rhino Compute) environments.
+
 ### Example: JSON Body
 
 ```
 [Create JSON Object] ── Content ── [Create Text Body] ── Body ── [POST Request]
                                           │
-                                    (right-click: JSON)
+                                    (auto-detects JSON)
+```
+
+### Example: XML Body
+
+```
+[Create XML Element] ── Content ── [Create Text Body] ── Body ── [POST Request]
+                                          │
+                                    (auto-detects XML)
 ```
 
 ### Example: Plain Text Body
@@ -164,7 +185,7 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Content | C | Generic | Text, JObject, or JArray content (optional) |
+| Content | C | Generic | Text, JObject, JArray, JToken, XML Node, or HTML Node (optional) |
 | ContentType | T | Text | Custom MIME type (default: `application/json`) |
 
 ### Outputs
@@ -181,11 +202,19 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 [Panel: "{ users { name } }"] ─── Content ──────┼── [Create Text Body Custom] ── Body
 ```
 
+### Example: Custom XML Content Type
+
+```
+[Panel: "application/soap+xml"] ── ContentType ──┐
+                                                 │
+[Create XML Element] ──────────── Content ───────┼── [Create Text Body Custom] ── Body
+```
+
 ---
 
 ## Create Byte Array Body
 
-Creates a request body from binary data.
+Creates a request body from binary data or text content encoded as bytes.
 
 **Component Name:** `Create Byte Array Body`
 
@@ -195,8 +224,18 @@ Creates a request body from binary data.
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Byte Array | A | Byte Array | Binary content |
+| Content | A | Generic | Binary or text content (see supported types below) |
 | ContentType | T | Text | MIME type for the content |
+
+### Supported Input Types
+
+| Input Type | Behavior |
+|------------|----------|
+| Byte Array | Used directly |
+| Text (string) | Encoded to UTF-8 bytes |
+| JObject, JArray, JToken | Serialized to JSON, then UTF-8 encoded |
+| XML Node | Serialized to XML, then UTF-8 encoded |
+| HTML Node | Serialized to HTML, then UTF-8 encoded |
 
 ### Outputs
 
@@ -207,9 +246,17 @@ Creates a request body from binary data.
 ### Example: Upload Binary File
 
 ```
-[File Path] ── [File To Byte Array] ── Byte Array ──┐
+[File Path] ── [File To Byte Array] ── Content ─────┐
                                                     │
 [Panel: "image/png"] ──────────────── ContentType ──┼── [Create Byte Array Body] ── Body
+```
+
+### Example: JSON as Bytes
+
+```
+[Create JSON Object] ──────────────── Content ──────┐
+                                                    │
+[Panel: "application/json"] ───────── ContentType ──┼── [Create Byte Array Body] ── Body
 ```
 
 ---
@@ -464,3 +511,143 @@ Goal: {"user": {"name": "John", "age": 30}, "items": [1, 2, 3]}
 user object ──────┤
 items array ──────┼─ Values
 ```
+
+---
+
+## XML Payloads
+
+Swiftlet provides components to construct XML payloads programmatically.
+
+### Create XML Element
+
+Creates an XML element with optional attributes and child elements.
+
+**Component Name:** `Create XML Element`
+
+**Abbreviation:** `CXE`
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Name | N | Text | Element tag name |
+| Text | T | Text | Inner text content (optional) |
+| Namespace | NS | Text | XML namespace URI (optional) |
+| Attr Names | AN | Text (List) | Attribute names (optional) |
+| Attr Values | AV | Text (List) | Attribute values (optional) |
+| Children | C | XML Node (List) | Child XML elements (optional) |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Element | E | XML Node | Created XML element |
+
+### Example: Simple Element
+
+```
+[Panel: "title"] ────────────── Name ──┐
+[Panel: "Hello World"] ─────── Text ───┼── [Create XML Element]
+                                                  │
+                                           Element: <title>Hello World</title>
+```
+
+### Example: Element with Attributes
+
+```
+[Panel: "book"] ──────────────────────── Name ───────┐
+[Panel: "id"] ──────────────────── Attr Names ───────┼── [Create XML Element]
+[Panel: "123"] ─────────────────── Attr Values ──────┤
+                                                     │
+                                              Element: <book id="123"/>
+```
+
+### Example: Nested Elements
+
+```
+[Panel: "title"] ─ Name ─┐
+[Panel: "Book 1"] ─ Text ┼── [Create XML Element] ── Child ──┐
+                                                              │
+[Panel: "book"] ──────────────────────── Name ───────────────┼── [Create XML Element]
+                                                              │
+                                           Element: <book>
+                                                     <title>Book 1</title>
+                                                   </book>
+```
+
+### Example: Complete XML Document
+
+```
+Goal: <catalog xmlns="http://example.com">
+        <book id="1"><title>Book One</title></book>
+        <book id="2"><title>Book Two</title></book>
+      </catalog>
+
+1. Create title elements:
+   [Panel: "title"] ─ Name ──┐
+   [Panel: "Book One"] ─ Text ┼── [Create XML Element] ── title1
+
+   [Panel: "title"] ─ Name ──┐
+   [Panel: "Book Two"] ─ Text ┼── [Create XML Element] ── title2
+
+2. Create book elements with children:
+   [Panel: "book"] ─────────────── Name ──────┐
+   [Panel: "id"] ────────────── Attr Names ───┼── [Create XML Element] ── book1
+   [Panel: "1"] ─────────────── Attr Values ──┤
+   title1 ──────────────────────── Children ──┘
+
+3. Create catalog with namespace:
+   [Panel: "catalog"] ──────────────────────── Name ──────┐
+   [Panel: "http://example.com"] ────────── Namespace ────┼── [Create XML Element]
+   [book1, book2] ─────────────────────────── Children ───┘
+```
+
+---
+
+## Form URL Encoded Body
+
+### Create Form URL Encoded Body
+
+Creates a request body with `application/x-www-form-urlencoded` content type. Commonly used for HTML form submissions and OAuth token endpoints.
+
+**Component Name:** `Create Form URL Encoded Body`
+
+**Abbreviation:** `CFUEB`
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Keys | K | Text (List) | Form field names |
+| Values | V | Text (List) | Form field values |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Body | B | Request Body | Form URL encoded request body |
+
+### Example: Login Form
+
+```
+[Panel: "username"] ──┐         [Panel: "admin"] ────┐
+[Panel: "password"] ──┼─ Keys   [Panel: "secret123"] ┼─ Values
+                      │                              │
+                      └──────────────────────────────┼── [Create Form URL Encoded Body]
+                                                     │
+                                                  Body: username=admin&password=secret123
+```
+
+### Example: OAuth Token Request
+
+```
+[Panel: "grant_type"] ─────┐         [Panel: "authorization_code"] ─┐
+[Panel: "code"] ───────────┼─ Keys   [Panel: "abc123"] ─────────────┼─ Values
+[Panel: "redirect_uri"] ───┤         [Panel: "http://localhost"] ───┤
+                           │                                        │
+                           └────────────────────────────────────────┼── [Create Form URL Encoded Body]
+                                                                    │
+                                                                 [POST Request] ── Token endpoint
+```
+
+### Notes
+
+- Keys and Values lists must have the same count
+- Values are automatically URL-encoded
+- The Content-Type header is automatically set to `application/x-www-form-urlencoded`

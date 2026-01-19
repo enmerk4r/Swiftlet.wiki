@@ -85,7 +85,7 @@ Creates both an HTTP Header and a Query Parameter for API key authentication. Mo
 
 **Abbreviation:** `API`
 
-![API Key](component-images/1_auth_api_key_sm.png)
+![API Key](component-images/1_auth_api_key_xxs.png)
 
 ### Inputs
 

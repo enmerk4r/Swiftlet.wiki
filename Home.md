@@ -9,6 +9,7 @@
 - **HTTP Client**: Send GET, POST, PUT, DELETE, PATCH, HEAD, CONNECT, OPTIONS, and TRACE requests
 - **Authentication**: Support for Basic Auth, Bearer Token, API Key, and OAuth 2.0 (with PKCE)
 - **JSON Handling**: Parse, create, query, and manipulate JSON data
+- **XML Handling**: Parse, create, query, and manipulate XML data
 - **HTML Parsing**: Parse and query HTML documents using XPath, class names, IDs, and more
 - **WebSocket Support**: Connect to WebSocket servers and create WebSocket servers
 - **HTTP Server**: Build HTTP APIs within Grasshopper
@@ -17,12 +18,16 @@
 
 ## Installation
 
-Swiftlet is available on the Yak package manager:
+### Option 1: Yak Package Manager (Recommended)
 
 1. Open Rhino
 2. Type `PackageManager` in the command line
 3. Search for "Swiftlet"
 4. Click Install
+
+### Option 2: Food4Rhino
+
+Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 
 ## Quick Start
 
@@ -53,10 +58,11 @@ Swiftlet is available on the Yak package manager:
 | Category | Description |
 |----------|-------------|
 | [Auth](Auth) | Authentication headers (Basic, Bearer, API Key, OAuth 2.0) |
-| [Request](Request) | Build request bodies, headers, query params, and URLs |
+| [Request](Request) | Build request bodies, headers, query params, URLs, JSON, and XML |
 | [Send](Send) | HTTP methods and response handling |
 | [Read JSON](Read-JSON) | Parse and query JSON data |
 | [Read HTML](Read-HTML) | Parse and query HTML documents |
+| [Read XML](Read-XML) | Parse and query XML documents |
 | [Utilities](Utilities) | Base64, compression, QR codes, CSV, files |
 | [Listen](Listen) | HTTP server, WebSocket client/server |
 | [MCP](MCP) | Model Context Protocol server for AI integration |

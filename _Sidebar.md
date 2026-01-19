@@ -17,8 +17,10 @@
 - [Create Text Body](Request#create-text-body)
 - [Create Text Body Custom](Request#create-text-body-custom)
 - [Create Byte Array Body](Request#create-byte-array-body)
+- [Create Form URL Encoded Body](Request#create-form-url-encoded-body)
 - [Create Multipart Form Body](Request#create-multipart-form-body)
 - [JSON Payloads](Request#json-payloads)
+- [XML Payloads](Request#xml-payloads)
 
 ### Send
 - [GET Request](Send#get-request)
@@ -30,6 +32,7 @@
 - [UDP Stream](Send#udp-stream)
 - [Throttle](Send#throttle)
 - [Deconstruct Components](Send#deconstruct-components)
+- [Large File Operations](Send#large-file-operations)
 
 ### Read JSON
 - [Parse JSON String](Read-JSON#parse-json-string)
@@ -53,6 +56,16 @@
 - [Get Node Children](Read-HTML#get-node-children)
 - [Get Attributes](Read-HTML#get-attributes)
 - [Stringify HTML Node](Read-HTML#stringify-html-node)
+
+### Read XML
+- [Parse XML](Read-XML#parse-xml)
+- [Get XML Elements By Tag](Read-XML#get-xml-elements-by-tag)
+- [Get XML Elements By XPath](Read-XML#get-xml-elements-by-xpath)
+- [Get XML Inner Text](Read-XML#get-xml-inner-text)
+- [Get XML Child Nodes](Read-XML#get-xml-child-nodes)
+- [Get XML Attribute Value](Read-XML#get-xml-attribute-value)
+- [Get XML Attributes](Read-XML#get-xml-attributes)
+- [Stringify XML Node](Read-XML#stringify-xml-node)
 
 ### Utilities
 - [Text/Bytes Conversion](Utilities#textbytes-conversion)

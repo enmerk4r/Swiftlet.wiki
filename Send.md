@@ -390,6 +390,154 @@ Extracts content from a request body.
 
 ---
 
+## Large File Operations
+
+These components use streaming to handle large files without loading them entirely into memory. They are ideal for uploading/downloading files that would otherwise cause memory issues.
+
+### Download File
+
+Downloads a file from a URL directly to disk using streaming.
+
+**Component Name:** `Download File`
+
+**Abbreviation:** `DL`
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URL | U | Text | URL to download from |
+| Path | P | Text | Destination file path |
+| Params | Q | Query Param (List) | Query parameters (optional) |
+| Headers | H | HTTP Header (List) | HTTP headers (optional) |
+| Run | R | Boolean | Set to true to start download |
+| Overwrite | O | Boolean | Overwrite existing file (default: true) |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Done | D | Boolean | True when download is complete |
+| Progress | P | Integer | Download progress (0-100%) |
+| Path | F | Text | Path to downloaded file |
+| Status | S | Integer | HTTP status code |
+| Size | Sz | Integer | File size in bytes |
+| Error | E | Text | Error message if failed |
+
+**Features:**
+- Streams directly to disk without buffering in memory
+- Shows progress in component message: "Downloading... 45% (45.2 MB / 100.0 MB)"
+- Creates destination directory if it doesn't exist
+- Cleans up partial files on error or cancellation
+
+**Example:**
+```
+[Panel: "https://example.com/large-file.zip"] ── URL ──┐
+[Panel: "C:\Downloads\file.zip"] ─────────────── Path ──┼── [Download File]
+[Button] ──────────────────────────────────────── Run ──┘
+                                                            │
+                                                     ├── Done: true
+                                                     ├── Progress: 100
+                                                     └── Size: 104857600
+```
+
+---
+
+### Upload File
+
+Uploads a file to a URL using streaming.
+
+**Component Name:** `Upload File`
+
+**Abbreviation:** `UL`
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URL | U | Text | Upload endpoint URL |
+| Path | P | Text | Source file path |
+| Method | M | Text | HTTP method: POST or PUT (default: POST) |
+| Content Type | T | Text | MIME type (auto-detected if empty) |
+| Params | Q | Query Param (List) | Query parameters (optional) |
+| Headers | H | HTTP Header (List) | HTTP headers (optional) |
+| Run | R | Boolean | Set to true to start upload |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Done | D | Boolean | True when upload is complete |
+| Progress | P | Integer | Upload progress (0-100%) |
+| Status | S | Integer | HTTP status code |
+| Content | C | Text | Response body |
+| Error | E | Text | Error message if failed |
+
+**Features:**
+- Streams from disk without loading file into memory
+- Auto-detects MIME type from file extension
+- Shows progress: "Uploading... 45% (45.2 MB / 100.0 MB)"
+
+**Example:**
+```
+[Panel: "https://api.example.com/upload"] ──── URL ──┐
+[Panel: "C:\Files\large-video.mp4"] ────────── Path ──┼── [Upload File]
+[Button] ──────────────────────────────────── Run ────┘
+                                                          │
+                                                   ├── Done: true
+                                                   ├── Status: 201
+                                                   └── Content: {"id": "abc123"}
+```
+
+---
+
+### Upload File Multipart
+
+Uploads a file as multipart/form-data with optional additional form fields.
+
+**Component Name:** `Upload File Multipart`
+
+**Abbreviation:** `ULMP`
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URL | U | Text | Upload endpoint URL |
+| Path | P | Text | Source file path |
+| Field Name | N | Text | Form field name for the file (default: "file") |
+| File Name | F | Text | Filename to send (defaults to actual filename) |
+| Content Type | T | Text | MIME type (auto-detected if empty) |
+| Fields | Fd | Multipart Field (List) | Additional form fields (optional) |
+| Headers | H | HTTP Header (List) | HTTP headers (optional) |
+| Run | R | Boolean | Set to true to start upload |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Done | D | Boolean | True when upload is complete |
+| Progress | P | Integer | Upload progress (0-100%) |
+| Status | S | Integer | HTTP status code |
+| Content | C | Text | Response body |
+| Error | E | Text | Error message if failed |
+
+**Example: Upload with Metadata**
+```
+[Panel: "https://api.example.com/files"] ────── URL ──────┐
+[Panel: "C:\Files\document.pdf"] ──────────── Path ───────┤
+[Panel: "document"] ───────────────────── Field Name ─────┤
+[Create Multipart Field Text: "title", "My Document"] ────┼── [Upload File Multipart]
+[Create Multipart Field Text: "category", "reports"] ─────┤
+[Button] ──────────────────────────────────────── Run ────┘
+```
+
+---
+
+### Memory Comparison
+
+| Operation | Standard Components | Streaming Components |
+|-----------|--------------------|--------------------|
+| Download 1GB file | ~4GB RAM | ~80KB RAM |
+| Upload 500MB file | 500MB RAM | ~80KB RAM |
+| 10 concurrent downloads | 10 × file size | ~800KB total |
+
+---
+
 ## HTTP Status Codes Reference
 
 | Range | Category | Common Codes |
