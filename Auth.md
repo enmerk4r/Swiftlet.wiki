@@ -10,6 +10,8 @@ Creates an `Authorization` header for HTTP Basic Authentication.
 
 **Abbreviation:** `BASIC`
 
+![Basic Auth](component-images/1_basic_auth.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -49,6 +51,8 @@ Creates an `Authorization` header for Bearer Token authentication (commonly used
 
 **Abbreviation:** `BEARER`
 
+![Bearer Token Auth](component-images/1_bearer_token_auth.png)
+
 ### Inputs
 
 | Input | Abbr | Type | Description |
@@ -80,6 +84,8 @@ Creates both an HTTP Header and a Query Parameter for API key authentication. Mo
 **Component Name:** `API Key`
 
 **Abbreviation:** `API`
+
+![API Key](component-images/1_auth_api_key.png)
 
 ### Inputs
 
@@ -128,6 +134,8 @@ Initiates an OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exc
 **Component Name:** `OAuth Authorize`
 
 **Abbreviation:** `OAuth`
+
+![OAuth Authorize](component-images/1_oauth_authorize.png)
 
 ### Inputs
 
@@ -190,6 +198,8 @@ Exchanges an OAuth 2.0 authorization code for access and refresh tokens. Also su
 **Component Name:** `OAuth Token`
 
 **Abbreviation:** `Token`
+
+![OAuth Token](component-images/1_oauth_token.png)
 
 ### Inputs
 
