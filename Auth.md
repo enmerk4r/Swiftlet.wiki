@@ -51,7 +51,7 @@ Creates an `Authorization` header for Bearer Token authentication (commonly used
 
 **Abbreviation:** `BEARER`
 
-
+![Bearer Token Auth](component-images/1_bearer_token_auth.png)
 
 ### Inputs
 
@@ -85,7 +85,7 @@ Creates both an HTTP Header and a Query Parameter for API key authentication. Mo
 
 **Abbreviation:** `API`
 
-
+![API Key](component-images/1_auth_api_key.png)
 
 ### Inputs
 
