@@ -67,9 +67,7 @@ Creates an `Authorization: Bearer {token}` header. This is the standard format f
 
 ### Example Usage
 
-```
 ![](examples/1_bearer_token.png)
-```
 
 ---
 
