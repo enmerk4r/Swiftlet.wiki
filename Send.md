@@ -30,15 +30,7 @@ Sends an HTTP GET request to retrieve data from a URL.
 
 ### Example
 
-```
-[Panel: "https://api.github.com/repos/enmerk4r/Swiftlet"] ── URL ──┐
-                                                                   │
-[Create HTTP Header: "Accept", "application/json"] ─── Headers ────┼── [GET Request]
-                                                                   │
-                                                                   ├── Status: 200
-                                                                   ├── Content: {"id": 123, ...}
-                                                                   └── Response
-```
+![](examples/3_get_request.png)
 
 ---
 
@@ -71,13 +63,7 @@ Sends an HTTP POST request to create or submit data.
 
 ### Example: Creating a Resource
 
-```
-[Create JSON Object] ── [Create Text Body] ── Body ──┐
-                                                     │
-[Panel: "https://api.example.com/users"] ─── URL ────┼── [POST Request]
-                                                     │
-[Bearer Token Auth] ─────────────────── Headers ─────┘
-```
+![](examples/3_post_request.png)
 
 ---
 
@@ -107,6 +93,10 @@ Sends an HTTP PUT request to update/replace a resource.
 | Status | S | Integer | HTTP status code |
 | Content | C | Text | Response body as text |
 | Response | R | HTTP Response | Full response object |
+
+### Example
+
+![](examples/3_put_request.png)
 
 ---
 
@@ -138,13 +128,7 @@ Sends an HTTP DELETE request to remove a resource.
 
 ### Example: Deleting a Resource
 
-```
-[Panel: "https://api.example.com/users/123"] ── URL ──┐
-                                                      │
-[API Key] ─────────────────────────────── Headers ────┼── [DELETE Request]
-                                                      │
-                                                      └── Status: 204
-```
+![](examples/3_delete_request.png)
 
 ---
 
@@ -174,6 +158,10 @@ Sends an HTTP PATCH request to partially update a resource.
 | Status | S | Integer | HTTP status code |
 | Content | C | Text | Response body as text |
 | Response | R | HTTP Response | Full response object |
+
+### Example:
+
+![](examples/3_patch_request.png)
 
 ---
 
@@ -221,12 +209,7 @@ A flexible component that supports all HTTP methods including HEAD, TRACE, CONNE
 
 ### Example: HEAD Request
 
-```
-[Panel: "https://api.example.com/file.pdf"] ── URL ──┐
-[Panel: "HEAD"] ────────────────────────── Method ───┼── [HTTP Request]
-                                                     │
-                                                     └── Response ── [Deconstruct Response] ── Headers
-```
+![](examples/3_head_request.png)
 
 ---
 
@@ -260,6 +243,9 @@ Sends data as a UDP datagram (for real-time, connectionless communication).
 - UDP is connectionless; there's no guarantee of delivery
 - Do not include URL schemes (use `192.168.1.1` not `udp://192.168.1.1`)
 - Useful for real-time applications where occasional data loss is acceptable
+
+### Example:
+![](examples/3_udp_stream.png)
 
 ---
 
