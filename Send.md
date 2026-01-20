@@ -161,7 +161,7 @@ Sends an HTTP PATCH request to partially update a resource.
 
 ### Example:
 
-![](examples/3_patch_request.png)
+![](examples/3_patch_request_sm.png)
 
 ---
 
