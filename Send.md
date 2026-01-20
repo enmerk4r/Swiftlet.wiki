@@ -274,9 +274,7 @@ Adds a delay between requests to respect API rate limits.
 
 ### Example: Rate-Limited API Calls
 
-```
-[List of URLs] ── [GET Request] ── Content ── [Throttle: 1000ms] ── [Next Step]
-```
+![](examples/3_throttle.png)
 
 This adds a 1-second delay after each request, useful when an API limits you to X requests per minute.
 
