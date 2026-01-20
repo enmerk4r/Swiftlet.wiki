@@ -39,13 +39,7 @@ Parses a JSON-formatted string into a queryable JToken.
 
 ### Example
 
-```
-[GET Request] ── Content: '{"users": [{"name": "John"}, {"name": "Jane"}]}'
-                    │
-              [Parse JSON String]
-                    │
-                 JToken ── (now queryable)
-```
+![](examples/04_parse_json_string.png)
 
 ### Error Handling
 
@@ -78,16 +72,7 @@ Extracts all keys and values from a JSON object.
 
 ### Example
 
-```json
-Input: {"name": "John", "age": 30, "active": true}
-```
-
-```
-[Parse JSON String] ── JToken ── [Read JSON Object]
-                                        │
-                                        ├── Keys: ["name", "age", "active"]
-                                        └── JTokens: ["John", 30, true]
-```
+![](examples/04_parse_json_object.png)
 
 ### Notes
 
@@ -120,15 +105,7 @@ Expands a JSON array into a list of individual tokens.
 
 ### Example
 
-```json
-Input: [{"id": 1}, {"id": 2}, {"id": 3}]
-```
-
-```
-[Parse JSON String] ── JToken ── [Read JSON Array]
-                                        │
-                                        └── JTokens: [{"id": 1}, {"id": 2}, {"id": 3}]
-```
+![](examples/04_parse_json_array.png)
 
 You can then process each array element individually using Grasshopper's data tree operations.
 
@@ -169,17 +146,7 @@ Outputs that can't be converted are left empty.
 
 ### Example
 
-```json
-Input: 42
-```
-
-```
-[Get JSON Object Key] ── JToken ── [Read JSON Value]
-                                          │
-                                          ├── AsString: "42"
-                                          ├── AsNumber: 42.0
-                                          └── AsBool: (empty)
-```
+![](examples/04_parse_json_value.png)
 
 ---
 
