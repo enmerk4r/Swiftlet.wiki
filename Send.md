@@ -310,6 +310,10 @@ Extracts all data from an HTTP response.
 | Content | C | Text | Response body as text |
 | Byte Array | A | Byte Array | Response body as bytes |
 
+**Example:**
+
+![](examples/3_deconstruct_response.png)
+
 ### Deconstruct URL
 
 Breaks a URL into its components.
@@ -334,6 +338,9 @@ Breaks a URL into its components.
 | Route | R | Text | Path/route |
 | Params | P | Query Param (List) | Query parameters |
 
+**Example:**
+![](examples/3_deconstruct_url.png)
+
 ### Deconstruct Http Header
 
 Extracts key and value from an HTTP header.
@@ -354,6 +361,9 @@ Extracts key and value from an HTTP header.
 |--------|------|------|-------------|
 | Key | K | Text | Header name |
 | Value | V | Text | Header value |
+
+**Example:**
+![](examples/3_deconstruct_header.png)
 
 ### Deconstruct Query Param
 
@@ -376,6 +386,10 @@ Extracts key and value from a query parameter.
 | Key | K | Text | Parameter name |
 | Value | V | Text | Parameter value |
 
+**Example:**
+
+![](examples/3_deconstruct_query_param.png)
+
 ### Deconstruct Body
 
 Extracts content from a request body.
@@ -397,6 +411,9 @@ Extracts content from a request body.
 | Content Type | T | Text | MIME content type |
 | Text | Tx | Text | Body as UTF-8 text |
 | Bytes | By | Byte Array | Body as bytes |
+
+**Example:**
+![](examples/3_deconstruct_request_body.png)
 
 ---
 
