@@ -326,11 +326,7 @@ Creates a binary field for multipart forms (for file uploads).
 
 ---
 
-## JSON Payloads
-
-Swiftlet provides components to construct JSON payloads programmatically.
-
-### Create JSON Value
+## Create JSON Value
 
 Converts a Grasshopper value into a JSON value.
 
@@ -340,24 +336,33 @@ Converts a Grasshopper value into a JSON value.
 
 ![Create JSON Value](component-images/2_create_json_value.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | Value | V | Generic | String, number, boolean, or DateTime. Leave empty for null. |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | JValue | JV | JValue | JSON Value |
 
-**Supported Types:**
+### Supported Types
+
 - String → JSON string
 - Number (integer or float) → JSON number
 - Boolean → JSON boolean
 - DateTime → JSON date string
 - Empty/null → JSON null
 
-### Create JSON Object
+### Example
+
+![](examples/2_create_json_value.png)
+
+---
+
+## Create JSON Object
 
 Creates a JSON object from key-value pairs.
 
@@ -367,18 +372,26 @@ Creates a JSON object from key-value pairs.
 
 ![Create JSON Object](component-images/2_create_json_object.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | Keys | K | Text (List) | Property names |
 | Values | V | JToken (List) | Property values |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | JObject | O | JObject | The JSON object |
 
-### Create JSON Array
+### Example
+
+![](examples/2_create_json_object.png)
+
+---
+
+## Create JSON Array
 
 Creates a JSON array from a list of tokens.
 
@@ -388,17 +401,25 @@ Creates a JSON array from a list of tokens.
 
 ![Create JSON Array](component-images/2_create_json_array.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | JTokens | JT | JToken (List) | Items to include in the array |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | JArray | JA | JArray | The JSON array |
 
-### Set JSON Key
+### Example
+
+![](examples/2_create_json_array.png)
+
+---
+
+## Set JSON Key
 
 Adds or updates a key in a JSON object.
 
@@ -408,19 +429,27 @@ Adds or updates a key in a JSON object.
 
 ![Set JSON Key](component-images/2_set_json_key.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | JObject | JO | JObject | Object to modify |
 | Key | K | Text | Key name |
 | JToken | JT | JToken | Value to set |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | JObject | JO | JObject | Updated object |
 
-### Remove JSON Key
+### Example
+
+![](examples/2_set_json_key.png)
+
+---
+
+## Remove JSON Key
 
 Removes a key from a JSON object.
 
@@ -430,48 +459,26 @@ Removes a key from a JSON object.
 
 ![Remove JSON Key](component-images/2_remove_json_key.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | JObject | JO | JObject | Object to modify |
 | Key | K | Text | Key to remove |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | JObject | JO | JObject | Updated object |
 
-### Example: Building a Complex JSON Payload
+### Example
 
-```
-Goal: {"user": {"name": "John", "age": 30}, "items": [1, 2, 3]}
-
-[Panel: "John"] ── [Create JSON Value] ────────────────────────────────────────┐
-                                                                               │
-[Panel: "name"] ─┐                                                             │
-[Panel: "age"] ──┼─ Keys ──────┐                                               │
-                               ├─ [Create JSON Object] ─── user object ────────┤
-[Create JSON Value: "John"] ───┤                                               │
-[Create JSON Value: 30] ───────┼─ Values                                       │
-                                                                               │
-[Number: 1] ─ [Create JSON Value] ─┐                                           │
-[Number: 2] ─ [Create JSON Value] ─┼─ [Create JSON Array] ─── items array ─────┤
-[Number: 3] ─ [Create JSON Value] ─┘                                           │
-                                                                               │
-[Panel: "user"] ──┐                                                            │
-[Panel: "items"] ─┼─ Keys ──────┐                                              │
-                                ├─ [Create JSON Object] ─── Final JSON ────────→
-user object ──────┤
-items array ──────┼─ Values
-```
+![](examples/2_remove_json_key.png)
 
 ---
 
-## XML Payloads
-
-Swiftlet provides components to construct XML payloads programmatically.
-
-### Create XML Element
+## Create XML Element
 
 Creates an XML element with optional attributes and child elements.
 
@@ -479,9 +486,10 @@ Creates an XML element with optional attributes and child elements.
 
 **Abbreviation:** `CXE`
 
-![Create XML Element](component-images/2_reate_xml_element.png)
+![Create XML Element](component-images/2_create_xml_element.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | Name | N | Text | Element tag name |
@@ -491,75 +499,19 @@ Creates an XML element with optional attributes and child elements.
 | Attr Values | AV | Text (List) | Attribute values (optional) |
 | Children | C | XML Node (List) | Child XML elements (optional) |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Element | E | XML Node | Created XML element |
 
-### Example: Simple Element
+### Example
 
-```
-[Panel: "title"] ────────────── Name ──┐
-[Panel: "Hello World"] ─────── Text ───┼── [Create XML Element]
-                                                  │
-                                           Element: <title>Hello World</title>
-```
-
-### Example: Element with Attributes
-
-```
-[Panel: "book"] ──────────────────────── Name ───────┐
-[Panel: "id"] ──────────────────── Attr Names ───────┼── [Create XML Element]
-[Panel: "123"] ─────────────────── Attr Values ──────┤
-                                                     │
-                                              Element: <book id="123"/>
-```
-
-### Example: Nested Elements
-
-```
-[Panel: "title"] ─ Name ─┐
-[Panel: "Book 1"] ─ Text ┼── [Create XML Element] ── Child ──┐
-                                                              │
-[Panel: "book"] ──────────────────────── Name ───────────────┼── [Create XML Element]
-                                                              │
-                                           Element: <book>
-                                                     <title>Book 1</title>
-                                                   </book>
-```
-
-### Example: Complete XML Document
-
-```
-Goal: <catalog xmlns="http://example.com">
-        <book id="1"><title>Book One</title></book>
-        <book id="2"><title>Book Two</title></book>
-      </catalog>
-
-1. Create title elements:
-   [Panel: "title"] ─ Name ──┐
-   [Panel: "Book One"] ─ Text ┼── [Create XML Element] ── title1
-
-   [Panel: "title"] ─ Name ──┐
-   [Panel: "Book Two"] ─ Text ┼── [Create XML Element] ── title2
-
-2. Create book elements with children:
-   [Panel: "book"] ─────────────── Name ──────┐
-   [Panel: "id"] ────────────── Attr Names ───┼── [Create XML Element] ── book1
-   [Panel: "1"] ─────────────── Attr Values ──┤
-   title1 ──────────────────────── Children ──┘
-
-3. Create catalog with namespace:
-   [Panel: "catalog"] ──────────────────────── Name ──────┐
-   [Panel: "http://example.com"] ────────── Namespace ────┼── [Create XML Element]
-   [book1, book2] ─────────────────────────── Children ───┘
-```
+![](examples/2_create_xml_element.png)
 
 ---
 
-## Form URL Encoded Body
-
-### Create Form URL Encoded Body
+## Create Form URL Encoded Body
 
 Creates a request body with `application/x-www-form-urlencoded` content type. Commonly used for HTML form submissions and OAuth token endpoints.
 
@@ -569,42 +521,25 @@ Creates a request body with `application/x-www-form-urlencoded` content type. Co
 
 ![Create Form URL Encoded Body](component-images/2_create_form_url_encoded_body.png)
 
-**Inputs:**
+### Inputs
+
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | Keys | K | Text (List) | Form field names |
 | Values | V | Text (List) | Form field values |
 
-**Outputs:**
+### Outputs
+
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Body | B | Request Body | Form URL encoded request body |
-
-### Example: Login Form
-
-```
-[Panel: "username"] ──┐         [Panel: "admin"] ────┐
-[Panel: "password"] ──┼─ Keys   [Panel: "secret123"] ┼─ Values
-                      │                              │
-                      └──────────────────────────────┼── [Create Form URL Encoded Body]
-                                                     │
-                                                  Body: username=admin&password=secret123
-```
-
-### Example: OAuth Token Request
-
-```
-[Panel: "grant_type"] ─────┐         [Panel: "authorization_code"] ─┐
-[Panel: "code"] ───────────┼─ Keys   [Panel: "abc123"] ─────────────┼─ Values
-[Panel: "redirect_uri"] ───┤         [Panel: "http://localhost"] ───┤
-                           │                                        │
-                           └────────────────────────────────────────┼── [Create Form URL Encoded Body]
-                                                                    │
-                                                                 [POST Request] ── Token endpoint
-```
 
 ### Notes
 
 - Keys and Values lists must have the same count
 - Values are automatically URL-encoded
 - The Content-Type header is automatically set to `application/x-www-form-urlencoded`
+
+### Example
+
+![](examples/2_create_form_url_encoded_body.png)
