@@ -445,7 +445,7 @@ Downloads a file from a URL directly to disk using streaming.
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Done | D | Boolean | True when download is complete |
-| Progress | P | Integer | Download progress (0-100%) |
+| Progress | P | Integer | Download progress (0-100%), or -1 if unknown |
 | Path | F | Text | Path to downloaded file |
 | Status | S | Integer | HTTP status code |
 | Size | Sz | Integer | File size in bytes |
@@ -456,17 +456,12 @@ Downloads a file from a URL directly to disk using streaming.
 - Shows progress in component message: "Downloading... 45% (45.2 MB / 100.0 MB)"
 - Creates destination directory if it doesn't exist
 - Cleans up partial files on error or cancellation
+- Non-blocking: UI stays responsive during download
+
+**Note on Progress:** The Progress output shows -1 when the server doesn't provide a `Content-Length` header, meaning the total file size is unknown. In this case, the Size output still shows bytes downloaded so far, but percentage cannot be calculated.
 
 **Example:**
-```
-[Panel: "https://example.com/large-file.zip"] ── URL ──┐
-[Panel: "C:\Downloads\file.zip"] ─────────────── Path ──┼── [Download File]
-[Button] ──────────────────────────────────────── Run ──┘
-                                                            │
-                                                     ├── Done: true
-                                                     ├── Progress: 100
-                                                     └── Size: 104857600
-```
+![](examples/3_download_file.png)
 
 ---
 
@@ -504,17 +499,11 @@ Uploads a file to a URL using streaming.
 - Streams from disk without loading file into memory
 - Auto-detects MIME type from file extension
 - Shows progress: "Uploading... 45% (45.2 MB / 100.0 MB)"
+- Non-blocking: UI stays responsive during upload
 
 **Example:**
-```
-[Panel: "https://api.example.com/upload"] ──── URL ──┐
-[Panel: "C:\Files\large-video.mp4"] ────────── Path ──┼── [Upload File]
-[Button] ──────────────────────────────────── Run ────┘
-                                                          │
-                                                   ├── Done: true
-                                                   ├── Status: 201
-                                                   └── Content: {"id": "abc123"}
-```
+
+![](examples/3_upload_file.png)
 
 ---
 
@@ -526,7 +515,7 @@ Uploads a file as multipart/form-data with optional additional form fields.
 
 **Abbreviation:** `ULMP`
 
-![Upload File Multipart](component-images/3_upload_file_multipart.png)
+![Upload File Multipart](component-images/3_upload_file_multipart_sm.png)
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -549,15 +538,15 @@ Uploads a file as multipart/form-data with optional additional form fields.
 | Content | C | Text | Response body |
 | Error | E | Text | Error message if failed |
 
+**Features:**
+- Streams from disk without loading file into memory
+- Auto-detects MIME type from file extension
+- Shows progress: "Uploading... 45% (45.2 MB / 100.0 MB)"
+- Non-blocking: UI stays responsive during upload
+- Supports additional form fields alongside the file
+
 **Example: Upload with Metadata**
-```
-[Panel: "https://api.example.com/files"] ────── URL ──────┐
-[Panel: "C:\Files\document.pdf"] ──────────── Path ───────┤
-[Panel: "document"] ───────────────────── Field Name ─────┤
-[Create Multipart Field Text: "title", "My Document"] ────┼── [Upload File Multipart]
-[Create Multipart Field Text: "category", "reports"] ─────┤
-[Button] ──────────────────────────────────────── Run ────┘
-```
+![](examples/3_upload_file_multipart.png)
 
 ---
 
