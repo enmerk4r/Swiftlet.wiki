@@ -203,21 +203,9 @@ Creates a request body from binary data or text content encoded as bytes.
 |--------|------|------|-------------|
 | Body | B | Request Body | The request body |
 
-### Example: Upload Binary File
+### Example: Upload Text as a Byte Array
 
-```
-[File Path] ── [File To Byte Array] ── Content ─────┐
-                                                    │
-[Panel: "image/png"] ──────────────── ContentType ──┼── [Create Byte Array Body] ── Body
-```
-
-### Example: JSON as Bytes
-
-```
-[Create JSON Object] ──────────────── Content ──────┐
-                                                    │
-[Panel: "application/json"] ───────── ContentType ──┼── [Create Byte Array Body] ── Body
-```
+![](examples/2_binary_body.png)
 
 ---
 
@@ -246,10 +234,7 @@ Creates a request body by reading binary content directly from a file.
 
 ### Example
 
-```
-[Panel: "C:\images\photo.jpg"] ─── Path ────────┐
-[Panel: "image/jpeg"] ─────────── ContentType ──┼── [Create Byte Array Body from File] ── Body
-```
+![](examples/2_binary_body_from_file.png)
 
 ---
 
@@ -275,12 +260,9 @@ Creates a multipart/form-data request body for file uploads and form submissions
 |--------|------|------|-------------|
 | Body | B | Request Body | The multipart form body |
 
-### Example: File Upload with Metadata
+### Example: File Upload
 
-```
-[Create Multipart Field Text] ─── "title" field ──┐
-[Create Multipart Field Bytes] ── file data ──────┼── Fields ── [Create Multipart Form Body] ── Body
-```
+![](examples/2_create_multipart_form_body.png)
 
 ---
 
@@ -307,6 +289,9 @@ Creates a text field for multipart forms.
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Field | F | Multipart Field | The form field |
+
+### Example
+![](examples/2_create_multipart_form_text_body.png)
 
 ---
 
@@ -337,17 +322,7 @@ Creates a binary field for multipart forms (for file uploads).
 
 ### Example: Complete File Upload
 
-```
-[Panel: "document"] ────────────── Name ──────┐
-[File To Byte Array] ─────────────── Bytes ────┼── [Create Multipart Field Bytes]
-[Panel: "report.pdf"] ─────────── FileName ───┤              │
-[Panel: "application/pdf"] ──── ContentType ──┘              │
-                                                             │
-[Panel: "description"] ────────── Name ──┐                   │
-[Panel: "Q4 Report"] ────────────── Text ┼─ [Create Multipart Field Text]
-                                                             │
-                                                             ├── Fields ── [Create Multipart Form Body]
-```
+![](examples/2_create_multipart_form_body.png)
 
 ---
 
