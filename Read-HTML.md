@@ -32,11 +32,7 @@ Parses an HTML string into a queryable document.
 
 ### Example
 
-```
-[GET Request: "https://example.com"] ── Content ── [Read HTML]
-                                                        │
-                                                     Node ── (root of document)
-```
+![](examples/05_read_html.png)
 
 ### Notes
 
@@ -70,17 +66,7 @@ Finds a single element by its `id` attribute.
 
 ### Example
 
-```html
-<div id="main-content">
-  <h1>Hello World</h1>
-</div>
-```
-
-```
-[Read HTML] ── Node ── [Get Element By ID: "main-content"]
-                               │
-                               └── Element: <div id="main-content">...
-```
+![](examples/05_get_element_by_id.png)
 
 ---
 
@@ -110,17 +96,7 @@ Finds all elements with a specific CSS class.
 
 ### Example
 
-```html
-<div class="card">Card 1</div>
-<div class="card highlighted">Card 2</div>
-<div class="card">Card 3</div>
-```
-
-```
-[Read HTML] ── Node ── [Get Elements By Class Name: "card"]
-                               │
-                               └── Children: [<div class="card">Card 1</div>, ...]
-```
+![](examples/05_get_element_by_class.png)
 
 ### Notes
 
@@ -153,21 +129,9 @@ Finds all elements with a specific HTML tag.
 |--------|------|------|-------------|
 | Children | C | HTML Node (List) | All matching elements |
 
-### Example: Find All Links
+### Example:
 
-```
-[Read HTML] ── Node ── [Get Elements By Tag Name: "a"]
-                               │
-                               └── Children: [all <a> elements]
-```
-
-### Example: Find All Images
-
-```
-[Read HTML] ── Node ── [Get Elements By Tag Name: "img"]
-                               │
-                               └── Children: [all <img> elements]
-```
+![](examples/05_get_element_by_tag.png)
 
 ---
 
@@ -207,13 +171,9 @@ Finds elements using an XPath expression (most powerful query method).
 | `//h1 \| //h2` | All h1 and h2 elements |
 | `//div[contains(@class, 'item')]` | Divs with "item" in class attribute |
 
-### Example: Complex Selection
+### Example
 
-```
-[Read HTML] ── Node ── [Get Elements By XPath: "//table[@class='data']//tr/td[1]"]
-                               │
-                               └── Children: [first cell of each row in table.data]
-```
+![](examples/05_get_element_by_xpath.png)
 
 ---
 
@@ -242,15 +202,9 @@ Finds elements with a specific attribute value.
 |--------|------|------|-------------|
 | Children | C | HTML Node (List) | All matching elements |
 
-### Example: Find All External Links
+### Example
 
-```
-[Read HTML] ── Node ── [Get Elements By Attribute Value]
-                               │     Name: "target"
-                               │     Value: "_blank"
-                               │
-                               └── Children: [all links that open in new tab]
-```
+![](examples/05_get_element_by_attribute_value.png)
 
 ---
 
@@ -277,25 +231,9 @@ Gets the value of a specific attribute from an element.
 |--------|------|------|-------------|
 | Value | V | Text | Attribute value |
 
-### Example: Get All Image URLs
+### Example
 
-```
-[Get Elements By Tag Name: "img"]
-           │
-           └── Children ── [Get Attribute Value: "src"]
-                                    │
-                                    └── Value: ["image1.jpg", "image2.png", ...]
-```
-
-### Example: Get Link Destinations
-
-```
-[Get Elements By Tag Name: "a"]
-           │
-           └── Children ── [Get Attribute Value: "href"]
-                                    │
-                                    └── Value: ["https://...", "/page2", ...]
-```
+![](examples/05_get_attribute_value.png)
 
 ---
 
