@@ -175,19 +175,7 @@ Retrieves a specific value from a JSON object by key name.
 
 ### Example
 
-```json
-Input: {"user": {"name": "John", "email": "john@example.com"}}
-```
-
-```
-[Parse JSON String] ── JToken ── [Get JSON Object Key: "user"]
-                                        │
-                                        └── JToken: {"name": "John", "email": "john@example.com"}
-
-                                        [Get JSON Object Key: "name"]
-                                                    │
-                                                    └── JToken: "John"
-```
+![](examples/04_get_json_object_key.png)
 
 ### Nested Access
 
@@ -223,14 +211,7 @@ Converts any JSON token back to a formatted string.
 
 ### Example
 
-```
-[Create JSON Object] ── JObject ── [Stringify JSON Token]
-                                          │
-                                          └── Text: {
-                                                "name": "John",
-                                                "age": 30
-                                              }
-```
+![](examples/04_stringify_json.png)
 
 Use this to:
 - Display JSON in a panel for debugging
@@ -263,17 +244,7 @@ Prettifies a JSON string with proper indentation (without parsing to JToken firs
 
 ### Example
 
-```
-Input: '{"name":"John","age":30}'
-
-[Panel] ── JSON String ── [Format JSON String]
-                                 │
-                                 └── Pretty JSON: {
-                                       "name": "John",
-                                       "age": 30
-                                     }
-```
-
+![](examples/04_format_json_string.png)
 ---
 
 ## Separate JSON Tokens
@@ -302,17 +273,7 @@ Sorts a list of mixed JSON tokens into separate lists by type.
 
 ### Example
 
-```json
-Input: [{"a": 1}, [1, 2], "hello", 42, {"b": 2}]
-```
-
-```
-[Read JSON Array] ── JTokens ── [Separate JSON Tokens]
-                                        │
-                                        ├── JObjects: [{"a": 1}, {"b": 2}]
-                                        ├── JArrays: [[1, 2]]
-                                        └── JValues: ["hello", 42]
-```
+![](examples/04_separate_json_tokens.png)
 
 Use this when an API returns mixed-type arrays that you need to process differently.
 
@@ -322,46 +283,8 @@ Use this when an API returns mixed-type arrays that you need to process differen
 
 ### Accessing Nested Data
 
-```json
-{"response": {"data": {"items": [{"id": 1}, {"id": 2}]}}}
-```
-
-```
-[Parse JSON String]
-    │
-    └── [Get JSON Object Key: "response"]
-            │
-            └── [Get JSON Object Key: "data"]
-                    │
-                    └── [Get JSON Object Key: "items"]
-                            │
-                            └── [Read JSON Array]
-                                    │
-                                    └── List of item objects
-```
+![](examples/04_read_indented_json.png)
 
 ### Processing Arrays of Objects
 
-```json
-[{"name": "Alice", "score": 95}, {"name": "Bob", "score": 87}]
-```
-
-```
-[Parse JSON String] ── [Read JSON Array] ── JTokens (list of objects)
-                                                │
-                        [Get JSON Object Key: "name"] ── ["Alice", "Bob"]
-                        [Get JSON Object Key: "score"] ── [95, 87]
-```
-
-### Handling Null Values
-
-```json
-{"name": "John", "nickname": null}
-```
-
-When accessing a null value with Read JSON Value:
-- AsString returns null (empty)
-- AsNumber is not set
-- AsBool is not set
-
-Check for null by testing if AsString is empty.
+![](examples/04_processing_arrays.png)
