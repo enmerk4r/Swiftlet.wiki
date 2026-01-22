@@ -261,15 +261,7 @@ Gets the HTML content inside an element (not including the element's own tag).
 
 ### Example
 
-```html
-<div id="content"><p>Hello</p><p>World</p></div>
-```
-
-```
-[Get Element By ID: "content"] ── Element ── [Get Inner HTML]
-                                                    │
-                                                    └── HTML: "<p>Hello</p><p>World</p>"
-```
+![](examples/05_get_inner_html.png)
 
 ---
 
@@ -294,6 +286,10 @@ Gets all direct child nodes of an element.
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Children | C | HTML Node (List) | Direct child nodes |
+
+### Example
+
+![](examples/05_get_node_children.png)
 
 ---
 
@@ -322,16 +318,7 @@ Gets all attributes of an element as key-value pairs.
 
 ### Example
 
-```html
-<a href="/page" class="link" data-id="123">Click</a>
-```
-
-```
-[Get Element...] ── Element ── [Get Attributes]
-                                      │
-                                      ├── Keys: ["href", "class", "data-id"]
-                                      └── Values: ["/page", "link", "123"]
-```
+![](examples/05_get_attributes.png)
 
 ---
 
@@ -359,11 +346,7 @@ Converts an HTML node back to an HTML string (outer HTML).
 
 ### Example
 
-```
-[Get Element By ID: "header"] ── Element ── [Stringify HTML Node]
-                                                   │
-                                                   └── HTML: "<div id=\"header\">...</div>"
-```
+![](examples/05_stringify_html_node.png)
 
 ---
 
@@ -379,43 +362,16 @@ Converts an HTML node back to an HTML string (outer HTML).
 </table>
 ```
 
-```
-[Read HTML] ── [Get Elements By Tag Name: "tr"]
-                        │
-                        └── [Get Elements By Tag Name: "td"]
-                                     │
-                                     └── [Get Inner HTML] ── cell contents
-```
+![](examples/05_extracting_table_data.png)
 
 ### Extracting Links from a Page
 
-```
-[GET Request: URL] ── Content ── [Read HTML]
-                                      │
-                                 [Get Elements By Tag Name: "a"]
-                                      │
-                                 [Get Attribute Value: "href"]
-                                      │
-                                 List of all link URLs
-```
+![](examples/05_extracting_links_from_a_page.png)
 
 ### Finding Specific Content
 
-```
-[Read HTML] ── [Get Element By ID: "main"]
-                        │
-               [Get Elements By Class Name: "article"]
-                        │
-               [Get Inner HTML]
-                        │
-               Article content text
-```
+![](examples/05_finding_specific_content.png)
 
 ### Scraping Images
 
-```
-[Read HTML] ── [Get Elements By Tag Name: "img"]
-                        │
-                        ├── [Get Attribute Value: "src"] ── Image URLs
-                        └── [Get Attribute Value: "alt"] ── Alt text
-```
+![](examples/05_scrape_images.png)
