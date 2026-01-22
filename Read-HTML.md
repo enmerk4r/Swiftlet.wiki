@@ -366,12 +366,64 @@ Converts an HTML node back to an HTML string (outer HTML).
 
 ### Extracting Links from a Page
 
+```html
+<!DOCTYPE html>
+  <html>
+  <body>
+    <nav>
+      <a href="https://example.com">Home</a>
+      <a href="https://example.com/products">Products</a>
+      <a href="https://example.com/about">About</a>
+    </nav>
+    <article>
+      <p>Check out <a href="https://github.com">GitHub</a> and <a href="https://stackoverflow.com">Stack Overflow</a>.</p>
+      <p>Download the <a href="/files/manual.pdf">manual</a>.</p>
+    </article>
+  </body>
+</html>
+```
+
 ![](examples/05_extracting_links_from_a_page.png)
 
 ### Finding Specific Content
 
+```html
+<!DOCTYPE html>
+  <html>
+  <body>
+    <aside>
+      <div class="article">Sidebar content (not matched)</div>
+    </aside>
+    <main id="main">
+      <div class="article">Breaking: Local cat wins award</div>
+      <div class="article">Weather forecast: Sunny all week</div>
+      <div class="article">Sports: Team wins championship</div>
+    </main>
+  </body>
+</html>
+```
+
 ![](examples/05_finding_specific_content.png)
 
 ### Scraping Images
+
+```html
+<!DOCTYPE html>
+  <html>
+  <body>
+    <header>
+      <img src="https://example.com/logo.png" alt="Company Logo">
+    </header>
+    <gallery>
+      <img src="https://example.com/photo1.jpg" alt="Mountain landscape">
+      <img src="https://example.com/photo2.jpg" alt="Ocean sunset">
+      <img src="https://example.com/photo3.jpg" alt="Forest trail">
+    </gallery>
+    <footer>
+      <img src="https://example.com/icon.svg" alt="Social icon">
+    </footer>
+  </body>
+</html>
+```
 
 ![](examples/05_scrape_images.png)
