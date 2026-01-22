@@ -32,11 +32,7 @@ Parses an XML string into a queryable document.
 
 ### Example
 
-```
-[GET Request: "https://api.example.com/data.xml"] ── Content ── [Parse XML]
-                                                                     │
-                                                                  Document ── (root element)
-```
+![](examples/06_parse_xml.png)
 
 ### Notes
 
@@ -72,17 +68,27 @@ Finds all elements with a specific XML tag name.
 ### Example
 
 ```xml
-<catalog>
-  <book><title>Book 1</title></book>
-  <book><title>Book 2</title></book>
-</catalog>
+<?xml version="1.0" encoding="UTF-8"?>
+  <catalog>
+    <book id="1" category="fiction">
+      <title>Neuromancer</title>
+      <author>William Gibson</author>
+      <price>14.99</price>
+    </book>
+    <book id="2" category="fiction">
+      <title>Blindsight</title>
+      <author>Peter Watts</author>
+      <price>15.50</price>
+    </book>
+    <book id="3" category="fiction">
+      <title>Steppenwolf</title>
+      <author>Hermann Hesse</author>
+      <price>10.99</price>
+    </book>
+  </catalog>
 ```
 
-```
-[Parse XML] ── Document ── [Get XML Elements By Tag: "book"]
-                                   │
-                                   └── Elements: [<book>...</book>, <book>...</book>]
-```
+![](examples/06_get_elements_by_tag_name.png)
 
 ---
 
@@ -124,11 +130,7 @@ Finds elements using an XPath expression (most powerful query method).
 
 ### Example: Complex Selection
 
-```
-[Parse XML] ── Document ── [Get XML Elements By XPath: "//book[@category='fiction']/title"]
-                                   │
-                                   └── Elements: [titles of fiction books]
-```
+![](examples/06_get_elements_by_xpath.png)
 
 ---
 
@@ -157,16 +159,7 @@ Gets the text content inside an XML element.
 
 ### Example
 
-```xml
-<title>The <em>Great</em> Gatsby</title>
-```
-
-```
-[Get XML Elements By Tag: "title"] ── Elements ── [Get XML Inner Text]
-                                                          │
-                                                          ├── InnerText: "The Great Gatsby"
-                                                          └── InnerXml: "The <em>Great</em> Gatsby"
-```
+![](examples/06_get_inner_xml.png)
 
 ---
 
@@ -197,6 +190,10 @@ Gets all direct child nodes of an XML element.
 - Returns only element nodes and non-whitespace text nodes
 - Whitespace-only text nodes are filtered out
 
+### Examples:
+
+![](examples/06_child_nodes.png)
+
 ---
 
 ## Get XML Attribute Value
@@ -224,15 +221,7 @@ Gets the value of a specific attribute from an XML element.
 
 ### Example
 
-```xml
-<book id="123" category="fiction">...</book>
-```
-
-```
-[Get XML Elements By Tag: "book"] ── Elements ── [Get XML Attribute Value: "id"]
-                                                          │
-                                                          └── Value: "123"
-```
+![](examples/06_get_attribute_value.png)
 
 ---
 
@@ -261,16 +250,7 @@ Gets all attributes from an XML element as key-value pairs.
 
 ### Example
 
-```xml
-<book id="123" category="fiction" lang="en">...</book>
-```
-
-```
-[Get XML Elements By Tag: "book"] ── Elements ── [Get XML Attributes]
-                                                        │
-                                                        ├── Names: ["id", "category", "lang"]
-                                                        └── Values: ["123", "fiction", "en"]
-```
+![](examples/06_get_attributes.png)
 
 ---
 
@@ -299,11 +279,7 @@ Converts an XML node back to a formatted XML string.
 
 ### Example
 
-```
-[Create XML Element] ── Element ── [Stringify XML Node]
-                                          │
-                                          └── XML: "<book id=\"123\">\n  <title>...</title>\n</book>"
-```
+![](examples/06_stringify_xml_node.png)
 
 Use this to:
 - Display XML in a panel for debugging
