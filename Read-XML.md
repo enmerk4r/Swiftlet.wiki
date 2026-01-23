@@ -296,38 +296,12 @@ Use this to:
 
 ### Extracting Data from RSS/Atom Feeds
 
-```
-[GET Request: RSS URL] ── Content ── [Parse XML]
-                                          │
-                                    [Get XML Elements By Tag: "item"]
-                                          │
-                                    [Get XML Elements By Tag: "title"]
-                                          │
-                                    [Get XML Inner Text] ── Article titles
-```
+![](examples/06_rss.png)
 
 ### Processing Configuration Files
 
-```xml
-<config>
-  <setting name="timeout" value="30"/>
-  <setting name="retries" value="3"/>
-</config>
-```
-
-```
-[Parse XML] ── [Get XML Elements By Tag: "setting"]
-                        │
-                        ├── [Get XML Attribute Value: "name"] ── Setting names
-                        └── [Get XML Attribute Value: "value"] ── Setting values
-```
+![](examples/06_processing_config_files.png)
 
 ### Building and Parsing XML Round-Trip
 
-```
-[Create XML Element] ── Element ── [Stringify XML Node] ── XML string
-                                                               │
-                                                         [Parse XML]
-                                                               │
-                                                         Back to queryable document
-```
+![](examples/06_round_trip.png)
