@@ -292,13 +292,7 @@ Use this to:
 
 ### Parsing a SOAP Response
 
-```
-[POST Request] ── Content ── [Parse XML]
-                                  │
-                             [Get XML Elements By XPath: "//soap:Body/*"]
-                                  │
-                             Response data
-```
+![](examples/06_parsing_soap_response.png)
 
 ### Extracting Data from RSS/Atom Feeds
 
