@@ -331,7 +331,9 @@ Here's a complete example of an HTTP API that computes the area of a rectangle:
 ![](examples/08_complete_server_5.png)
 
 Request:
+
 [POST] http://localhost:9000/api/area
+
 Body:
 ```
 [
