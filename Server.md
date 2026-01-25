@@ -137,13 +137,7 @@ Sends an HTTP response and closes the connection.
 
 ### Example: JSON API Endpoint
 
-```
-[Server Input] ── /api/data ── Request ──────────────────────────┐
-                                                                 │
-[Create JSON Object] ── [Create Text Body] ── Body ──────────────┤
-[Number: 200] ───────────────────────────── Status ──────────────┼── [Server Response]
-[Create HTTP Header: "Content-Type", "application/json"] ─ Headers ┘
-```
+See [Complete Server Example](#complete-server-example)
 
 ---
 
@@ -174,7 +168,7 @@ Extracts data from a Listener Request context.
 | Query Params | Q | Query Param (List) | URL query parameters |
 | Body | B | Request Body | Request body |
 
-### Complete Server Example
+### Server Example
 
 ![](examples/08_server_example.png)
 
@@ -208,15 +202,9 @@ Connects to a WebSocket server and enables bidirectional messaging.
 | Status | S | Text | Connection status |
 
 ### Example: Connecting to a WebSocket
+Here is an example of connecting to a remote WebSocket. After the initial connection, run the [Websocket Send](#websocket-send) component once to subscribe to a specific feed.
 
-```
-[Panel: "wss://echo.websocket.org"] ── URL ──┐
-[Boolean Toggle: True] ───────────────── Run ┼── [WebSocket Client]
-                                             │
-                                             ├── Connection ─→ [WebSocket Send]
-                                             ├── Message ───→ [Panel: latest message]
-                                             └── Status ────→ [Panel: "Connected"]
-```
+![](examples/08_websocket_client_remote.png)
 
 ---
 
@@ -280,29 +268,9 @@ Sends a message through an open WebSocket connection.
 | Success | OK | Boolean | True if message was sent |
 | Status | S | Text | Send status |
 
-### Example: Echo Server
+### Example
+See [Websocket Client](#websocket-client) and [Cross-Instance Communication](#cross-instance-communication)
 
-```
-[WebSocket Server: Port 3000]
-        │
-        ├── Connection ──────────────────┐
-        │                                │
-        └── Message ─ [Some Processing] ─┼── [WebSocket Send]
-                                         │
-                   [Button] ──── Send ───┘
-```
-
-### Example: Client Sending Messages
-
-```
-[WebSocket Client: "ws://localhost:3000"]
-        │
-        └── Connection ──────────────────┐
-                                         │
-[Panel: "Hello Server"] ─── Message ─────┼── [WebSocket Send]
-                                         │
-              [Button] ────── Send ──────┘
-```
 
 ---
 
@@ -348,40 +316,64 @@ Here's a complete example of an HTTP API that computes the area of a rectangle:
 
 ```
 1. Setup Server:
-   [Server Input: Port 8080] ── /api/area ── [Deconstruct Request]
+![](examples/08_complete_server_1.png)
 
 2. Parse Request:
-   [Deconstruct Request]
-       │
-       └── Body ── [Deconstruct Body] ── Text ── [Parse JSON String]
-                                                        │
-                                                [Read JSON Object]
-                                                        │
-                                          [Get JSON Object Key: "width"]
-                                          [Get JSON Object Key: "height"]
-                                                        │
-                                                [Read JSON Value] ── AsNumber
+![](examples/08_complete_server_2.png)
 
 3. Compute:
-   Width × Height ── Area
+![](examples/08_complete_server_3.png)
+
 
 4. Build Response:
-   [Panel: "result"] ─ Key ───┐
-   Area ─ [Create JSON Value] ┼─ [Create JSON Object] ── [Create Text Body]
-                                                                │
-                                                           Response Body
+![](examples/08_complete_server_4.png)
 
 5. Send Response:
-   [Deconstruct Request] ── Request ──┐
-   Response Body ───────── Body ──────┤
-   [Number: 200] ────────── Status ───┼── [Server Response]
+![](examples/08_complete_server_5.png)
 
 Request:
-POST http://localhost:8080/api/area
-Body: {"width": 10, "height": 5}
+[POST] http://localhost:9000/api/area
+Body:
+```
+[
+  [
+    3.9,
+    17.6,
+    0.0
+  ],
+  [
+    7.2,
+    5.5,
+    0.0
+  ],
+  [
+    21.5,
+    2.6,
+    0.0
+  ],
+  [
+    21.5,
+    14.3,
+    0.0
+  ],
+  [
+    11.0,
+    12.5,
+    0.0
+  ],
+  [
+    3.9,
+    17.6,
+    0.0
+  ]
+]
+```
 
 Response:
-{"result": 50}
+```
+{
+    "area": 151.525
+}
 ```
 
 ---
@@ -391,19 +383,11 @@ Response:
 WebSocket components enable communication between different Grasshopper instances:
 
 **Instance A (Server):**
-```
-[WebSocket Server: Port 3000]
-    │
-    ├── Connection ── Store for replies
-    └── Message ─── Process request ─── Reply via [WebSocket Send]
-```
+
+![](examples/08_websocket_server_local.png)
 
 **Instance B (Client):**
-```
-[WebSocket Client: "ws://localhost:3000"]
-    │
-    ├── Connection ── For sending requests
-    └── Message ─── Receive responses
-```
+
+![](examples/08_websocket_client_local.png)
 
 This enables distributed processing, remote control, and multi-machine workflows.
