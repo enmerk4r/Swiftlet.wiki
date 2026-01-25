@@ -2,6 +2,21 @@
 
 Components for sending HTTP requests and handling responses.
 
+## Components
+
+- [GET Request](#get-request)
+- [POST Request](#post-request)
+- [PUT Request](#put-request)
+- [DELETE Request](#delete-request)
+- [PATCH Request](#patch-request)
+- [HTTP Request](#http-request)
+- [UDP Stream](#udp-stream)
+- [Throttle](#throttle)
+- [Deconstruct Components](#deconstruct-components)
+- [Large File Operations](#large-file-operations)
+
+---
+
 ## GET Request
 
 Sends an HTTP GET request to retrieve data from a URL.

@@ -2,6 +2,20 @@
 
 Utility components for data conversion, encoding, file operations, and more.
 
+## Components
+
+- [Text/Bytes Conversion](#textbytes-conversion)
+- [Base64 Encoding](#base64-encoding)
+- [File I/O](#file-io)
+- [Compression](#compression)
+- [CSV Handling](#csv-handling)
+- [QR Codes](#qr-codes)
+- [Bitmap Operations](#bitmap-operations)
+- [Color Conversion](#color-conversion)
+- [Other Utilities](#other-utilities)
+
+---
+
 ## Text/Bytes Conversion
 
 ### Text To Byte Array

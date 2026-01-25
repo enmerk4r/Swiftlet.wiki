@@ -2,6 +2,22 @@
 
 Components for parsing and querying HTML documents. Useful for web scraping and processing HTML responses.
 
+## Components
+
+- [Read HTML](#read-html)
+- [Get Element By ID](#get-element-by-id)
+- [Get Elements By Class Name](#get-elements-by-class-name)
+- [Get Elements By Tag Name](#get-elements-by-tag-name)
+- [Get Elements By XPath](#get-elements-by-xpath)
+- [Get Elements By Attribute Value](#get-elements-by-attribute-value)
+- [Get Attribute Value](#get-attribute-value)
+- [Get Inner HTML](#get-inner-html)
+- [Get Node Children](#get-node-children)
+- [Get Attributes](#get-attributes)
+- [Stringify HTML Node](#stringify-html-node)
+
+---
+
 ## Overview
 
 Swiftlet uses HtmlAgilityPack internally to parse HTML. The main data type is `HtmlNode`, which represents any element in the HTML document tree.

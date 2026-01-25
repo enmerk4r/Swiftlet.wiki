@@ -2,6 +2,19 @@
 
 Components for building HTTP servers and WebSocket communication within Grasshopper.
 
+## Components
+
+- [HTTP Listener](#http-listener)
+- [Server Input](#server-input)
+- [Server Response](#server-response)
+- [Deconstruct Request](#deconstruct-request)
+- [WebSocket Client](#websocket-client)
+- [WebSocket Server](#websocket-server)
+- [WebSocket Send](#websocket-send)
+- [UDP Listener](#udp-listener)
+
+---
+
 ## Overview
 
 Swiftlet provides server-side capabilities that let you:

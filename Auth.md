@@ -2,6 +2,16 @@
 
 Swiftlet provides components for creating authentication headers that work with most web APIs. These components generate `HTTP Header` objects that can be connected directly to the Headers input of any request component.
 
+## Components
+
+- [Basic Auth](#basic-auth)
+- [Bearer Token Auth](#bearer-token-auth)
+- [API Key](#api-key)
+- [OAuth Authorize](#oauth-authorize)
+- [OAuth Token](#oauth-token)
+
+---
+
 ## Basic Auth
 
 Creates an `Authorization` header for HTTP Basic Authentication.

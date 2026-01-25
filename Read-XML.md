@@ -2,6 +2,19 @@
 
 Components for parsing and querying XML documents. Useful for working with SOAP APIs, configuration files, and other XML-based data formats.
 
+## Components
+
+- [Parse XML](#parse-xml)
+- [Get XML Elements By Tag](#get-xml-elements-by-tag)
+- [Get XML Elements By XPath](#get-xml-elements-by-xpath)
+- [Get XML Inner Text](#get-xml-inner-text)
+- [Get XML Child Nodes](#get-xml-child-nodes)
+- [Get XML Attribute Value](#get-xml-attribute-value)
+- [Get XML Attributes](#get-xml-attributes)
+- [Stringify XML Node](#stringify-xml-node)
+
+---
+
 ## Overview
 
 Swiftlet uses .NET's System.Xml internally to parse XML. The main data type is `XML Node`, which represents any element in the XML document tree.

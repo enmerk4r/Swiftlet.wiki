@@ -2,6 +2,16 @@
 
 Components for implementing Model Context Protocol (MCP) servers, allowing MCP-compatible AI agents to call Grasshopper-defined tools.
 
+## Components
+
+- [Define Tool Parameter](#define-tool-parameter)
+- [Define Tool](#define-tool)
+- [MCP Server](#mcp-server)
+- [Deconstruct Tool Call](#deconstruct-tool-call)
+- [MCP Tool Response](#mcp-tool-response)
+
+---
+
 ## Overview
 
 The Model Context Protocol (MCP) is an open standard for connecting AI models to external tools and data sources. Swiftlet implements an MCP server that exposes Grasshopper definitions as callable tools for AI clients.
