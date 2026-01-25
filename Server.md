@@ -385,7 +385,7 @@ WebSocket components enable communication between different Grasshopper instance
 
 **Instance A (Server):**
 
-![](examples/08_websocket_server_local.png)
+![](examples/08_websocket_server_local_sm.png)
 
 **Instance B (Client):**
 
