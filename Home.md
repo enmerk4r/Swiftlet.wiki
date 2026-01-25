@@ -4,7 +4,7 @@
 
 **Swiftlet** is a Grasshopper plugin that lets you interact with Web APIs directly from Grasshopper. It's essentially cURL for Grasshopper - a general-purpose HTTP client that also provides server-side capabilities for receiving HTTP requests, WebSocket communication, and implementing MCP (Model Context Protocol) servers.
 
-### Example of ChatGPT completions:
+### Example of calling ChatGPT API:
 
 ![](examples/00_chatgpt.png)
 
