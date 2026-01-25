@@ -330,11 +330,11 @@ Here's a complete example of an HTTP API that computes the area of a rectangle:
 5. Send Response:
 ![](examples/08_complete_server_5.png)
 
-Request:
+**Request:**
 
 [POST] http://localhost:9000/api/area
 
-Body:
+**Body:**
 ```
 [
   [
@@ -370,7 +370,7 @@ Body:
 ]
 ```
 
-Response:
+**Response:**
 ```
 {
     "area": 151.525
