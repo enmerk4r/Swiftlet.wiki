@@ -314,7 +314,6 @@ Listens for UDP datagrams on a specified port.
 
 Here's a complete example of an HTTP API that computes the area of a rectangle:
 
-```
 1. Setup Server:
 ![](examples/08_complete_server_1.png)
 
