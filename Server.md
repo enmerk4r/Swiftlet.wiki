@@ -14,8 +14,8 @@ Components for building HTTP servers and WebSocket communication within Grasshop
 - [UDP Listener](#udp-listener)
 
 ## Additional Examples:
-- [Complete Server Example](#complete-server-example)
-- [Cross-Intance Communication](#cross-instance-communication)
+- [Complete HTTP Server Example](#complete-http-server-example)
+- [Cross-Intance WebScket Communication](#cross-instance-websocket-communication)
 
 ---
 
@@ -314,7 +314,7 @@ Listens for UDP datagrams on a specified port.
 
 ---
 
-## Complete Server Example
+## Complete HTTP Server Example
 
 Here's a complete example of an HTTP API that computes the area of a rectangle:
 
@@ -383,7 +383,7 @@ Here's a complete example of an HTTP API that computes the area of a rectangle:
 
 ---
 
-## Cross-Instance Communication
+## Cross-Instance WebSocket Communication
 
 WebSocket components enable communication between different Grasshopper instances:
 
