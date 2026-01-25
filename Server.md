@@ -106,7 +106,7 @@ Each output provides a **Listener Request** that must be passed to Server Respon
 
 ### Example: Multi-Route Server
 
-![](examples/08_server_input.png)
+![](examples/08_server_input_sm.png)
 
 ---
 
