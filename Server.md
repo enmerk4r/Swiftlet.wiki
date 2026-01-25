@@ -57,6 +57,10 @@ A simple HTTP listener that outputs request information without holding the conn
 - The connection is automatically closed after receiving the request
 - Useful for webhooks and notifications where you don't need to send a custom response
 
+### Example
+
+![](examples/08_http_listener.png)
+
 ---
 
 ## Server Input
@@ -102,13 +106,7 @@ Each output provides a **Listener Request** that must be passed to Server Respon
 
 ### Example: Multi-Route Server
 
-```
-[Server Input: Port 8080]
-    │
-    ├── / ──────────────→ Homepage logic ──→ [Server Response]
-    ├── /api/compute ───→ Compute logic ───→ [Server Response]
-    └── /health ────────→ Health check ────→ [Server Response]
-```
+![](examples/08_server_input.png)
 
 ---
 
@@ -178,14 +176,7 @@ Extracts data from a Listener Request context.
 
 ### Complete Server Example
 
-```
-[Server Input: 8080] ── /api/echo ── [Deconstruct Request]
-                                            │
-                                            ├── Request ──────────────┐
-                                            ├── Body ─ [Deconstruct Body] ─ Text ─ [Process] ─ [Create Text Body]
-                                            │                                                          │
-                                            └──────────────────────────────────────────────────────────┼── [Server Response]
-```
+![](examples/08_server_example.png)
 
 ---
 
@@ -345,6 +336,9 @@ Listens for UDP datagrams on a specified port.
 - UDP is connectionless; each datagram is independent
 - No guaranteed delivery or ordering
 - Useful for real-time data where occasional loss is acceptable
+
+## Example
+![](examples/08_udp_lstener.png)
 
 ---
 
