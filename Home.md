@@ -71,35 +71,15 @@ Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 
 ### Fetching Data from a REST API
 
-```
-[Panel: "https://api.example.com/data"]
-        |
-    [GET Request]
-        |
-    [Parse JSON String]
-        |
-    [Read JSON Object]
-        |
-    Keys, Values
-```
+![](examples/00_api_call.png)
 
 ### Uploading a File
 
-```
-[File Path] → [File To Byte Array] → [Create Multipart Field Bytes]
-                                              |
-                                    [Create Multipart Form Body]
-                                              |
-                                        [POST Request]
-```
+![](examples/00_file_upload.png)
 
 ### Building an HTTP Server
 
-```
-[Port: 8080] → [Server Input] → [Deconstruct Request] → [Your Logic]
-                    |                                        |
-             Request Context ──────────────────────────────→ [Server Response]
-```
+![](examples/08_server_example.png)
 
 ## Support
 

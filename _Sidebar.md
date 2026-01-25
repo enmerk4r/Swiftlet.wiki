@@ -78,15 +78,15 @@
 - [Color Conversion](Utilities#color-conversion)
 - [Other Utilities](Utilities#other-utilities)
 
-### Listen
-- [HTTP Listener](Listen#http-listener)
-- [Server Input](Listen#server-input)
-- [Server Response](Listen#server-response)
-- [Deconstruct Request](Listen#deconstruct-request)
-- [WebSocket Client](Listen#websocket-client)
-- [WebSocket Server](Listen#websocket-server)
-- [WebSocket Send](Listen#websocket-send)
-- [UDP Listener](Listen#udp-listener)
+### Server
+- [HTTP Listener](Server#http-listener)
+- [Server Input](Server#server-input)
+- [Server Response](Server#server-response)
+- [Deconstruct Request](Server#deconstruct-request)
+- [WebSocket Client](Server#websocket-client)
+- [WebSocket Server](Server#websocket-server)
+- [WebSocket Send](Server#websocket-send)
+- [UDP Listener](Server#udp-listener)
 
 ### MCP
 - [MCP Overview](MCP#overview)
