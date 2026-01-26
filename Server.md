@@ -339,7 +339,7 @@ Here's a complete example of an HTTP API that computes the area of a rectangle:
 [POST] http://localhost:9000/api/area
 
 **Body:**
-```
+```json
 [
   [
     3.9,

@@ -10,6 +10,9 @@ Components for implementing Model Context Protocol (MCP) servers, allowing MCP-c
 - [Deconstruct Tool Call](#deconstruct-tool-call)
 - [MCP Tool Response](#mcp-tool-response)
 
+## Additional Examples:
+- [2D Metaball Calculator](#complete-example-2d-metaball-calculator)
+
 ---
 
 ## Overview
@@ -228,59 +231,27 @@ Sends a response back to the AI client.
 
 ---
 
-## Complete Example: Circle Area Calculator
+## Complete Example: 2D Metaball Calculator
 
 ### 1. Define the Tool
 
-```
-Parameters:
-[Panel: "radius"] ─ Name ──────┐
-[Panel: "number"] ─ Type ──────┼── [Define Tool Parameter]
-[Panel: "Circle radius in drawing units"] ─ Description
-
-Tool:
-[Panel: "compute_circle_area"] ─────────────────────────── Name
-[Panel: "Computes the area of a circle given its radius"] ─ Description
-[Define Tool Parameter] ──────────────────────────────────→ Parameters
-
-[Define Tool] ── Tool
-```
+![](examples/09_mcp_complete_example_1.png)
 
 ### 2. Setup Server
 
-```
-[Define Tool] ── Tools ── [MCP Server: Port 3001]
-                               │
-                               └── compute_circle_area ── [Deconstruct Tool Call]
-```
+![](examples/09_mcp_complete_example_2.png)
 
 ### 3. Extract Arguments
 
-```
-[Deconstruct Tool Call]
-    │
-    ├── Request ───────────────────────────────────→ (to response)
-    │
-    └── Arguments ── [Get JSON Object Key: "radius"]
-                            │
-                     [Read JSON Value] ── AsNumber ── radius
-```
+![](examples/09_mcp_complete_example_3.png)
 
 ### 4. Compute Result
 
-```
-radius ── [Multiplication: π × radius²] ── area
-```
+![](examples/09_mcp_complete_example_4.png)
 
 ### 5. Send Response
 
-```
-[Panel: "area"] ───────────────── Key ───┐
-area ── [Create JSON Value] ─────── Value ┼── [Create JSON Object]
-                                                       │
-                                                    Content ──┐
-[Deconstruct Tool Call] ── Request ───────────────────────────┼── [MCP Tool Response]
-```
+![](examples/09_mcp_complete_example_5.png)
 
 ---
 
