@@ -45,22 +45,15 @@ Build the solution for each Rhino target:
 
 3. Copy `manifest.yml` from a previous distribution and update the `version` field
 
-### 4. Build MCP Bridge Executables
+### 4. Build MCP Bridge Executable
 
-Build the SwiftletBridge for all platforms:
+The build script automatically builds SwiftletBridge. For manual builds:
 
 ```powershell
-# Windows
 dotnet publish SwiftletBridge/SwiftletBridge.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=true
-
-# macOS Intel
-dotnet publish SwiftletBridge/SwiftletBridge.csproj -c Release -r osx-x64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=true
-
-# macOS Apple Silicon
-dotnet publish SwiftletBridge/SwiftletBridge.csproj -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=true
 ```
 
-Create an `mcp/` subfolder and copy the executables there.
+Copy `SwiftletBridge.exe` to the dist folder.
 
 ### 5. Create the Yak Package
 
@@ -89,11 +82,8 @@ Swiftlet-X.X.X.yak
 ├── HtmlAgilityPack.dll       # HTML parsing
 ├── Newtonsoft.Json.dll       # JSON handling (Rhino 7+ only)
 ├── QRCoder.dll               # QR code generation
-├── manifest.yml              # Package manifest
-└── mcp/
-    ├── SwiftletBridge.exe          # Windows MCP bridge
-    ├── SwiftletBridge-macos-x64    # macOS Intel bridge
-    └── SwiftletBridge-macos-arm64  # macOS Apple Silicon bridge
+├── SwiftletBridge.exe        # MCP bridge for Claude Desktop
+└── manifest.yml              # Package manifest
 ```
 
 ## Publishing to Yak
@@ -209,26 +199,14 @@ After each release:
 3. Update the README with new features
 4. Update this wiki documentation if needed
 
-## macOS Compatibility
+## Platform Support
 
-Swiftlet is currently **Windows-only**. The following dependencies prevent macOS support:
+Swiftlet is **Windows-only** due to the following dependencies:
 
-| Dependency | Usage | macOS Alternative |
-|------------|-------|-------------------|
-| System.Drawing (GDI+) | Bitmap components, QR codes, icons | SkiaSharp or disable components |
-| System.Windows.Forms | Clipboard, MessageBox, context menus | Eto.Forms (ships with Rhino Mac) |
-| rundll32.exe | OAuth browser launch | `open` command on macOS |
+| Dependency | Usage |
+|------------|-------|
+| System.Drawing (GDI+) | Bitmap components, QR codes, component icons |
+| System.Windows.Forms | Clipboard, MessageBox, context menus |
+| rundll32.exe | OAuth browser launch |
 
-**Components that would work on Mac** (if dependencies were resolved):
-- All HTTP request components
-- All JSON/HTML/XML parsing
-- WebSocket client/server
-- HTTP server components
-- MCP server (except "Copy Config" menu)
-- Most utilities (Base64, compression, CSV)
-
-**Future Mac support** would require:
-1. Conditional compilation for WinForms vs Eto.Forms
-2. Platform-aware process launching for OAuth
-3. SkiaSharp for cross-platform image handling, or disabling bitmap components on Mac
-4. Platform detection for MCP bridge path selection
+There are no plans for macOS support at this time.

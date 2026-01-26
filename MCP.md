@@ -272,11 +272,6 @@ http://localhost:3001/mcp/
 
 For MCP hosts that use stdio transport, use the SwiftletBridge executable to bridge between stdio and HTTP.
 
-**Bridge executables included:**
-- `SwiftletBridge.exe` - Windows
-- `SwiftletBridge-macos-arm64` - macOS Apple Silicon
-- `SwiftletBridge-macos-x64` - macOS Intel
-
 **Usage:**
 ```bash
 SwiftletBridge.exe http://localhost:3001/mcp/
@@ -288,41 +283,19 @@ The bridge reads JSON-RPC messages from stdin and forwards them to the HTTP serv
 
 Most stdio-based MCP hosts use a JSON configuration file. Here's a typical configuration pattern:
 
-**Windows:**
 ```json
 {
   "mcpServers": {
     "Swiftlet": {
-      "command": "C:\\path\\to\\Swiftlet\\mcp\\SwiftletBridge.exe",
+      "command": "C:\\path\\to\\SwiftletBridge.exe",
       "args": ["http://localhost:3001/mcp/"]
     }
   }
 }
 ```
 
-**macOS (Apple Silicon):**
-```json
-{
-  "mcpServers": {
-    "Swiftlet": {
-      "command": "/path/to/Swiftlet/mcp/SwiftletBridge-macos-arm64",
-      "args": ["http://localhost:3001/mcp/"]
-    }
-  }
-}
-```
-
-**macOS (Intel):**
-```json
-{
-  "mcpServers": {
-    "Swiftlet": {
-      "command": "/path/to/Swiftlet/mcp/SwiftletBridge-macos-x64",
-      "args": ["http://localhost:3001/mcp/"]
-    }
-  }
-}
-```
+**Example config file locations:**
+- Claude Desktop: `%APPDATA%\Claude\claude_desktop_config.json`
 
 Consult your MCP host's documentation for the specific configuration file location and format.
 
