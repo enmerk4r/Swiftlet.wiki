@@ -6,7 +6,7 @@ Instructions for building and deploying Swiftlet via the Yak package manager.
 
 Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/), McNeel's package manager for Rhino and Grasshopper plugins.
 
-> **Platform Support:** Swiftlet is currently **Windows-only** due to dependencies on System.Drawing (GDI+) and System.Windows.Forms. The Yak packages are built with `--platform=win`.
+> **Platform Support:** Swiftlet is **Windows-only** due to dependencies on System.Drawing (GDI+) and System.Windows.Forms.
 
 ## Prerequisites
 
@@ -14,199 +14,122 @@ Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/)
 - .NET Framework 4.6.2 and 4.8 SDKs
 - .NET 7.0 SDK (for Rhino 8 plugin)
 - .NET 8.0 SDK (for SwiftletBridge)
-- PowerShell 5.0+
-- Rhino 7+ (includes Yak CLI)
-- Windows (Swiftlet is Windows-only)
+- Rhino 7 or 8 (includes Yak CLI)
 
-## Building the Package
+## Building Packages
 
-### 1. Update Version Numbers
+### 1. Update Version
 
-Edit version in:
-- `Swiftlet/Properties/AssemblyInfo.cs`
-- `Yak/manifest-template.yml`
+Edit version in two places:
+- `Swiftlet/Swiftlet.csproj` - the `<Version>` property
+- `Yak/manifest-template.yml` - the `version` field
 
-### 2. Build All Configurations
+### 2. Build Release Configurations
 
-Build the solution for each Rhino target:
-- **Rhino 6**: .NET Framework 4.6.2 with `RHINO6` define
-- **Rhino 7**: .NET Framework 4.8 with `RHINO7` define
-- **Rhino 8**: .NET 7.0 with `RHINO8` define
+In Visual Studio, build all three Release configurations:
+- `Release-Rhino6`
+- `Release-Rhino7`
+- `Release-Rhino8`
 
-### 3. Prepare the Distribution
+The post-build script automatically:
+- Creates `Yak/dist-{version}/` folder
+- Copies `Swiftlet.gha` and dependencies
+- Builds `SwiftletBridge.exe`
+- Generates `manifest.yml` from template
+- Runs `yak build --platform=win` (or creates ZIP for Rhino 6)
 
-1. Create a new folder in the `\Yak` directory following the naming convention (e.g., `dist-0.2.0`)
+### 3. Verify Output
 
-2. Copy required files to the distribution folder:
-   - `Swiftlet.gha` (main plugin)
-   - `HtmlAgilityPack.dll`
-   - `Newtonsoft.Json.dll` (for Rhino 7/8 only)
-   - `QRCoder.dll`
-
-3. Copy `manifest.yml` from a previous distribution and update the `version` field
-
-### 4. Build MCP Bridge Executable
-
-The build script automatically builds SwiftletBridge. For manual builds:
-
-```powershell
-dotnet publish SwiftletBridge/SwiftletBridge.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=true
-```
-
-Copy `SwiftletBridge.exe` to the dist folder.
-
-### 5. Create the Yak Package
-
-Open Command Prompt in your distribution directory:
-
-```bash
-# Build the package
-"C:\Program Files\Rhino 7\System\Yak.exe" build
-```
-
-### 6. Package Naming
-
-The build script automatically creates packages with the correct distribution tags:
-
-- Rhino 6: `swiftlet-x.x.x-rh6_18-win.zip` (manual rename to `.yak` required)
-- Rhino 7: `swiftlet-x.x.x-rh7_0-win.yak`
-- Rhino 8: `swiftlet-x.x.x-rh8_0-win.yak`
-
-Note: Rhino 6 doesn't include Yak CLI, so a ZIP is created instead.
-
-## Package Contents
+After building, check `Yak/dist-{version}/` for:
 
 ```
-Swiftlet-X.X.X.yak
-├── Swiftlet.gha              # Main plugin assembly
-├── HtmlAgilityPack.dll       # HTML parsing
-├── Newtonsoft.Json.dll       # JSON handling (Rhino 7+ only)
-├── QRCoder.dll               # QR code generation
-├── SwiftletBridge.exe        # MCP bridge for Claude Desktop
-└── manifest.yml              # Package manifest
+dist-0.2.0/
+├── Swiftlet.gha
+├── HtmlAgilityPack.dll
+├── Newtonsoft.Json.dll
+├── QRCoder.dll
+├── SwiftletBridge.exe
+├── manifest.yml
+├── swiftlet-0.2.0-rh6_18-win.zip   (for manual distribution)
+├── swiftlet-0.2.0-rh7_0-win.yak
+└── swiftlet-0.2.0-rh8_0-win.yak
 ```
 
 ## Publishing to Yak
 
 ### 1. Login
 
-```bash
-"C:\Program Files\Rhino 7\System\Yak.exe" login
+```powershell
+& "C:\Program Files\Rhino 8\System\Yak.exe" login
 ```
 
 ### 2. Push Packages
 
-```bash
-# Rhino 6 package
-"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh6_18-win.yak
+```powershell
+cd Yak\dist-0.2.0
 
-# Rhino 7 package
-"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh7_0-win.yak
-
-# Rhino 8 package (if separate)
-"C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-x.x.x-rh8_0-win.yak
+& "C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-0.2.0-rh7_0-win.yak
+& "C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-0.2.0-rh8_0-win.yak
 ```
+
+> **Note:** Rhino 6 doesn't have a Package Manager. The ZIP file is for manual distribution (e.g., attach to GitHub releases). Users extract it to `%APPDATA%\Grasshopper\Libraries\`.
 
 ### 3. Verify Upload
 
-```bash
-"C:\Program Files\Rhino 7\System\Yak.exe" search --all --prerelease swiftlet
+```powershell
+& "C:\Program Files\Rhino 8\System\Yak.exe" search --all --prerelease swiftlet
 ```
 
-Or check the package page: https://yak.rhino3d.com/packages/swiftlet
-
-## manifest.yml Structure
-
-```yaml
-name: swiftlet
-version: 0.2.0
-authors:
-  - Sergey Pigach
-description: >
-  HTTP client and server for Grasshopper. Make API requests,
-  parse JSON/HTML responses, build HTTP servers, and expose
-  tools to AI clients via MCP.
-url: https://github.com/enmerk4r/Swiftlet
-keywords:
-  - http
-  - api
-  - rest
-  - json
-  - html
-  - web
-  - websocket
-  - mcp
-  - grasshopper
-```
-
-## Version Compatibility
-
-| Swiftlet Version | Rhino 6 | Rhino 7 | Rhino 8 |
-|------------------|---------|---------|---------|
-| 0.1.x | Yes | Yes | No |
-| 0.2.x | Yes | Yes | Yes |
+Or check: https://yak.rhino3d.com/packages/swiftlet
 
 ## Testing Before Release
 
 ### Local Installation
 
-Copy files to your Grasshopper libraries folder:
-- **Windows**: `%APPDATA%\Grasshopper\Libraries\`
+Copy files to `%APPDATA%\Grasshopper\Libraries\`
 
 ### Test Checklist
 
-- [ ] GET/POST/PUT/DELETE requests work
+- [ ] HTTP requests (GET, POST, PUT, DELETE)
 - [ ] JSON parsing and creation
 - [ ] HTML parsing
-- [ ] WebSocket client connection
-- [ ] WebSocket server accepts connections
-- [ ] MCP server starts and responds
-- [ ] MCP bridge connects to MCP host
-- [ ] All utilities (Base64, QR, CSV, etc.)
-
-### Test All Rhino Versions
-
-If possible, test on Rhino 6, 7, and 8 to ensure compatibility.
+- [ ] WebSocket client/server
+- [ ] MCP server and bridge
+- [ ] Utilities (Base64, QR, CSV, etc.)
 
 ## Troubleshooting
 
 ### "Assembly not found" Errors
 
-Ensure all dependencies are in the same folder as `Swiftlet.gha`:
+Ensure dependencies are alongside `Swiftlet.gha`:
 - HtmlAgilityPack.dll
-- Newtonsoft.Json.dll (Rhino 7/8)
+- Newtonsoft.Json.dll (Rhino 7/8 only)
 - QRCoder.dll
 
 ### MCP Bridge Issues
 
-- Verify bridge executables are in `mcp/` subfolder
-- Check MCP host config paths are correct
+- Verify `SwiftletBridge.exe` path in MCP host config
 - Ensure MCP Server component is running before starting the MCP host
-
-### Version Conflicts
-
-If users have multiple versions, Grasshopper may load the wrong one. Recommend removing old versions before updating.
 
 ### Rhino 6 Newtonsoft Conflicts
 
-Rhino 6 ships with its own Newtonsoft.Json. Do NOT include the DLL in the Rhino 6 package.
+Rhino 6 ships with Newtonsoft.Json. The DLL is included but shouldn't cause issues.
 
-## Housekeeping
+## Version Compatibility
 
-After each release:
-1. Create a GitHub release with release notes
-2. Attach the Yak packages to the release
-3. Update the README with new features
-4. Update this wiki documentation if needed
+| Swiftlet | Rhino 6 | Rhino 7 | Rhino 8 |
+|----------|---------|---------|---------|
+| 0.1.x    | Yes (manual) | Yes | No      |
+| 0.2.x    | Yes (manual) | Yes | Yes     |
+
+*Rhino 6 requires manual installation (no Package Manager).*
 
 ## Platform Support
 
-Swiftlet is **Windows-only** due to the following dependencies:
+Swiftlet is **Windows-only** due to:
 
 | Dependency | Usage |
 |------------|-------|
-| System.Drawing (GDI+) | Bitmap components, QR codes, component icons |
+| System.Drawing (GDI+) | Bitmap components, QR codes, icons |
 | System.Windows.Forms | Clipboard, MessageBox, context menus |
 | rundll32.exe | OAuth browser launch |
-
-There are no plans for macOS support at this time.
