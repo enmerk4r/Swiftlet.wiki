@@ -2,6 +2,8 @@
 
 Components for implementing Model Context Protocol (MCP) servers, allowing MCP-compatible AI agents to call Grasshopper-defined tools.
 
+![](examples/09_claude_screenshot.png)
+
 ## Components
 
 - [Define Tool Parameter](#define-tool-parameter)
