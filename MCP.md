@@ -68,12 +68,7 @@ Creates a parameter definition for an MCP tool.
 
 ### Example
 
-```
-[Panel: "radius"] ────────── Name ──────┐
-[Panel: "number"] ────────── Type ──────┤
-[Panel: "Circle radius"] ── Description ┼── [Define Tool Parameter]
-[Boolean: True] ─────────── Required ───┘
-```
+![](examples/09_mcp_param_definition.png)
 
 ---
 
@@ -109,14 +104,7 @@ Creates a tool definition from a name, description, and parameters.
 
 ### Example: Define a Circle Area Tool
 
-```
-[Panel: "compute_circle_area"] ────────────────────────────────── Name
-[Panel: "Computes the area of a circle given its radius"] ─────── Description
-
-[Define Tool Parameter: "radius", "number", "Circle radius"] ───→ Parameters
-
-[Define Tool] ── Tool ──→ [MCP Server]
-```
+![](examples/09_mcp_tool_definition.png)
 
 ---
 
@@ -148,15 +136,26 @@ Outputs are created dynamically based on tool definitions:
 
 When the AI calls a tool, the corresponding output emits an `MCP Tool Call Request` containing the call arguments.
 
+### MCP Host Config
+In order to connect to the server using your favorite desktop chat app or coding IDE, simply right-click on the component and select `Copy MCP Config`. This will copy the following configuration to the clipboard:
+
+```json
+{
+  "mcpServers": {
+    "Swiftlet": {
+      "command": "path\\to\\SwiftletBridge.exe",
+      "args": [
+        "http://localhost:5555/mcp/"
+      ]
+    }
+  }
+}
+```
+Then place this inside the appropriate configuration file (e.g. `claude_desktop_config.json` for Claude Desktop)
+
 ### Example
 
-```
-[Define Tool: "compute_area"] ──┐
-[Define Tool: "create_grid"] ───┼── Tools ── [MCP Server: Port 3001]
-                                               │
-                                               ├── compute_area ─→ Handle area calls
-                                               └── create_grid ──→ Handle grid calls
-```
+![](examples/09_mcp_server.png)
 
 ### Server URL
 
@@ -192,11 +191,7 @@ Extracts information from an MCP tool call request.
 
 Use JSON components to extract argument values:
 
-```
-[Deconstruct Tool Call] ── Arguments ── [Get JSON Object Key: "radius"]
-                                                   │
-                                           [Read JSON Value] ── AsNumber ── radius value
-```
+![](examples/09_mcp_deconstruct_tool_call.png)
 
 ---
 
@@ -225,18 +220,11 @@ Sends a response back to the AI client.
 | Success | OK | Boolean | True if response was sent |
 
 ### Response Types
+- Succes
+- Failure
 
-**Success Response:**
-```
-[Create JSON Object with result] ── Content ──┐
-[Boolean: False] ───────────────── IsError ───┼── [MCP Tool Response]
-```
-
-**Error Response:**
-```
-[Panel: "Invalid radius value"] ─ [Create JSON Value] ── Content ──┐
-[Boolean: True] ──────────────────────────────────────── IsError ──┼── [MCP Tool Response]
-```
+### Examples
+![](examples/09_mcp_complete_server.png)
 
 ---
 
