@@ -6,11 +6,14 @@ Instructions for building and deploying Swiftlet via the Yak package manager.
 
 Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/), McNeel's package manager for Rhino and Grasshopper plugins.
 
+> **Platform Support:** Swiftlet is currently **Windows-only** due to dependencies on System.Drawing (GDI+) and System.Windows.Forms. The Yak packages are built with `--platform=win`.
+
 ## Prerequisites
 
 - Visual Studio 2022 or later
 - .NET Framework 4.6.2 and 4.8 SDKs
-- .NET 7.0 SDK (for Rhino 8)
+- .NET 7.0 SDK (for Rhino 8 plugin)
+- .NET 8.0 SDK (for SwiftletBridge)
 - PowerShell 5.0+
 - Rhino 7+ (includes Yak CLI)
 
@@ -67,16 +70,15 @@ Open Command Prompt in your distribution directory:
 "C:\Program Files\Rhino 7\System\Yak.exe" build
 ```
 
-### 6. Create Platform-Specific Packages
+### 6. Package Naming
 
-For Rhino 6 and 7 compatibility:
+The build script automatically creates packages with the correct distribution tags:
 
-1. The built package is for Rhino 6 by default
-2. Make a copy and rename for Rhino 7: `swiftlet-x.x.x-rh7_0-any.yak`
-3. For the Rhino 6 package:
-   - Change extension to `.zip`
-   - Delete `Newtonsoft.Json.dll` (ships with Rhino 6)
-   - Rename back to `.yak`
+- Rhino 6: `swiftlet-x.x.x-rh6_18-win.zip` (manual rename to `.yak` required)
+- Rhino 7: `swiftlet-x.x.x-rh7_0-win.yak`
+- Rhino 8: `swiftlet-x.x.x-rh8_0-win.yak`
+
+Note: Rhino 6 doesn't include Yak CLI, so a ZIP is created instead.
 
 ## Package Contents
 
@@ -105,13 +107,13 @@ Swiftlet-X.X.X.yak
 
 ```bash
 # Rhino 6 package
-"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh6_18-any.yak
+"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh6_18-win.yak
 
 # Rhino 7 package
-"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh7_0-any.yak
+"C:\Program Files\Rhino 7\System\Yak.exe" push swiftlet-x.x.x-rh7_0-win.yak
 
 # Rhino 8 package (if separate)
-"C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-x.x.x-rh8_0-any.yak
+"C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-x.x.x-rh8_0-win.yak
 ```
 
 ### 3. Verify Upload
@@ -159,7 +161,6 @@ keywords:
 
 Copy files to your Grasshopper libraries folder:
 - **Windows**: `%APPDATA%\Grasshopper\Libraries\`
-- **macOS**: `~/Library/Application Support/Grasshopper/Libraries/`
 
 ### Test Checklist
 
@@ -206,3 +207,27 @@ After each release:
 2. Attach the Yak packages to the release
 3. Update the README with new features
 4. Update this wiki documentation if needed
+
+## macOS Compatibility
+
+Swiftlet is currently **Windows-only**. The following dependencies prevent macOS support:
+
+| Dependency | Usage | macOS Alternative |
+|------------|-------|-------------------|
+| System.Drawing (GDI+) | Bitmap components, QR codes, icons | SkiaSharp or disable components |
+| System.Windows.Forms | Clipboard, MessageBox, context menus | Eto.Forms (ships with Rhino Mac) |
+| rundll32.exe | OAuth browser launch | `open` command on macOS |
+
+**Components that would work on Mac** (if dependencies were resolved):
+- All HTTP request components
+- All JSON/HTML/XML parsing
+- WebSocket client/server
+- HTTP server components
+- MCP server (except "Copy Config" menu)
+- Most utilities (Base64, compression, CSV)
+
+**Future Mac support** would require:
+1. Conditional compilation for WinForms vs Eto.Forms
+2. Platform-aware process launching for OAuth
+3. SkiaSharp for cross-platform image handling, or disabling bitmap components on Mac
+4. Platform detection for MCP bridge path selection
