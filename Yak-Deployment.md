@@ -16,6 +16,7 @@ Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/)
 - .NET 8.0 SDK (for SwiftletBridge)
 - PowerShell 5.0+
 - Rhino 7+ (includes Yak CLI)
+- Windows (Swiftlet is Windows-only)
 
 ## Building the Package
 
