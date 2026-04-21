@@ -17,7 +17,7 @@ Components for parsing and querying JSON data from API responses.
 
 ## Overview
 
-Swiftlet uses Newtonsoft.Json internally and exposes JSON as three main types:
+Swiftlet now uses `System.Text.Json` internally while preserving the familiar `JToken`, `JObject`, `JArray`, and `JValue` terminology in the component UI and documentation.
 
 | Type | Description | Example |
 |------|-------------|---------|

@@ -1,59 +1,79 @@
 # Yak Deployment
 
-Instructions for building and deploying Swiftlet via the Yak package manager.
+Instructions for building and packaging the active Swiftlet Rhino 8+ line.
 
 ## Overview
 
 Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/), McNeel's package manager for Rhino and Grasshopper plugins.
 
-> **Platform Support:** Swiftlet is **Windows-only** due to dependencies on System.Drawing (GDI+) and System.Windows.Forms.
+The active packaging pipeline builds the modern Rhino 8 shell and stages cross-platform payloads for Windows, Mac, and Linux. The same Rhino 8 shell is currently also re-tagged for Rhino 9 discovery on Yak.
+
+## Entry Point
+
+Use the packaging script from the repo root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino8 -Configuration Release
+powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino9 -Configuration Release
+```
+
+If the machine already has restored packages and you want to avoid restoring again:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino8 -Configuration Release -NoRestore
+```
+
+> Use `build/packaging/Publish-Target.ps1` for current builds. The older `Yak/Build-YakPackage.ps1` reflects the legacy Windows-only packaging path and is no longer the active workflow.
 
 ## Prerequisites
 
 - Visual Studio 2022 or later
-- .NET Framework 4.6.2 and 4.8 SDKs
-- .NET 7.0 SDK (for Rhino 8 plugin)
-- .NET 8.0 SDK (for SwiftletBridge)
-- Rhino 7 or 8 (includes Yak CLI)
+- .NET SDKs required by the active projects
+- Rhino 8 or Rhino 9 for local Yak CLI access
 
-## Building Packages
+## Current Target Model
 
-### 1. Update Version
+### `rhino8`
 
-Edit version in two places:
-- `Swiftlet/Swiftlet.csproj` - the `<Version>` property
-- `Yak/manifest-template.yml` - the `version` field
+- Builds from `src/Swiftlet.Gh.Rhino8/Swiftlet.Gh.Rhino8.csproj`
+- Represents the active Rhino 8+ line
+- Publishes `SwiftletBridge` for:
+  - `win-x64`
+  - `linux-x64`
+  - `osx-arm64`
+  - `osx-x64`
+- Produces a single `rh8-any` Yak package because Yak compatibility is derived from the referenced RhinoCommon SDK
 
-### 2. Build Release Configurations
+### `rhino9`
 
-In Visual Studio, build all three Release configurations:
-- `Release-Rhino6`
-- `Release-Rhino7`
-- `Release-Rhino8`
+- Builds from the same Rhino 8 shell
+- Re-tags the generated `any` package for Rhino 9 discovery on Yak
+- Does not currently use a separate Rhino 9 shell project
 
-The post-build script automatically:
-- Creates `Yak/dist-{version}/` folder
-- Copies `Swiftlet.gha` and dependencies
-- Builds `SwiftletBridge.exe`
-- Generates `manifest.yml` from template
-- Runs `yak build --platform=win` (or creates ZIP for Rhino 6)
+## Output Layout
 
-### 3. Verify Output
+Artifacts are written to:
 
-After building, check `Yak/dist-{version}/` for:
-
+```text
+artifacts/publish/<target>/<version>/
 ```
-dist-0.2.0/
-├── Swiftlet.gha
-├── HtmlAgilityPack.dll
-├── Newtonsoft.Json.dll
-├── QRCoder.dll
-├── SwiftletBridge.exe
-├── manifest.yml
-├── swiftlet-0.2.0-rh6_18-win.zip   (for manual distribution)
-├── swiftlet-0.2.0-rh7_0-win.yak
-└── swiftlet-0.2.0-rh8_0-win.yak
-```
+
+Important folders:
+
+- `plugin/any`
+  - cross-platform plugin payload used for Yak packaging
+  - includes `Swiftlet.Gh.Rhino8.gha`
+  - includes `bridge/win-x64/SwiftletBridge.exe`
+  - includes `bridge/linux-x64/SwiftletBridge`
+  - includes `bridge/osx-arm64/SwiftletBridge`
+  - includes `bridge/osx-x64/SwiftletBridge`
+- `yak/any`
+  - Yak staging folder for the packaged plugin payload
+- `linux/compute`
+  - Linux-focused staging layout for Rhino.Compute and other headless hosts
+  - includes install helpers and an MCP config template
+- `artifact-manifest.json`
+  - machine-readable summary of the staged outputs
 
 ## Publishing to Yak
 
@@ -63,18 +83,15 @@ dist-0.2.0/
 & "C:\Program Files\Rhino 8\System\Yak.exe" login
 ```
 
-### 2. Push Packages
+### 2. Build the Staged Package
 
-```powershell
-cd Yak\dist-0.2.0
+Run `Publish-Target.ps1` for the target you want to publish. The script runs `yak build` as part of staging.
 
-& "C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-0.2.0-rh7_0-win.yak
-& "C:\Program Files\Rhino 8\System\Yak.exe" push swiftlet-0.2.0-rh8_0-win.yak
-```
+### 3. Push the Result
 
-> **Note:** Rhino 6 doesn't have a Package Manager. The ZIP file is for manual distribution (e.g., attach to GitHub releases). Users extract it to `%APPDATA%\Grasshopper\Libraries\`.
+Push the staged `.yak` package produced under the publish artifacts for the selected target. Check `artifact-manifest.json` if you want a machine-readable reference to the final paths.
 
-### 3. Verify Upload
+### 4. Verify Upload
 
 ```powershell
 & "C:\Program Files\Rhino 8\System\Yak.exe" search --all --prerelease swiftlet
@@ -84,52 +101,33 @@ Or check: https://yak.rhino3d.com/packages/swiftlet
 
 ## Testing Before Release
 
-### Local Installation
+Validate at least:
 
-Copy files to `%APPDATA%\Grasshopper\Libraries\`
-
-### Test Checklist
-
-- [ ] HTTP requests (GET, POST, PUT, DELETE)
-- [ ] JSON parsing and creation
-- [ ] HTML parsing
-- [ ] WebSocket client/server
-- [ ] MCP server and bridge
-- [ ] Utilities (Base64, QR, CSV, etc.)
+- HTTP requests
+- JSON, XML, and HTML parsing
+- WebSocket client/server
+- MCP server plus bridge launch
+- Utility components
+- Packaging output for the intended target(s)
 
 ## Troubleshooting
 
-### "Assembly not found" Errors
+### Bridge Not Found
 
-Ensure dependencies are alongside `Swiftlet.gha`:
-- HtmlAgilityPack.dll
-- Newtonsoft.Json.dll (Rhino 7/8 only)
-- QRCoder.dll
+- Ensure the packaged plugin payload includes the appropriate bridge under `bridge/<rid>/`
+- Ensure the MCP host config points to the correct OS-specific bridge location when using stdio hosts such as Claude Desktop
 
-### MCP Bridge Issues
+### MCP Connection Issues
 
-- Verify `SwiftletBridge.exe` path in MCP host config
-- Ensure MCP Server component is running before starting the MCP host
+- Ensure the `MCP Server` component is running before starting the MCP host
+- For direct HTTP hosts, verify the server URL is `http://localhost:{port}/mcp/`
+- For stdio hosts, verify the generated config points at the packaged `SwiftletBridge`
 
-### Rhino 6 Newtonsoft Conflicts
+### Rhino 9 Packaging Questions
 
-Rhino 6 ships with Newtonsoft.Json. The DLL is included but shouldn't cause issues.
-
-## Version Compatibility
-
-| Swiftlet | Rhino 6 | Rhino 7 | Rhino 8 |
-|----------|---------|---------|---------|
-| 0.1.x    | Yes (manual) | Yes | No      |
-| 0.2.x    | Yes (manual) | Yes | Yes     |
-
-*Rhino 6 requires manual installation (no Package Manager).*
+- The current Rhino 9 package is produced from the Rhino 8 shell
+- If Rhino 9 later requires a separate binary, the packaging target will need to move to a dedicated Rhino 9 shell
 
 ## Platform Support
 
-Swiftlet is **Windows-only** due to:
-
-| Dependency | Usage |
-|------------|-------|
-| System.Drawing (GDI+) | Bitmap components, QR codes, icons |
-| System.Windows.Forms | Clipboard, MessageBox, context menus |
-| rundll32.exe | OAuth browser launch |
+The active Swiftlet Rhino 8+ packaging path is intended for Windows, Mac, and Linux. Bridge artifacts are currently staged for all three desktop operating-system families.

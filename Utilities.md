@@ -11,6 +11,7 @@ Utility components for data conversion, encoding, file operations, and more.
 - [CSV Handling](#csv-handling)
 - [QR Codes](#qr-codes)
 - [Bitmap Operations](#bitmap-operations)
+- [Viewport Capture](#viewport-capture)
 - [Color Conversion](#color-conversion)
 - [Other Utilities](#other-utilities)
 
@@ -505,6 +506,47 @@ Converts a hex string to a Grasshopper color.
 | Output | Type | Description |
 |--------|------|-------------|
 | Color | Colour | Grasshopper color |
+
+---
+
+## Viewport Capture
+
+### Screen Capture Active Viewport
+
+Captures a bitmap of the active Rhino viewport.
+
+**Component Name:** `Screen Capture Active Viewport`
+
+**Abbreviation:** `SCAV`
+
+![Screen Capture Active Viewport](component-images/7_screen_capture_active_viewport.png)
+
+| Input | Type | Description |
+|-------|------|-------------|
+| Capture | Boolean | Set to true to capture the active viewport |
+
+| Output | Type | Description |
+|--------|------|-------------|
+| Bitmap | Bitmap | Captured active viewport image |
+
+### Screen Capture Viewport
+
+Captures a bitmap of a named Rhino viewport.
+
+**Component Name:** `Screen Capture Viewport`
+
+**Abbreviation:** `SCV`
+
+![Screen Capture Viewport](component-images/7_screen_capture_viewport.png)
+
+| Input | Type | Description |
+|-------|------|-------------|
+| Capture | Boolean | Set to true to capture the viewport |
+| Viewport Name | Text | Name of the Rhino viewport to capture |
+
+| Output | Type | Description |
+|--------|------|-------------|
+| Bitmap | Bitmap | Captured viewport image |
 
 ---
 

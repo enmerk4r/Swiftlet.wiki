@@ -121,7 +121,7 @@ Sends an HTTP DELETE request to remove a resource.
 
 **Component Name:** `DELETE Request`
 
-**Abbreviation:** `DEL`
+**Abbreviation:** `DELETE`
 
 ![DELETE Request](component-images/3_delete_request.png)
 
@@ -429,6 +429,52 @@ Extracts content from a request body.
 
 **Example:**
 ![](examples/3_deconstruct_request_body.png)
+
+---
+
+### Deconstruct Multipart Body
+
+Breaks a multipart/form-data request body into individual multipart fields.
+
+**Component Name:** `Deconstruct Multipart Body`
+
+**Abbreviation:** `DMB`
+
+![Deconstruct Multipart Body](component-images/3_deconstruct_multipart_body.png)
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Body | B | Request Body | Multipart/form-data request body |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Fields | F | Multipart Field (List) | Individual multipart fields |
+
+### Deconstruct Multipart Field
+
+Extracts the name, content, filename, and MIME type of a multipart field.
+
+**Component Name:** `Deconstruct Multipart Field`
+
+**Abbreviation:** `DMF`
+
+![Deconstruct Multipart Field](component-images/3_deconstruct_multipart_field.png)
+
+**Inputs:**
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Field | F | Multipart Field | Multipart field to deconstruct |
+
+**Outputs:**
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Name | N | Text | Field name |
+| Text | Tx | Text | Text content when the field is textual |
+| Bytes | By | Byte Array | Raw field bytes |
+| File Name | Fn | Text | Attached filename, if present |
+| Content Type | T | Text | Field MIME type |
 
 ---
 

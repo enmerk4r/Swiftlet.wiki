@@ -19,6 +19,7 @@ Components for building HTTP request URLs, headers, query parameters, and body c
 - [Create JSON Array](#create-json-array)
 - [Set JSON Key](#set-json-key)
 - [Remove JSON Key](#remove-json-key)
+- [Merge JSON Objects](#merge-json-objects)
 - [Create XML Element](#create-xml-element)
 - [Create Form URL Encoded Body](#create-form-url-encoded-body)
 
@@ -125,7 +126,7 @@ Creates a request body from text content with support for common MIME types.
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Content | C | Generic | Text, JObject, JArray, JToken, XML Node, or HTML Node (optional) |
+| Content | C | Generic | Text, JSON Object, JSON Array, JSON Token, JSON Value, XML Node, or HTML Node (optional) |
 
 ### Outputs
 
@@ -150,7 +151,7 @@ When you connect a typed input, the content type is automatically detected:
 
 | Input Type | Auto-Detected Content Type |
 |------------|---------------------------|
-| JObject, JArray, JToken | `application/json` |
+| JSON Object, JSON Array, JSON Token, JSON Value | `application/json` |
 | XML Node | `application/xml` |
 | HTML Node | `text/html` |
 | Text (string) | Keeps current selection |
@@ -177,7 +178,7 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Content | C | Generic | Text, JObject, JArray, JToken, XML Node, or HTML Node (optional) |
+| Content | C | Generic | Text, JSON Object, JSON Array, JSON Token, JSON Value, XML Node, or HTML Node (optional) |
 | ContentType | T | Text | Custom MIME type (default: `application/json`) |
 
 ### Outputs
@@ -215,7 +216,7 @@ Creates a request body from binary data or text content encoded as bytes.
 |------------|----------|
 | Byte Array | Used directly |
 | Text (string) | Encoded to UTF-8 bytes |
-| JObject, JArray, JToken | Serialized to JSON, then UTF-8 encoded |
+| JSON Object, JSON Array, JSON Token, JSON Value | Serialized to JSON, then UTF-8 encoded |
 | XML Node | Serialized to XML, then UTF-8 encoded |
 | HTML Node | Serialized to HTML, then UTF-8 encoded |
 
@@ -372,11 +373,11 @@ Converts a Grasshopper value into a JSON value.
 
 ### Supported Types
 
-- String → JSON string
-- Number (integer or float) → JSON number
-- Boolean → JSON boolean
-- DateTime → JSON date string
-- Empty/null → JSON null
+- String -> JSON string
+- Number (integer or float) -> JSON number
+- Boolean -> JSON boolean
+- DateTime -> JSON date string
+- Empty/null -> JSON null
 
 ### Example
 
@@ -497,6 +498,38 @@ Removes a key from a JSON object.
 ### Example
 
 ![](examples/2_remove_json_key.png)
+
+---
+
+## Merge JSON Objects
+
+Merges two JSON objects into one object. Nested objects are merged recursively.
+
+**Component Name:** `Merge JSON Objects`
+
+**Abbreviation:** `MJO`
+
+![Merge JSON Objects](component-images/2_merge_json_objects.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| JSON Object A | A | JObject | Base object |
+| JSON Object B | B | JObject | Incoming object to merge into A |
+| Mode | M | Integer | Conflict mode: `0 = A wins`, `1 = B wins`, `2 = A wins unless null`, `3 = B wins unless null` |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| JObject | JO | JObject | Merged JSON object |
+
+### Notes
+
+- Nested JSON objects are merged recursively
+- Default mode is `1` (`B wins`)
+- Useful for layering defaults with overrides before sending a request
 
 ---
 

@@ -10,6 +10,11 @@ Components for implementing Model Context Protocol (MCP) servers, allowing MCP-c
 - [Define Tool](#define-tool)
 - [MCP Server](#mcp-server)
 - [Deconstruct Tool Call](#deconstruct-tool-call)
+- [Create MCP Text Content](#create-mcp-text-content)
+- [Create MCP Image Content](#create-mcp-image-content)
+- [Create MCP Resource Link](#create-mcp-resource-link)
+- [Create MCP Embedded Text Resource](#create-mcp-embedded-text-resource)
+- [Create MCP Embedded Binary Resource](#create-mcp-embedded-binary-resource)
 - [MCP Tool Response](#mcp-tool-response)
 
 ## Additional Examples:
@@ -31,7 +36,7 @@ The Model Context Protocol (MCP) is an open standard for connecting AI models to
 1. Define tools with parameters using Swiftlet components
 2. Run the MCP Server component
 3. Connect an MCP host (AI agent) to the server
-4. The AI can discover and call your tools, receiving results
+4. The AI can discover and call your tools, receiving structured content and/or content blocks
 
 ---
 
@@ -142,13 +147,25 @@ Outputs are created dynamically based on tool definitions:
 When the AI calls a tool, the corresponding output emits an `MCP Tool Call Request` containing the call arguments.
 
 ### MCP Host Config
-In order to connect to the server using your favorite desktop chat app or coding IDE, simply right-click on the component and select `Copy MCP Config`. This will copy the following configuration to the clipboard:
+
+Right-click the component and open the `MCP Config` submenu to copy a ready-to-use config for one of the supported hosts:
+
+- Claude Desktop
+- LM Studio
+- VS Code
+- Claude Code
+- Codex
+
+Swiftlet generates a different config format depending on the selected host.
+
+**Claude Desktop example (stdio via bridge):**
 
 ```json
 {
   "mcpServers": {
     "Swiftlet": {
-      "command": "path\\to\\SwiftletBridge.exe",
+      "type": "stdio",
+      "command": "path\\to\\bridge\\win-x64\\SwiftletBridge.exe",
       "args": [
         "http://localhost:5555/mcp/"
       ]
@@ -156,7 +173,51 @@ In order to connect to the server using your favorite desktop chat app or coding
   }
 }
 ```
-Then place this inside the appropriate configuration file (e.g. `claude_desktop_config.json` for Claude Desktop)
+
+**LM Studio example (direct HTTP):**
+
+```json
+{
+  "mcpServers": {
+    "Swiftlet": {
+      "url": "http://localhost:5555/mcp/"
+    }
+  }
+}
+```
+
+**VS Code example (direct HTTP):**
+
+```json
+{
+  "servers": {
+    "Swiftlet": {
+      "type": "http",
+      "url": "http://localhost:5555/mcp/"
+    }
+  }
+}
+```
+
+**Claude Code example (direct HTTP):**
+
+```json
+{
+  "mcpServers": {
+    "Swiftlet": {
+      "type": "http",
+      "url": "http://localhost:5555/mcp/"
+    }
+  }
+}
+```
+
+**Codex example (TOML):**
+
+```toml
+[mcp_servers."Swiftlet"]
+url = "http://localhost:5555/mcp/"
+```
 
 ### Example
 
@@ -174,7 +235,7 @@ Extracts information from an MCP tool call request.
 
 **Component Name:** `Deconstruct Tool Call`
 
-**Abbreviation:** `DTC`
+**Abbreviation:** `DeCall`
 
 ![Deconstruct Tool Call](component-images/9_deconstruct_tool_call.png)
 
@@ -200,13 +261,142 @@ Use JSON components to extract argument values:
 
 ---
 
+## Create MCP Text Content
+
+Creates a text content block for `MCP Tool Response`.
+
+**Component Name:** `Create MCP Text Content`
+
+**Abbreviation:** `MCP TXT`
+
+![Create MCP Text Content](component-images/9_create_mcp_text_content.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Text | T | Text | Text to show to the MCP client |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Content Block | C | MCP Content Block | Text content block |
+
+---
+
+## Create MCP Image Content
+
+Creates an image content block for `MCP Tool Response` by encoding a Swiftlet bitmap.
+
+**Component Name:** `Create MCP Image Content`
+
+**Abbreviation:** `MCP IMG`
+
+![Create MCP Image Content](component-images/9_create_mcp_image_content.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| Bitmap | B | Bitmap | Bitmap to embed in the tool result |
+| Format | F | Text | Image format: `png`, `jpeg`, `bmp`, `gif`, or `tiff` |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Content Block | C | MCP Content Block | Image content block |
+
+---
+
+## Create MCP Resource Link
+
+Creates a resource-link content block for `MCP Tool Response`. Use this when the client should fetch or open a resource by URI instead of receiving it inline.
+
+**Component Name:** `Create MCP Resource Link`
+
+**Abbreviation:** `MCP LINK`
+
+![Create MCP Resource Link](component-images/9_create_mcp_resource_link.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URI | U | Text | URI of the linked resource |
+| Name | N | Text | Short name for the resource |
+| Title | T | Text | Optional display title |
+| Description | D | Text | Optional description |
+| Mime Type | M | Text | Optional MIME type |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Content Block | C | MCP Content Block | Resource-link content block |
+
+---
+
+## Create MCP Embedded Text Resource
+
+Creates an embedded text-resource content block for `MCP Tool Response`. Use this for file-like text artifacts such as scripts, reports, or generated config text.
+
+**Component Name:** `Create MCP Embedded Text Resource`
+
+**Abbreviation:** `MCP ETXT`
+
+![Create MCP Embedded Text Resource](component-images/9_create_mcp_embedded_text_resource.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URI | U | Text | URI that identifies the embedded resource |
+| Text | T | Text | Text payload |
+| Mime Type | M | Text | MIME type (default: `text/plain`) |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Content Block | C | MCP Content Block | Embedded text-resource content block |
+
+---
+
+## Create MCP Embedded Binary Resource
+
+Creates an embedded binary-resource content block for `MCP Tool Response`. Use this for file-like binary payloads that should be returned directly in the tool result.
+
+**Component Name:** `Create MCP Embedded Binary Resource`
+
+**Abbreviation:** `MCP EBIN`
+
+![Create MCP Embedded Binary Resource](component-images/9_create_mcp_embedded_binary_resource.png)
+
+### Inputs
+
+| Input | Abbr | Type | Description |
+|-------|------|------|-------------|
+| URI | U | Text | URI that identifies the embedded resource |
+| Bytes | B | Byte Array | Binary payload |
+| Mime Type | M | Text | MIME type (default: `application/octet-stream`) |
+
+### Outputs
+
+| Output | Abbr | Type | Description |
+|--------|------|------|-------------|
+| Content Block | C | MCP Content Block | Embedded binary-resource content block |
+
+---
+
 ## MCP Tool Response
 
-Sends a response back to the AI client.
+Sends the result of an MCP tool call back to the AI client.
 
 **Component Name:** `MCP Tool Response`
 
-**Abbreviation:** `MCPResp`
+**Abbreviation:** `Respond`
 
 ![MCP Tool Response](component-images/9_mcp_tool_response.png)
 
@@ -214,22 +404,51 @@ Sends a response back to the AI client.
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Request | R | MCP Tool Call Request | The original request (from Deconstruct) |
-| Content | C | JToken | Response content (any JSON type) |
-| IsError | E | Boolean | True if this is an error response (default: false) |
+| Request | R | MCP Tool Call Request | The original request (from Deconstruct Tool Call) |
+| Content Blocks | C | MCP Content Block (List) | Text, images, resource links, or embedded resources to return |
+| Structured Content | S | JObject | Optional machine-readable JSON result |
+| Is Error | E | Boolean | True if this tool result should be marked as an error |
 
 ### Outputs
 
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
-| Success | OK | Boolean | True if response was sent |
+| Success | OK | Boolean | True if the response was sent |
 
-### Response Types
-- Succes
-- Failure
+### Notes
 
-### Examples
-![](examples/09_mcp_complete_server.png)
+- Provide at least one content block or structured content
+- A request can only be answered once
+- Use the `Create MCP ...` components on this page to build content blocks
+
+### Returning Different Payload Types
+
+`MCP Tool Response` can return one or more content blocks, optional structured JSON, or both together. Choose the payload type based on what the MCP client should display, parse, or fetch.
+
+- Use `Create MCP Text Content` for plain-language results, summaries, warnings, and status messages. Text can be any arbitrary text payload, including plain text, CSV, HTML, Markdown, or JSON represented as text.
+- If you want to send a JSON object through `Create MCP Text Content`, stringify it first with `Stringify JSON Token`. `Create MCP Text Content` expects text, not a JSON object directly.
+- Use `Create MCP Image Content` when the useful result is visual, such as a viewport capture, diagram, preview render, or analysis image.
+- `Create MCP Image Content` can return any arbitrary bitmap. It also works well with `Screen Capture Active Viewport` and `Screen Capture Viewport` when you want the model to see your Rhino document.
+- Use `Create MCP Resource Link` when the result already exists at a URI and the client should open or fetch it instead of receiving the bytes inline.
+- Use `Create MCP Embedded Text Resource` for file-like text outputs such as scripts, reports, config files, CSV, or generated code.
+- Use `Create MCP Embedded Binary Resource` for file-like binary outputs that should be returned directly with the tool result.
+- Use `Structured Content` when the response should also be machine-readable JSON. This is useful for values the client may want to inspect programmatically.
+
+You can combine several content blocks in one response. For example, a tool can return a short text explanation together with an image preview, or a human-readable summary together with structured JSON.
+
+If a tool call fails, return a text content block explaining the problem and set `Is Error` to `True`.
+
+### Example: Return Text Content
+
+This pattern is useful when your tool computes values that should be displayed as text. In this example, the definition builds a JSON object, converts it to a string with `Stringify JSON Token`, and then returns that text through `Create MCP Text Content`.
+
+![](examples/09_mcp_return_text_content.png)
+
+### Example: Return Image Content
+
+This pattern is useful when the result is primarily visual. In this example, the definition captures the active Rhino viewport and returns it through `Create MCP Image Content`. You can use either `Screen Capture Active Viewport` or `Screen Capture Viewport`, and you can also return any other bitmap produced elsewhere in the definition.
+
+![](examples/09_mcp_return_image_content.png)
 
 ---
 
@@ -279,15 +498,23 @@ SwiftletBridge.exe http://localhost:3001/mcp/
 
 The bridge reads JSON-RPC messages from stdin and forwards them to the HTTP server, then writes responses to stdout.
 
+Packaged builds place the bridge under OS-specific folders such as:
+
+- `bridge/win-x64/SwiftletBridge.exe`
+- `bridge/linux-x64/SwiftletBridge`
+- `bridge/osx-arm64/SwiftletBridge`
+- `bridge/osx-x64/SwiftletBridge`
+
 ### Example: Stdio-Based MCP Host Configuration
 
-Most stdio-based MCP hosts use a JSON configuration file. Here's a typical configuration pattern:
+Most stdio-based MCP hosts use a JSON configuration file. Here is a Claude Desktop style example:
 
 ```json
 {
   "mcpServers": {
     "Swiftlet": {
-      "command": "C:\\path\\to\\SwiftletBridge.exe",
+      "type": "stdio",
+      "command": "C:\\path\\to\\bridge\\win-x64\\SwiftletBridge.exe",
       "args": ["http://localhost:3001/mcp/"]
     }
   }
@@ -305,6 +532,8 @@ Consult your MCP host's documentation for the specific configuration file locati
 2. Restart your MCP host application
 3. Ask the AI to list available tools
 4. Test a tool call: "Use the compute_circle_area tool with radius 5"
+
+> Some screenshots in the example section were captured before `MCP Tool Response` was split into content-block builders plus the response component. In the current version, finish the graph with one or more `Create MCP ...` components feeding `MCP Tool Response`.
 
 ---
 
@@ -355,3 +584,5 @@ Consult your MCP host's documentation for the specific configuration file locati
 1. **Port Selection:** Use non-standard ports to avoid conflicts
 2. **Local Only:** The server binds to localhost by default
 3. **Input Validation:** Validate arguments before processing
+
+

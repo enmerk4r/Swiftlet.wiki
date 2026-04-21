@@ -2,7 +2,9 @@
 
 ![Swiftlet Logo](https://github.com/enmerk4r/Swiftlet/blob/main/Assets/Logo/Logo_Readme.png)
 
-**Swiftlet** is a Grasshopper plugin that lets you interact with Web APIs directly from Grasshopper. It's essentially cURL for Grasshopper - a general-purpose HTTP client that also provides server-side capabilities for receiving HTTP requests, WebSocket communication, and implementing MCP (Model Context Protocol) servers.
+**Swiftlet** is a Grasshopper plugin that lets you interact with web APIs directly from Grasshopper. It is essentially cURL for Grasshopper: a general-purpose HTTP client that also provides server-side capabilities for receiving HTTP requests, WebSocket communication, and implementing MCP (Model Context Protocol) servers.
+
+The active codebase targets the modern Rhino 8+ line across Windows, Mac, and Linux.
 
 ### Example of calling ChatGPT API:
 
@@ -17,8 +19,8 @@
 - **HTML Parsing**: Parse and query HTML documents using XPath, class names, IDs, and more
 - **WebSocket Support**: Connect to WebSocket servers and create WebSocket servers
 - **HTTP Server**: Build HTTP APIs within Grasshopper
-- **MCP Server**: Expose Grasshopper tools to MCP-compatible AI agents
-- **Utilities**: Base64 encoding, compression, QR codes, CSV handling, and more
+- **MCP Server**: Expose Grasshopper tools to MCP-compatible AI agents, with generated host configs and richer response content
+- **Utilities**: Base64 encoding, compression, QR codes, CSV handling, viewport capture, and more
 
 ## Installation
 
@@ -47,7 +49,7 @@ Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 1. Create your JSON payload:
    - Use **Create JSON Value** to create primitive values
    - Use **Create JSON Object** with keys and values
-2. Use **Create Text Body** (set to JSON mode via right-click menu)
+2. Use **Create Text Body** (set to JSON mode via the right-click menu)
 3. Connect the body to a **POST Request** component
 
 ### Parsing JSON Responses
@@ -67,8 +69,8 @@ Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 | [Read JSON](Read-JSON) | Parse and query JSON data |
 | [Read HTML](Read-HTML) | Parse and query HTML documents |
 | [Read XML](Read-XML) | Parse and query XML documents |
-| [Utilities](Utilities) | Base64, compression, QR codes, CSV, files |
-| [Listen](Listen) | HTTP server, WebSocket client/server |
+| [Utilities](Utilities) | Base64, compression, QR codes, CSV, files, viewport capture |
+| [Server](Server) | HTTP server, HTTP listener, WebSocket client/server, UDP listener |
 | [MCP](MCP) | Model Context Protocol server for AI integration |
 
 ## Examples

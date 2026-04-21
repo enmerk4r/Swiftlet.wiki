@@ -1,4 +1,4 @@
-# Listen Components
+# Server Components
 
 Components for building HTTP servers and WebSocket communication within Grasshopper.
 
@@ -15,7 +15,7 @@ Components for building HTTP servers and WebSocket communication within Grasshop
 
 ## Additional Examples:
 - [Complete HTTP Server Example](#complete-http-server-example)
-- [Cross-Intance WebScket Communication](#cross-instance-websocket-communication)
+- [Cross-Instance WebSocket Communication](#cross-instance-websocket-communication)
 
 ---
 
@@ -30,11 +30,11 @@ Swiftlet provides server-side capabilities that let you:
 
 ## HTTP Listener
 
-A simple HTTP listener that outputs request information without holding the connection open.
+A simple HTTP listener that receives a request and immediately answers it with a pre-canned response body.
 
 **Component Name:** `HTTP Listener`
 
-**Abbreviation:** `HL`
+**Abbreviation:** `L`
 
 ![HTTP Listener](component-images/8_http_listener.png)
 
@@ -43,23 +43,23 @@ A simple HTTP listener that outputs request information without holding the conn
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
 | Port | P | Integer | Port number to listen on |
-| Run | R | Boolean | Set to true to start listening |
+| Route | R | Text | Optional route prefix |
+| Response Body | B | Request Body | Pre-canned response body returned to the sender |
 
 ### Outputs
 
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
-| URL | U | Text | Request URL |
 | Method | M | Text | HTTP method |
-| Body | B | Text | Request body |
 | Headers | H | HTTP Header (List) | Request headers |
-| Query Params | P | Query Param (List) | URL query parameters |
+| Query Params | Q | Query Param (List) | URL query parameters |
+| Content | C | Text | Request body content |
 
 ### Notes
 
-- This is a simpler alternative to Server Input/Response for one-way communication
-- The connection is automatically closed after receiving the request
-- Useful for webhooks and notifications where you don't need to send a custom response
+- This is a simpler alternative to `Server Input` / `Server Response`
+- The connection is answered immediately using the `Response Body` input
+- Useful for webhooks and notifications where a fixed response is sufficient
 
 ### Example
 
@@ -141,7 +141,7 @@ Sends an HTTP response and closes the connection.
 
 ### Example: JSON API Endpoint
 
-See [Complete Server Example](#complete-server-example)
+See [Complete HTTP Server Example](#complete-http-server-example)
 
 ---
 
@@ -206,7 +206,7 @@ Connects to a WebSocket server and enables bidirectional messaging.
 | Status | S | Text | Connection status |
 
 ### Example: Connecting to a WebSocket
-Here is an example of connecting to a remote WebSocket. After the initial connection, run the [Websocket Send](#websocket-send) component once to subscribe to a specific feed.
+Here is an example of connecting to a remote WebSocket. After the initial connection, run the [WebSocket Send](#websocket-send) component once to subscribe to a specific feed.
 
 ![](examples/08_websocket_client_remote.png)
 
@@ -273,7 +273,7 @@ Sends a message through an open WebSocket connection.
 | Status | S | Text | Send status |
 
 ### Example
-See [Websocket Client](#websocket-client) and [Cross-Instance Communication](#cross-instance-communication)
+See [WebSocket Client](#websocket-client) and [Cross-Instance WebSocket Communication](#cross-instance-websocket-communication)
 
 
 ---
