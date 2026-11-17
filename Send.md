@@ -1,6 +1,8 @@
 # Send Components
 
-Components for sending HTTP requests and handling responses.
+Components for sending HTTP requests and handling responses. The request timeout defaults to 100 seconds; set it in the GH1 context menu or GH2 input panel. A timeout or transport failure reports Status -1 and an error message, rather than an HTTP response code.
+
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
 
 ## Components
 
@@ -25,7 +27,11 @@ Sends an HTTP GET request to retrieve data from a URL.
 
 **Abbreviation:** `GET`
 
-![GET Request](component-images/3_get_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![GET Request in Grasshopper 1](component-images/gh1/3_get_request.png) | ![GET Request in Grasshopper 2](component-images/gh2/3_get_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -57,7 +63,11 @@ Sends an HTTP POST request to create or submit data.
 
 **Abbreviation:** `POST`
 
-![POST Request](component-images/3_post_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![POST Request in Grasshopper 1](component-images/gh1/3_post_request.png) | ![POST Request in Grasshopper 2](component-images/gh2/3_post_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -90,7 +100,11 @@ Sends an HTTP PUT request to update/replace a resource.
 
 **Abbreviation:** `PUT`
 
-![PUT Request](component-images/3_put_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![PUT Request in Grasshopper 1](component-images/gh1/3_put_request.png) | ![PUT Request in Grasshopper 2](component-images/gh2/3_put_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -123,7 +137,11 @@ Sends an HTTP DELETE request to remove a resource.
 
 **Abbreviation:** `DELETE`
 
-![DELETE Request](component-images/3_delete_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![DELETE Request in Grasshopper 1](component-images/gh1/3_delete_request.png) | ![DELETE Request in Grasshopper 2](component-images/gh2/3_delete_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -155,7 +173,11 @@ Sends an HTTP PATCH request to partially update a resource.
 
 **Abbreviation:** `PATCH`
 
-![PATCH Request](component-images/3_patch_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![PATCH Request in Grasshopper 1](component-images/gh1/3_patch_request.png) | ![PATCH Request in Grasshopper 2](component-images/gh2/3_patch_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -188,7 +210,11 @@ A flexible component that supports all HTTP methods including HEAD, TRACE, CONNE
 
 **Abbreviation:** `REQ`
 
-![HTTP Request](component-images/3_http_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![HTTP Request in Grasshopper 1](component-images/gh1/3_http_request.png) | ![HTTP Request in Grasshopper 2](component-images/gh2/3_http_request.png) |
+
+**In Grasshopper 2:** Set the request timeout in the component's input panel. The choice is saved with the definition and supports Undo and Redo.
 
 ### Inputs
 
@@ -236,7 +262,9 @@ Sends data as a UDP datagram (for real-time, connectionless communication).
 
 **Abbreviation:** `UDP`
 
-![UDP Stream](component-images/3_udp_stream.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![UDP Stream in Grasshopper 1](component-images/gh1/3_udp_stream.png) | ![UDP Stream in Grasshopper 2](component-images/gh2/3_udp_stream.png) |
 
 ### Inputs
 
@@ -272,7 +300,9 @@ Adds a delay between requests to respect API rate limits.
 
 **Abbreviation:** `THRTL`
 
-![Throttle](component-images/3_throttle.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Throttle in Grasshopper 1](component-images/gh1/3_throttle.png) | ![Throttle in Grasshopper 2](component-images/gh2/3_throttle.png) |
 
 ### Inputs
 
@@ -307,7 +337,9 @@ Extracts all data from an HTTP response.
 
 **Abbreviation:** `DR`
 
-![Deconstruct Response](component-images/3_deconstruct_response.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Response in Grasshopper 1](component-images/gh1/3_deconstruct_response.png) | ![Deconstruct Response in Grasshopper 2](component-images/gh2/3_deconstruct_response.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -337,7 +369,9 @@ Breaks a URL into its components.
 
 **Abbreviation:** `DURL`
 
-![Deconstruct URL](component-images/3_deconstruct_url.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct URL in Grasshopper 1](component-images/gh1/3_deconstruct_url.png) | ![Deconstruct URL in Grasshopper 2](component-images/gh2/3_deconstruct_url.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -364,7 +398,9 @@ Extracts key and value from an HTTP header.
 
 **Abbreviation:** `DHH`
 
-![Deconstruct Http Header](component-images/3_deconstruct_http_header.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Http Header in Grasshopper 1](component-images/gh1/3_deconstruct_http_header.png) | ![Deconstruct Http Header in Grasshopper 2](component-images/gh2/3_deconstruct_http_header.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -388,7 +424,9 @@ Extracts key and value from a query parameter.
 
 **Abbreviation:** `DQP`
 
-![Deconstruct Query Param](component-images/3_deconstruct_query_param.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Query Param in Grasshopper 1](component-images/gh1/3_deconstruct_query_param.png) | ![Deconstruct Query Param in Grasshopper 2](component-images/gh2/3_deconstruct_query_param.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -413,7 +451,9 @@ Extracts content from a request body.
 
 **Abbreviation:** `DB`
 
-![Deconstruct Body](component-images/3_deconstruct_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Body in Grasshopper 1](component-images/gh1/3_deconstruct_body.png) | ![Deconstruct Body in Grasshopper 2](component-images/gh2/3_deconstruct_body.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -440,7 +480,9 @@ Breaks a multipart/form-data request body into individual multipart fields.
 
 **Abbreviation:** `DMB`
 
-![Deconstruct Multipart Body](component-images/3_deconstruct_multipart_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Multipart Body in Grasshopper 1](component-images/gh1/3_deconstruct_multipart_body.png) | ![Deconstruct Multipart Body in Grasshopper 2](component-images/gh2/3_deconstruct_multipart_body.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -460,7 +502,9 @@ Extracts the name, content, filename, and MIME type of a multipart field.
 
 **Abbreviation:** `DMF`
 
-![Deconstruct Multipart Field](component-images/3_deconstruct_multipart_field.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Multipart Field in Grasshopper 1](component-images/gh1/3_deconstruct_multipart_field.png) | ![Deconstruct Multipart Field in Grasshopper 2](component-images/gh2/3_deconstruct_multipart_field.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -490,7 +534,9 @@ Downloads a file from a URL directly to disk using streaming.
 
 **Abbreviation:** `DL`
 
-![Download File](component-images/3_download_file.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Download File in Grasshopper 1](component-images/gh1/3_download_file.png) | ![Download File in Grasshopper 2](component-images/gh2/3_download_file.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -534,7 +580,9 @@ Uploads a file to a URL using streaming.
 
 **Abbreviation:** `UL`
 
-![Upload File](component-images/3_upload_file.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Upload File in Grasshopper 1](component-images/gh1/3_upload_file.png) | ![Upload File in Grasshopper 2](component-images/gh2/3_upload_file.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |
@@ -576,7 +624,9 @@ Uploads a file as multipart/form-data with optional additional form fields.
 
 **Abbreviation:** `ULMP`
 
-![Upload File Multipart](component-images/3_upload_file_multipart_sm.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Upload File Multipart in Grasshopper 1](component-images/gh1/3_upload_file_multipart_sm.png) | ![Upload File Multipart in Grasshopper 2](component-images/gh2/3_upload_file_multipart_sm.png) |
 
 **Inputs:**
 | Input | Abbr | Type | Description |

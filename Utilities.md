@@ -2,6 +2,8 @@
 
 Utility components for data conversion, encoding, file operations, and more.
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Text/Bytes Conversion](#textbytes-conversion)
@@ -27,11 +29,14 @@ Converts text to a byte array using UTF-8 encoding.
 
 **Abbreviation:** `T2BA`
 
-![Text To Byte Array](component-images/7_text_to_byte_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Text To Byte Array in Grasshopper 1](component-images/gh1/7_text_to_byte_array.png) | ![Text To Byte Array in Grasshopper 2](component-images/gh2/7_text_to_byte_array.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Text | Text | Text to convert |
+|---|---|---|
+| Text | Text | Input Text |
+| Encoding | Text | Can be ASCII, Unicode, UTF8, UTF7, UTF32 (default: UTF8) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -45,11 +50,14 @@ Converts a byte array to text using UTF-8 decoding.
 
 **Abbreviation:** `BA2T`
 
-![Byte Array To Text](component-images/7_byte_array_to_text.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Byte Array To Text in Grasshopper 1](component-images/gh1/7_byte_array_to_text.png) | ![Byte Array To Text in Grasshopper 2](component-images/gh2/7_byte_array_to_text.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Byte Array | Byte Array | Bytes to decode |
+|---|---|---|
+| Byte Array | Byte Array | Input Byte Array |
+| Encoding | Text | Can be ASCII, Unicode, UTF8, UTF7, UTF32 (optional) (default: UTF8) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -63,15 +71,17 @@ Converts a byte array to a list of integers (0-255).
 
 **Abbreviation:** `BA2L`
 
-![Byte Array To List](component-images/7_byte_array_to_list.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Byte Array To List in Grasshopper 1](component-images/gh1/7_byte_array_to_list.png) | ![Byte Array To List in Grasshopper 2](component-images/gh2/7_byte_array_to_list.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
 | Byte Array | Byte Array | Bytes to convert |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| List | Integer (List) | Byte values as integers |
+|---|---|---|
+| Bytes | Integer (List) | Byte Array as a list of integers |
 
 ### List To Byte Array
 
@@ -81,11 +91,13 @@ Converts a list of integers to a byte array.
 
 **Abbreviation:** `L2BA`
 
-![List To Byte Array](component-images/7_list_to_byte_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![List To Byte Array in Grasshopper 1](component-images/gh1/7_list_to_byte_array.png) | ![List To Byte Array in Grasshopper 2](component-images/gh2/7_list_to_byte_array.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| List | Integer (List) | Integer values (0-255) |
+|---|---|---|
+| Bytes | Integer (List) | Input as a list of integers |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -103,11 +115,14 @@ Encodes text as a Base64 string.
 
 **Abbreviation:** `T2B64`
 
-![Text To Base64](component-images/7_text_to_base64.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Text To Base64 in Grasshopper 1](component-images/gh1/7_text_to_base64.png) | ![Text To Base64 in Grasshopper 2](component-images/gh2/7_text_to_base64.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Text | Text | Text to encode |
+|---|---|---|
+| Text | Text | Input Text |
+| Encoding | Text | Can be ASCII, Unicode, UTF8, UTF7, UTF32 (default: UTF8) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -121,11 +136,14 @@ Decodes a Base64 string to text.
 
 **Abbreviation:** `B64T`
 
-![Base64 To Text](component-images/7_base64_to_text.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Base64 To Text in Grasshopper 1](component-images/gh1/7_base64_to_text.png) | ![Base64 To Text in Grasshopper 2](component-images/gh2/7_base64_to_text.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Base64 | Text | Base64-encoded string |
+|---|---|---|
+| Base64 | Text | Base64 encoded string |
+| Encoding | Text | Can be ASCII, Unicode, UTF8, UTF7, UTF32 (default: UTF8) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -139,7 +157,9 @@ Encodes binary data as a Base64 string.
 
 **Abbreviation:** `BA2B64`
 
-![Byte Array To Base64](component-images/7_byte_array_to_base64.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Byte Array To Base64 in Grasshopper 1](component-images/gh1/7_byte_array_to_base64.png) | ![Byte Array To Base64 in Grasshopper 2](component-images/gh2/7_byte_array_to_base64.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -157,7 +177,9 @@ Decodes a Base64 string to binary data.
 
 **Abbreviation:** `B642BA`
 
-![Base64 To Byte Array](component-images/7_base64_to_byte_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Base64 To Byte Array in Grasshopper 1](component-images/gh1/7_base64_to_byte_array.png) | ![Base64 To Byte Array in Grasshopper 2](component-images/gh2/7_base64_to_byte_array.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -185,7 +207,9 @@ Reads a file into a byte array.
 
 **Abbreviation:** `F2BA`
 
-![File To Byte Array](component-images/7_file_to_byte_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![File To Byte Array in Grasshopper 1](component-images/gh1/7_file_to_byte_array.png) | ![File To Byte Array in Grasshopper 2](component-images/gh2/7_file_to_byte_array.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -203,17 +227,18 @@ Writes a byte array to a file.
 
 **Abbreviation:** `BA2F`
 
-![Byte Array To File](component-images/7_byte_array_to_file.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Byte Array To File in Grasshopper 1](component-images/gh1/7_byte_array_to_file.png) | ![Byte Array To File in Grasshopper 2](component-images/gh2/7_byte_array_to_file.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Path | Text | Output file path |
-| Byte Array | Byte Array | Data to write |
-| Run | Boolean | Set to true to write the file |
+|---|---|---|
+| Byte Array | Byte Array | Byte Array to save |
+| Path | Text | Output filepath |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Path | Text | Path to the written file |
+|---|---|---|
+| Bytes | Integer | Saved file size in bytes |
 
 ### Save Text
 
@@ -223,44 +248,49 @@ Saves text to a file.
 
 **Abbreviation:** `ST`
 
-![Save Text](component-images/7_save_text.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Save Text in Grasshopper 1](component-images/gh1/7_save_text.png) | ![Save Text in Grasshopper 2](component-images/gh2/7_save_text.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
-| Path | Text | Output file path |
 | Content | Text | Text to save |
-| Run | Boolean | Set to true to save |
+| Path | Text | Output file path |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Path | Text | Path to the saved file |
+|-------|------|-------------|
+| Bytes | Integer | Number of bytes written |
 
 ### Save Web Response
 
-Downloads response data directly to a file (useful for binary files).
+Writes an HTTP response body to a file. Connect the Response output of a request component.
 
 **Component Name:** `Save Web Response`
 
 **Abbreviation:** `SWR`
 
-![Save Web Response](component-images/7_save_web_response.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Save Web Response in Grasshopper 1](component-images/gh1/7_save_web_response.png) | ![Save Web Response in Grasshopper 2](component-images/gh2/7_save_web_response.png) |
+
+**In Grasshopper 2:** Use Save as in the input panel to choose Binary or Text. This is the saved mode shown below the component; Undo and Redo restore it.
 
 | Input | Type | Description |
 |-------|------|-------------|
 | Response | HTTP Response | HTTP response to save |
 | Path | Text | Output file path |
-| Run | Boolean | Set to true to save |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Path | Text | Path to the saved file |
+|-------|------|-------------|
+| Bytes | Integer | Number of bytes written |
+
+Binary mode (the default) writes the original response bytes. Text mode writes the response as text. In GH1, choose the mode in the component’s right-click menu. The component writes when it solves; it has no Run input.
 
 ### Example: Download a File
 
 ```
-[GET Request: "https://example.com/file.pdf"] ── Response ──┐
-[Panel: "C:\Downloads\file.pdf"] ─────────────── Path ──────┼── [Save Web Response]
-[Button] ────────────────────────────────────── Run ────────┘
+GET Request.Response ---> Save Web Response.Response
+Output file path -------> Save Web Response.Path
 ```
 
 ---
@@ -275,11 +305,13 @@ Compresses a byte array using GZIP.
 
 **Abbreviation:** `GZIP`
 
-![Compress Data](component-images/7_compress_data.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Compress Data in Grasshopper 1](component-images/gh1/7_compress_data.png) | ![Compress Data in Grasshopper 2](component-images/gh2/7_compress_data.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Data | Byte Array | Data to compress |
+|---|---|---|
+| Uncompressed | Byte Array | Uncompressed bytes |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -293,15 +325,17 @@ Decompresses GZIP data.
 
 **Abbreviation:** `UNGZIP`
 
-![Decompress Data](component-images/7_decompress_data.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Decompress Data in Grasshopper 1](component-images/gh1/7_decompress_data.png) | ![Decompress Data in Grasshopper 2](component-images/gh2/7_decompress_data.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Data | Byte Array | GZIP-compressed data |
+|---|---|---|
+| Compressed | Byte Array | Compressed bytes |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Decompressed | Byte Array | Uncompressed data |
+|---|---|---|
+| Uncompressed | Byte Array | Uncompressed bytes |
 
 ### Example: Compress Before Upload
 
@@ -321,16 +355,20 @@ Creates a CSV line from a list of values.
 
 **Abbreviation:** `CCSV`
 
-![Create CSV Line](component-images/7_create_csv_line.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create CSV Line in Grasshopper 1](component-images/gh1/7_create_csv_line.png) | ![Create CSV Line in Grasshopper 2](component-images/gh2/7_create_csv_line.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
-| Values | Text (List) | Values to join |
+| Cells | Text (List) | Cell values to join |
 | Delimiter | Text | Column separator (default: `,`) |
 
 | Output | Type | Description |
 |--------|------|-------------|
 | Line | Text | CSV line |
+
+An empty cell list returns an empty line. Multi-character delimiters are kept in full between cells, with no trailing delimiter.
 
 ### Read CSV Line
 
@@ -340,7 +378,9 @@ Parses a CSV line into individual values.
 
 **Abbreviation:** `RCSV`
 
-![Read CSV Line](component-images/7_read_csv_line.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Read CSV Line in Grasshopper 1](component-images/gh1/7_read_csv_line.png) | ![Read CSV Line in Grasshopper 2](component-images/gh2/7_read_csv_line.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -348,30 +388,29 @@ Parses a CSV line into individual values.
 | Delimiter | Text | Column separator (default: `,`) |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Values | Text (List) | Parsed values |
+|---|---|---|
+| Cells | Text (List) | Cell values of a CSV line |
 
 ### Save CSV
 
-Saves data to a CSV file (includes header row support).
+Saves already-formatted CSV lines to a file. Supply a header as the first line if you want one.
 
 **Component Name:** `Save CSV`
 
 **Abbreviation:** `SCSV`
 
-![Save CSV](component-images/7_save_csv.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Save CSV in Grasshopper 1](component-images/gh1/7_save_csv.png) | ![Save CSV in Grasshopper 2](component-images/gh2/7_save_csv.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
-| Headers | Text (List) | Column headers |
-| Rows | Text (Tree) | Data rows (each branch is a row) |
+| Lines | Text (List) | CSV-formatted lines, for example from Create CSV Line |
 | Path | Text | Output file path |
-| Delimiter | Text | Column separator (default: `,`) |
-| Run | Boolean | Set to true to save |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Path | Text | Path to the saved file |
+|-------|------|-------------|
+| Bytes | Integer | Number of bytes written |
 
 ---
 
@@ -385,12 +424,17 @@ Creates a QR code image from text.
 
 **Abbreviation:** `QR`
 
-![Generate QR Code](component-images/7_generate_qr_code.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Generate QR Code in Grasshopper 1](component-images/gh1/7_generate_qr_code.png) | ![Generate QR Code in Grasshopper 2](component-images/gh2/7_generate_qr_code.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Content | Text | Text to encode |
-| Pixels Per Module | Integer | Size of each QR module in pixels (default: 20) |
+|---|---|---|
+| Text | Text | Text to encode as a QR code (e.g. a URL) |
+| Pixels | Integer | Pixels per module (optional) (default: 20) |
+| Dark | Colour | Dark color (optional) (default: Black) |
+| Light | Colour | Light color (optional) (default: White) |
+| Quiet | Boolean | Draw quiet zones (optional) (default: True) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -412,21 +456,24 @@ Creates a QR code image from text.
 
 ### Bitmap To Byte Array
 
-Converts a bitmap to a PNG byte array.
+Encodes a bitmap as an image byte array in the selected format.
 
 **Component Name:** `Bitmap To Byte Array`
 
 **Abbreviation:** `BMP2BA`
 
-![Bitmap To Byte Array](component-images/7_bitmap_to_byte_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Bitmap To Byte Array in Grasshopper 1](component-images/gh1/7_bitmap_to_byte_array.png) | ![Bitmap To Byte Array in Grasshopper 2](component-images/gh2/7_bitmap_to_byte_array.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
-| Bitmap | Bitmap | Image to convert |
+| Bitmap | Bitmap | Image to encode |
+| Format | Text | BMP, JPEG, PNG, GIF or TIFF (required) |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Byte Array | Byte Array | PNG-encoded bytes |
+|-------|------|-------------|
+| Byte Array | Byte Array | Image bytes in the selected format |
 
 ### Byte Array To Bitmap
 
@@ -436,7 +483,9 @@ Converts image bytes to a bitmap.
 
 **Abbreviation:** `BA2BMP`
 
-![Byte Array To Bitmap](component-images/7_byte_array_to_bitmap.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Byte Array To Bitmap in Grasshopper 1](component-images/gh1/7_byte_array_to_bitmap.png) | ![Byte Array To Bitmap in Grasshopper 2](component-images/gh2/7_byte_array_to_bitmap.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -454,18 +503,21 @@ Converts a bitmap to a colored mesh for 3D visualization.
 
 **Abbreviation:** `BMP2M`
 
-![Bitmap To Mesh](component-images/7_bitmap_to_mesh.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Bitmap To Mesh in Grasshopper 1](component-images/gh1/7_bitmap_to_mesh.png) | ![Bitmap To Mesh in Grasshopper 2](component-images/gh2/7_bitmap_to_mesh.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Bitmap | Bitmap | Image to convert |
-| Plane | Plane | Base plane for the mesh |
-| Width | Number | Mesh width |
-| Height | Number | Mesh height |
+|---|---|---|
+| Bitmap | Bitmap | Input Bitmap |
+| Rectangle | Rectangle | Optional boundary |
 
 | Output | Type | Description |
-|--------|------|-------------|
-| Mesh | Mesh | Colored mesh |
+|---|---|---|
+| Mesh | Mesh | Output colored mesh |
+| Colors | Colour (List) | Bitmap colors (in the original order) |
+| Width | Integer | Bitmap width (in pixels) |
+| Height | Integer | Bitmap height (in pixels) |
 
 ---
 
@@ -479,7 +531,9 @@ Converts a Grasshopper color to a hex string.
 
 **Abbreviation:** `C2H`
 
-![Color To Hex](component-images/7_color_to_hex.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Color To Hex in Grasshopper 1](component-images/gh1/7_color_to_hex.png) | ![Color To Hex in Grasshopper 2](component-images/gh2/7_color_to_hex.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -497,7 +551,9 @@ Converts a hex string to a Grasshopper color.
 
 **Abbreviation:** `H2C`
 
-![Hex To Color](component-images/7_hex_to_color.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Hex To Color in Grasshopper 1](component-images/gh1/7_hex_to_color.png) | ![Hex To Color in Grasshopper 2](component-images/gh2/7_hex_to_color.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -519,7 +575,9 @@ Captures a bitmap of the active Rhino viewport.
 
 **Abbreviation:** `SCAV`
 
-![Screen Capture Active Viewport](component-images/7_screen_capture_active_viewport.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Screen Capture Active Viewport in Grasshopper 1](component-images/gh1/7_screen_capture_active_viewport.png) | ![Screen Capture Active Viewport in Grasshopper 2](component-images/gh2/7_screen_capture_active_viewport.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -537,7 +595,9 @@ Captures a bitmap of a named Rhino viewport.
 
 **Abbreviation:** `SCV`
 
-![Screen Capture Viewport](component-images/7_screen_capture_viewport.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Screen Capture Viewport in Grasshopper 1](component-images/gh1/7_screen_capture_viewport.png) | ![Screen Capture Viewport in Grasshopper 2](component-images/gh2/7_screen_capture_viewport.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -560,11 +620,14 @@ URL-encodes a string for safe use in URLs.
 
 **Abbreviation:** `UENC`
 
-![URL Encode](component-images/7_url_encode.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![URL Encode in Grasshopper 1](component-images/gh1/7_url_encode.png) | ![URL Encode in Grasshopper 2](component-images/gh2/7_url_encode.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Text | Text | Text to encode |
+|---|---|---|
+| Text | Text | Text to be URL encoded |
+| Encoding | Text | Can be ASCII, Unicode, UTF8, UTF7, UTF32 (default: UTF8) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -584,11 +647,14 @@ Generates a unique identifier (UUID v4).
 
 **Abbreviation:** `GUID`
 
-![Generate GUID](component-images/7_generate_guid.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Generate GUID in Grasshopper 1](component-images/gh1/7_generate_guid.png) | ![Generate GUID in Grasshopper 2](component-images/gh2/7_generate_guid.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| (none) | | |
+|---|---|---|
+| Generate | Boolean | Generate a GUID! (default: True) |
+| Format | Text | Format of the GUID as a single letter: N - 32 digits: 00000000000000000000000000000000 D - 32 digits separated by hyphens: 00000000-0000-0000-0000-000000000000 B - 32 digits separated by hyphens, enclosed in braces: {00000000-0000-0000-0000-000000000000} P - 32 digits separated by hyphens, enclosed in parentheses: (00000000-0000-0000-0000-000000000000) X - Four hexadecimal values enclosed in braces, where the fourth value is a subset of eight hexadecimal values that is also enclosed in braces: {0x00000000,0x0000,0x0000,{0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}} (default: D) |
 
 | Output | Type | Description |
 |--------|------|-------------|
@@ -602,7 +668,9 @@ Splits text by line breaks.
 
 **Abbreviation:** `SPLIT`
 
-![Split Text Into Lines](component-images/7_split_text_into_lines.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Split Text Into Lines in Grasshopper 1](component-images/gh1/7_split_text_into_lines.png) | ![Split Text Into Lines in Grasshopper 2](component-images/gh2/7_split_text_into_lines.png) |
 
 | Input | Type | Description |
 |-------|------|-------------|
@@ -620,12 +688,14 @@ Replaces empty branches in a data tree with null or a default value.
 
 **Abbreviation:** `REB`
 
-![Replace Empty Branches](component-images/7_replace_empty_branches.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Replace Empty Branches in Grasshopper 1](component-images/gh1/7_replace_empty_branches.png) | ![Replace Empty Branches in Grasshopper 2](component-images/gh2/7_replace_empty_branches.png) |
 
 | Input | Type | Description |
-|-------|------|-------------|
-| Tree | Generic (Tree) | Data tree to process |
-| Value | Generic | Value to insert for empty branches (optional) |
+|---|---|---|
+| Tree | Generic Data (Tree) | Input tree |
+| Replacement | Generic Data (List) | List of values to replace empty branches with |
 
 | Output | Type | Description |
 |--------|------|-------------|

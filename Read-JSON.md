@@ -2,6 +2,8 @@
 
 Components for parsing and querying JSON data from API responses.
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Parse JSON String](#parse-json-string)
@@ -17,7 +19,7 @@ Components for parsing and querying JSON data from API responses.
 
 ## Overview
 
-Swiftlet now uses `System.Text.Json` internally while preserving the familiar `JToken`, `JObject`, `JArray`, and `JValue` terminology in the component UI and documentation.
+The `JToken`, `JObject`, `JArray` and `JValue` names below are the same in GH1 and GH2.
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -36,7 +38,9 @@ Parses a JSON-formatted string into a queryable JToken.
 
 **Abbreviation:** `PJS`
 
-![Parse JSON String](component-images/4_parse_json_string.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Parse JSON String in Grasshopper 1](component-images/gh1/4_parse_json_string.png) | ![Parse JSON String in Grasshopper 2](component-images/gh2/4_parse_json_string.png) |
 
 ### Inputs
 
@@ -68,7 +72,9 @@ Extracts all keys and values from a JSON object.
 
 **Abbreviation:** `RJO`
 
-![Read JSON Object](component-images/4_read_json_object.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Read JSON Object in Grasshopper 1](component-images/gh1/4_read_json_object.png) | ![Read JSON Object in Grasshopper 2](component-images/gh2/4_read_json_object.png) |
 
 ### Inputs
 
@@ -91,6 +97,7 @@ Extracts all keys and values from a JSON object.
 
 - Throws an error if input is not a JObject (use Separate JSON Tokens to filter)
 - Keys and values are parallel lists (same index corresponds to same item)
+- JSON `null` property values remain valid JSON-null tokens; they are not removed from the values list
 
 ---
 
@@ -102,7 +109,9 @@ Expands a JSON array into a list of individual tokens.
 
 **Abbreviation:** `RJA`
 
-![Read JSON Array](component-images/4_read_json_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Read JSON Array in Grasshopper 1](component-images/gh1/4_read_json_array.png) | ![Read JSON Array in Grasshopper 2](component-images/gh2/4_read_json_array.png) |
 
 ### Inputs
 
@@ -120,7 +129,7 @@ Expands a JSON array into a list of individual tokens.
 
 ![](examples/04_parse_json_array.png)
 
-You can then process each array element individually using Grasshopper's data tree operations.
+You can then process each array element individually using Grasshopper's data tree operations. JSON `null` elements remain valid JSON-null tokens, preserving their positions in the array.
 
 ---
 
@@ -132,7 +141,9 @@ Converts a JSON primitive value to Grasshopper types.
 
 **Abbreviation:** `RJV`
 
-![Read JSON Value](component-images/4_read_json_value.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Read JSON Value in Grasshopper 1](component-images/gh1/4_read_json_value.png) | ![Read JSON Value in Grasshopper 2](component-images/gh2/4_read_json_value.png) |
 
 ### Inputs
 
@@ -171,7 +182,9 @@ Retrieves a specific value from a JSON object by key name.
 
 **Abbreviation:** `GJOK`
 
-![Get JSON Object Key](component-images/4_get_json_object_key.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get JSON Object Key in Grasshopper 1](component-images/gh1/4_get_json_object_key.png) | ![Get JSON Object Key in Grasshopper 2](component-images/gh2/4_get_json_object_key.png) |
 
 ### Inputs
 
@@ -208,7 +221,9 @@ Converts any JSON token back to a formatted string.
 
 **Abbreviation:** `SJT`
 
-![Stringify JSON Token](component-images/4_stringify_json_token.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Stringify JSON Token in Grasshopper 1](component-images/gh1/4_stringify_json_token.png) | ![Stringify JSON Token in Grasshopper 2](component-images/gh2/4_stringify_json_token.png) |
 
 ### Inputs
 
@@ -241,7 +256,9 @@ Prettifies a JSON string with proper indentation (without parsing to JToken firs
 
 **Abbreviation:** `FJS`
 
-![Format JSON String](component-images/4_format_json_string.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Format JSON String in Grasshopper 1](component-images/gh1/4_format_json_string.png) | ![Format JSON String in Grasshopper 2](component-images/gh2/4_format_json_string.png) |
 
 ### Inputs
 
@@ -268,7 +285,9 @@ Sorts a list of mixed JSON tokens into separate lists by type.
 
 **Abbreviation:** `SJT`
 
-![Separate JSON Tokens](component-images/4_separate_json_tokens.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Separate JSON Tokens in Grasshopper 1](component-images/gh1/4_separate_json_tokens.png) | ![Separate JSON Tokens in Grasshopper 2](component-images/gh2/4_separate_json_tokens.png) |
 
 ### Inputs
 

@@ -4,11 +4,15 @@
 
 **Swiftlet** is a Grasshopper plugin that lets you interact with web APIs directly from Grasshopper. It is essentially cURL for Grasshopper: a general-purpose HTTP client that also provides server-side capabilities for receiving HTTP requests, WebSocket communication, and implementing MCP (Model Context Protocol) servers.
 
-The active codebase targets the modern Rhino 8+ line across Windows, Mac, and Linux.
+Swiftlet 0.4.0 supports **Grasshopper 1 in Rhino 8 and Rhino 9**, and **Grasshopper 2 in Rhino 9**. The Rhino 9 package includes both versions. Start with [Grasshopper 2](Grasshopper-2) for installation, opening GH1 files and the differences between editors.
+
+The component reference is shared between GH1 and GH2. Windows is verified; Swiftlet inside Rhino for Mac is still awaiting verification.
 
 ### Example of calling ChatGPT API:
 
 ![](examples/00_chatgpt.png)
+
+Shown in GH1. See [Examples](Examples) for GH2 files and API requirements.
 
 ## Features
 
@@ -28,8 +32,11 @@ The active codebase targets the modern Rhino 8+ line across Windows, Mac, and Li
 
 1. Open Rhino
 2. Type `PackageManager` in the command line
-3. Search for "Swiftlet"
-4. Click Install
+3. Search for **Swiftlet** and install it
+4. Restart Rhino
+5. Open `Grasshopper` for GH1, or `GH2` in Rhino 9 for GH2
+
+GH2 needs Swiftlet **0.4.0 or later** and the Rhino 9 package. If that version is not yet listed, see [Yak Deployment](Yak-Deployment) for installing a supplied package. Earlier releases provide GH1 only.
 
 ### Option 2: Food4Rhino
 
@@ -49,7 +56,7 @@ Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 1. Create your JSON payload:
    - Use **Create JSON Value** to create primitive values
    - Use **Create JSON Object** with keys and values
-2. Use **Create Text Body** (set to JSON mode via the right-click menu)
+2. Use **Create Text Body**. Choose JSON in its GH1 right-click menu or GH2 input panel. Typed JSON objects select JSON automatically without changing the saved choice.
 3. Connect the body to a **POST Request** component
 
 ### Parsing JSON Responses
@@ -74,6 +81,8 @@ Download directly from [Food4Rhino](https://www.food4rhino.com/en/app/swiftlet)
 | [MCP](MCP) | Model Context Protocol server for AI integration |
 
 ## Examples
+
+Browse the [Examples index](Examples) for GH1 and GH2 downloads, required services and verification notes. The images below show GH1.
 
 ### Fetching Data from a REST API
 

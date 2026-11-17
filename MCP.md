@@ -4,6 +4,8 @@ Components for implementing Model Context Protocol (MCP) servers, allowing MCP-c
 
 ![](examples/09_claude_screenshot.png)
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Define Tool Parameter](#define-tool-parameter)
@@ -48,7 +50,9 @@ Creates a parameter definition for an MCP tool.
 
 **Abbreviation:** `Param`
 
-![Define Tool Parameter](component-images/9_define_tool_parameter.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Define Tool Parameter in Grasshopper 1](component-images/gh1/9_define_tool_parameter.png) | ![Define Tool Parameter in Grasshopper 2](component-images/gh2/9_define_tool_parameter.png) |
 
 ### Inputs
 
@@ -90,7 +94,9 @@ Creates a tool definition from a name, description, and parameters.
 
 **Abbreviation:** `Tool`
 
-![Define Tool](component-images/9_define_tool.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Define Tool in Grasshopper 1](component-images/gh1/9_define_tool.png) | ![Define Tool in Grasshopper 2](component-images/gh2/9_define_tool.png) |
 
 ### Inputs
 
@@ -126,13 +132,17 @@ The main component that runs the MCP server and routes tool calls to outputs.
 
 **Abbreviation:** `MCP`
 
-![MCP Server](component-images/9_mcp_server.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![MCP Server in Grasshopper 1](component-images/gh1/9_mcp_server.png) | ![MCP Server in Grasshopper 2](component-images/gh2/9_mcp_server.png) |
+
+**In Grasshopper 2:** Copy client configurations with the buttons in the input panel. GH1 has the same exports in its MCP Config submenu.
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Port | P | Integer | Port to listen on (default: 3001) |
+| Port | P | Integer | Port to listen on, 1-65535 (default: 3001) |
 | Tools | T | MCP Tool Definition (List) | Tools to expose |
 | Server Name | N | Text | Server name (default: "Swiftlet") |
 
@@ -146,9 +156,11 @@ Outputs are created dynamically based on tool definitions:
 
 When the AI calls a tool, the corresponding output emits an `MCP Tool Call Request` containing the call arguments.
 
+In 0.4.0, undoing a tool removal restores its output and downstream wires, provided the connected components still exist. Redo removes the output again. This applies to both GH1 and GH2.
+
 ### MCP Host Config
 
-Right-click the component and open the `MCP Config` submenu to copy a ready-to-use config for one of the supported hosts:
+In GH1, right-click the component and open the `MCP Config` submenu to copy a ready-to-use config for one of the supported hosts:
 
 - Claude Desktop
 - LM Studio
@@ -237,7 +249,9 @@ Extracts information from an MCP tool call request.
 
 **Abbreviation:** `DeCall`
 
-![Deconstruct Tool Call](component-images/9_deconstruct_tool_call.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Tool Call in Grasshopper 1](component-images/gh1/9_deconstruct_tool_call.png) | ![Deconstruct Tool Call in Grasshopper 2](component-images/gh2/9_deconstruct_tool_call.png) |
 
 ### Inputs
 
@@ -269,7 +283,9 @@ Creates a text content block for `MCP Tool Response`.
 
 **Abbreviation:** `MCP TXT`
 
-![Create MCP Text Content](component-images/9_create_mcp_text_content.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create MCP Text Content in Grasshopper 1](component-images/gh1/9_create_mcp_text_content.png) | ![Create MCP Text Content in Grasshopper 2](component-images/gh2/9_create_mcp_text_content.png) |
 
 ### Inputs
 
@@ -293,7 +309,9 @@ Creates an image content block for `MCP Tool Response` by encoding a Swiftlet bi
 
 **Abbreviation:** `MCP IMG`
 
-![Create MCP Image Content](component-images/9_create_mcp_image_content.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create MCP Image Content in Grasshopper 1](component-images/gh1/9_create_mcp_image_content.png) | ![Create MCP Image Content in Grasshopper 2](component-images/gh2/9_create_mcp_image_content.png) |
 
 ### Inputs
 
@@ -318,7 +336,9 @@ Creates a resource-link content block for `MCP Tool Response`. Use this when the
 
 **Abbreviation:** `MCP LINK`
 
-![Create MCP Resource Link](component-images/9_create_mcp_resource_link.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create MCP Resource Link in Grasshopper 1](component-images/gh1/9_create_mcp_resource_link.png) | ![Create MCP Resource Link in Grasshopper 2](component-images/gh2/9_create_mcp_resource_link.png) |
 
 ### Inputs
 
@@ -346,7 +366,9 @@ Creates an embedded text-resource content block for `MCP Tool Response`. Use thi
 
 **Abbreviation:** `MCP ETXT`
 
-![Create MCP Embedded Text Resource](component-images/9_create_mcp_embedded_text_resource.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create MCP Embedded Text Resource in Grasshopper 1](component-images/gh1/9_create_mcp_embedded_text_resource.png) | ![Create MCP Embedded Text Resource in Grasshopper 2](component-images/gh2/9_create_mcp_embedded_text_resource.png) |
 
 ### Inputs
 
@@ -372,7 +394,9 @@ Creates an embedded binary-resource content block for `MCP Tool Response`. Use t
 
 **Abbreviation:** `MCP EBIN`
 
-![Create MCP Embedded Binary Resource](component-images/9_create_mcp_embedded_binary_resource.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create MCP Embedded Binary Resource in Grasshopper 1](component-images/gh1/9_create_mcp_embedded_binary_resource.png) | ![Create MCP Embedded Binary Resource in Grasshopper 2](component-images/gh2/9_create_mcp_embedded_binary_resource.png) |
 
 ### Inputs
 
@@ -398,7 +422,9 @@ Sends the result of an MCP tool call back to the AI client.
 
 **Abbreviation:** `Respond`
 
-![MCP Tool Response](component-images/9_mcp_tool_response.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![MCP Tool Response in Grasshopper 1](component-images/gh1/9_mcp_tool_response.png) | ![MCP Tool Response in Grasshopper 2](component-images/gh2/9_mcp_tool_response.png) |
 
 ### Inputs
 

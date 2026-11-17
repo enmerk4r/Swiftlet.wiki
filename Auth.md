@@ -2,6 +2,8 @@
 
 Swiftlet provides components for creating authentication headers that work with most web APIs. These components generate `HTTP Header` objects that can be connected directly to the Headers input of any request component.
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Basic Auth](#basic-auth)
@@ -20,7 +22,9 @@ Creates an `Authorization` header for HTTP Basic Authentication.
 
 **Abbreviation:** `BASIC`
 
-![Basic Auth](component-images/1_basic_auth_xs.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Basic Auth in Grasshopper 1](component-images/gh1/1_basic_auth_xs.png) | ![Basic Auth in Grasshopper 2](component-images/gh2/1_basic_auth_xs.png) |
 
 ### Inputs
 
@@ -57,7 +61,9 @@ Creates an `Authorization` header for Bearer Token authentication (commonly used
 
 **Abbreviation:** `BEARER`
 
-![Bearer Token Auth](component-images/1_bearer_token_auth_xs.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Bearer Token Auth in Grasshopper 1](component-images/gh1/1_bearer_token_auth_xs.png) | ![Bearer Token Auth in Grasshopper 2](component-images/gh2/1_bearer_token_auth_xs.png) |
 
 ### Inputs
 
@@ -89,7 +95,9 @@ Creates both an HTTP Header and a Query Parameter for API key authentication. Mo
 
 **Abbreviation:** `API`
 
-![API Key](component-images/1_auth_api_key_xs.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![API Key in Grasshopper 1](component-images/gh1/1_auth_api_key_xs.png) | ![API Key in Grasshopper 2](component-images/gh2/1_auth_api_key_xs.png) |
 
 ### Inputs
 
@@ -131,7 +139,9 @@ Initiates an OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exc
 
 **Abbreviation:** `OAuth`
 
-![OAuth Authorize](component-images/1_oauth_authorize_xs.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![OAuth Authorize in Grasshopper 1](component-images/gh1/1_oauth_authorize_xs.png) | ![OAuth Authorize in Grasshopper 2](component-images/gh2/1_oauth_authorize_xs.png) |
 
 ### Inputs
 
@@ -183,7 +193,9 @@ Exchanges an OAuth 2.0 authorization code for access and refresh tokens. Also su
 
 **Abbreviation:** `Token`
 
-![OAuth Token](component-images/1_oauth_token_xs.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![OAuth Token in Grasshopper 1](component-images/gh1/1_oauth_token_xs.png) | ![OAuth Token in Grasshopper 2](component-images/gh2/1_oauth_token_xs.png) |
 
 ### Inputs
 
@@ -230,6 +242,7 @@ When your access token expires, use the Refresh input. It is better to use a but
 
 ### Notes
 
-- Tokens are cached in the component; the auth header continues to work after initial exchange
+- Tokens are cached while the component is active; the auth header continues to work after initial exchange
+- Live authorization and token state are not restored from the saved definition; start a new authorization when reopening it
 - Some OAuth providers rotate refresh tokens; the component handles this automatically
 - Client Secret is optional for public clients using PKCE

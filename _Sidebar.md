@@ -1,5 +1,7 @@
 ## Getting Started
 - [Home](Home)
+- [Grasshopper 2](Grasshopper-2)
+- [Examples](Examples)
 
 ## Components
 1. [Auth](Auth)

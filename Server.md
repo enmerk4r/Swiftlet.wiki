@@ -2,6 +2,10 @@
 
 Components for building HTTP servers and WebSocket communication within Grasshopper.
 
+The archived Socket Listener has no native GH2 version. Build new definitions with WebSocket Client and WebSocket Send; see [opening older definitions](Grasshopper-2#older-swiftlet-components).
+
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [HTTP Listener](#http-listener)
@@ -36,13 +40,15 @@ A simple HTTP listener that receives a request and immediately answers it with a
 
 **Abbreviation:** `L`
 
-![HTTP Listener](component-images/8_http_listener.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![HTTP Listener in Grasshopper 1](component-images/gh1/8_http_listener.png) | ![HTTP Listener in Grasshopper 2](component-images/gh2/8_http_listener.png) |
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Port | P | Integer | Port number to listen on |
+| Port | P | Integer | Port number to listen on (1-65535) |
 | Route | R | Text | Optional route prefix |
 | Response Body | B | Request Body | Pre-canned response body returned to the sender |
 
@@ -75,17 +81,21 @@ Listens for HTTP requests and outputs contexts that can be responded to.
 
 **Abbreviation:** `SI`
 
-![Server Input](component-images/8_server_input.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Server Input in Grasshopper 1](component-images/gh1/8_server_input.png) | ![Server Input in Grasshopper 2](component-images/gh2/8_server_input.png) |
+
+**In Grasshopper 2:** Add and remove route outputs with GH2's variable-parameter controls. A route uses the output's short name, such as /api/users. Keep / for the root output. Undoing a removal restores the route and its connections.
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Port | P | Integer | Port number (default: 8080) |
+| Port | P | Integer | Port number, 1-65535 (default: 8080) |
 
 ### Outputs
 
-Outputs are created dynamically via the ZUI (Zoomable UI):
+Each configured route has its own output:
 - Default output: `/` (root route)
 - Add more outputs for additional routes (e.g., `/api/compute`, `/health`)
 
@@ -96,6 +106,8 @@ Each output provides a **Listener Request** that must be passed to Server Respon
 | Route | Listener Request | Context for requests matching this route |
 
 ### Adding Routes
+
+In GH1:
 
 1. Zoom in on the component to access the ZUI
 2. Click `+` to add a new output
@@ -122,7 +134,9 @@ Sends an HTTP response and closes the connection.
 
 **Abbreviation:** `SR`
 
-![Server Response](component-images/8_server_response.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Server Response in Grasshopper 1](component-images/gh1/8_server_response.png) | ![Server Response in Grasshopper 2](component-images/gh2/8_server_response.png) |
 
 ### Inputs
 
@@ -153,7 +167,9 @@ Extracts data from a Listener Request context.
 
 **Abbreviation:** `DReq`
 
-![Deconstruct Request](component-images/8_deconstruct_request.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Deconstruct Request in Grasshopper 1](component-images/gh1/8_deconstruct_request.png) | ![Deconstruct Request in Grasshopper 2](component-images/gh2/8_deconstruct_request.png) |
 
 ### Inputs
 
@@ -164,12 +180,12 @@ Extracts data from a Listener Request context.
 ### Outputs
 
 | Output | Abbr | Type | Description |
-|--------|------|------|-------------|
-| Request | R | Listener Request | Pass-through for response |
+|---|---|---|---|
+| Request | R | Listener Request | Pass-through request for Server Response |
 | Method | M | Text | HTTP method (GET, POST, etc.) |
 | Route | Rt | Text | Request path |
-| Headers | H | HTTP Header (List) | Request headers |
-| Query Params | Q | Query Param (List) | URL query parameters |
+| Headers | H | Http Header (List) | Request headers |
+| Query | Q | Query Param (List) | Query string parameters |
 | Body | B | Request Body | Request body |
 
 ### Server Example
@@ -186,7 +202,9 @@ Connects to a WebSocket server and enables bidirectional messaging.
 
 **Abbreviation:** `WS Client`
 
-![WebSocket Client](component-images/8_websocket_client.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![WebSocket Client in Grasshopper 1](component-images/gh1/8_websocket_client.png) | ![WebSocket Client in Grasshopper 2](component-images/gh2/8_websocket_client.png) |
 
 ### Inputs
 
@@ -220,13 +238,15 @@ Accepts WebSocket connections from clients.
 
 **Abbreviation:** `WS Server`
 
-![WebSocket Server](component-images/8_websocket_server.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![WebSocket Server in Grasshopper 1](component-images/gh1/8_websocket_server.png) | ![WebSocket Server in Grasshopper 2](component-images/gh2/8_websocket_server.png) |
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Port | P | Integer | Port to listen on |
+| Port | P | Integer | Port to listen on (1-65535) |
 | Run | R | Boolean | True to start server |
 
 ### Outputs
@@ -236,7 +256,7 @@ Accepts WebSocket connections from clients.
 | Connection | C | WebSocket Connection | Connection that sent the most recent message |
 | Message | M | Text | Most recent message received |
 | Messages | Ms | Text (List) | All messages since last solve |
-| Clients | Cl | Integer | Number of connected clients |
+| Clients | N | Integer | Number of connected clients |
 | Status | S | Text | Server status |
 
 ### Notes
@@ -255,7 +275,9 @@ Sends a message through an open WebSocket connection.
 
 **Abbreviation:** `WS Send`
 
-![WebSocket Send](component-images/8_websocket_send.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![WebSocket Send in Grasshopper 1](component-images/gh1/8_websocket_send.png) | ![WebSocket Send in Grasshopper 2](component-images/gh2/8_websocket_send.png) |
 
 ### Inputs
 
@@ -269,8 +291,8 @@ Sends a message through an open WebSocket connection.
 
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
-| Success | OK | Boolean | True if message was sent |
-| Status | S | Text | Send status |
+| Success | S | Boolean | True if message was sent |
+| Status | St | Text | Send status |
 
 ### Example
 See [WebSocket Client](#websocket-client) and [Cross-Instance WebSocket Communication](#cross-instance-websocket-communication)
@@ -286,22 +308,24 @@ Listens for UDP datagrams on a specified port.
 
 **Abbreviation:** `UDP-L`
 
-![UDP Listener](component-images/8_udp_listener.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![UDP Listener in Grasshopper 1](component-images/gh1/8_udp_listener.png) | ![UDP Listener in Grasshopper 2](component-images/gh2/8_udp_listener.png) |
+
+**In Grasshopper 2:** The listener starts from its Port input; there is no Run input. Disable the component or close its file to stop listening.
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Port | P | Integer | Port to listen on |
-| Run | R | Boolean | True to start listening |
+| Port | P | Integer | Port to listen on (1-65535) |
 
 ### Outputs
 
 | Output | Abbr | Type | Description |
 |--------|------|------|-------------|
 | Data | D | Byte Array | Received data |
-| Sender | S | Text | Sender's address |
-| Status | St | Text | Listener status |
+| Remote | R | Text | Sender endpoint (IP:Port) |
 
 ### Notes
 

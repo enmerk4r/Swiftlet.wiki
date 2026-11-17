@@ -1,133 +1,74 @@
 # Yak Deployment
 
-Instructions for building and packaging the active Swiftlet Rhino 8+ line.
+Swiftlet uses Rhino's Package Manager, also known as Yak. Version 0.4.0 has two package files with the same package name, `swiftlet`:
 
-## Overview
+| Package | Install in | Included components |
+|---|---|---|
+| `swiftlet-0.4.0-rh8_0-any.yak` | Rhino 8 | Grasshopper 1 |
+| `swiftlet-0.4.0-rh9-any.yak` | Rhino 9 | Grasshopper 1 and Grasshopper 2 |
 
-Swiftlet is distributed through [Yak](https://developer.rhino3d.com/guides/yak/), McNeel's package manager for Rhino and Grasshopper plugins.
+Use the Rhino 9 package for GH2. It installs both versions together, with their supporting files. There is no separate GH2 download to copy into a plug-ins folder.
 
-The active packaging pipeline builds the modern Rhino 8 shell and stages cross-platform payloads for Windows, Mac, and Linux. The same Rhino 8 shell is currently also re-tagged for Rhino 9 discovery on Yak.
+## Install or update through Package Manager
 
-## Entry Point
+1. In the Rhino version you use, run `PackageManager`.
+2. Search for **Swiftlet** and install or update it.
+3. Restart Rhino so the selected version loads.
+4. Run `Grasshopper` for GH1, or `GH2` in Rhino 9 for GH2. Look for the Swiftlet component groups.
 
-Use the packaging script from the repo root:
+GH2 requires Swiftlet 0.4.0 or later. If only an older version is published, use a supplied `.yak` file as described below. Package Manager chooses a compatible package for the Rhino version in which it runs.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino8 -Configuration Release
-powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino9 -Configuration Release
-```
+## Install a downloaded package
 
-If the machine already has restored packages and you want to avoid restoring again:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build\packaging\Publish-Target.ps1 -Target rhino8 -Configuration Release -NoRestore
-```
-
-> Use `build/packaging/Publish-Target.ps1` for current builds. The older `Yak/Build-YakPackage.ps1` reflects the legacy Windows-only packaging path and is no longer the active workflow.
-
-## Prerequisites
-
-- Visual Studio 2022 or later
-- .NET SDKs required by the active projects
-- Rhino 8 or Rhino 9 for local Yak CLI access
-
-## Current Target Model
-
-### `rhino8`
-
-- Builds from `src/Swiftlet.Gh.Rhino8/Swiftlet.Gh.Rhino8.csproj`
-- Represents the active Rhino 8+ line
-- Publishes `SwiftletBridge` for:
-  - `win-x64`
-  - `linux-x64`
-  - `osx-arm64`
-  - `osx-x64`
-- Produces a single `rh8-any` Yak package because Yak compatibility is derived from the referenced RhinoCommon SDK
-
-### `rhino9`
-
-- Builds from the same Rhino 8 shell
-- Re-tags the generated `any` package for Rhino 9 discovery on Yak
-- Does not currently use a separate Rhino 9 shell project
-
-## Output Layout
-
-Artifacts are written to:
-
-```text
-artifacts/publish/<target>/<version>/
-```
-
-Important folders:
-
-- `plugin/any`
-  - cross-platform plugin payload used for Yak packaging
-  - includes `Swiftlet.Gh.Rhino8.gha`
-  - includes `bridge/win-x64/SwiftletBridge.exe`
-  - includes `bridge/linux-x64/SwiftletBridge`
-  - includes `bridge/osx-arm64/SwiftletBridge`
-  - includes `bridge/osx-x64/SwiftletBridge`
-- `yak/any`
-  - Yak staging folder for the packaged plugin payload
-- `linux/compute`
-  - Linux-focused staging layout for Rhino.Compute and other headless hosts
-  - includes install helpers and an MCP config template
-- `artifact-manifest.json`
-  - machine-readable summary of the staged outputs
-
-## Publishing to Yak
-
-### 1. Login
+Save your work and close Rhino before installing from the command line. On Windows, run this in PowerShell, replacing the download path with your file:
 
 ```powershell
-& "C:\Program Files\Rhino 8\System\Yak.exe" login
+& "C:\Program Files\Rhino 9\System\Yak.exe" install "C:\Downloads\swiftlet-0.4.0-rh9-any.yak"
 ```
 
-### 2. Build the Staged Package
-
-Run `Publish-Target.ps1` for the target you want to publish. The script runs `yak build` as part of staging.
-
-### 3. Push the Result
-
-Push the staged `.yak` package produced under the publish artifacts for the selected target. Check `artifact-manifest.json` if you want a machine-readable reference to the final paths.
-
-### 4. Verify Upload
+For Rhino 8, use its `Yak.exe` and the `rh8_0` package:
 
 ```powershell
-& "C:\Program Files\Rhino 8\System\Yak.exe" search --all --prerelease swiftlet
+& "C:\Program Files\Rhino 8\System\Yak.exe" install "C:\Downloads\swiftlet-0.4.0-rh8_0-any.yak"
 ```
 
-Or check: https://yak.rhino3d.com/packages/swiftlet
+Start Rhino again after installation. You can check what is installed with:
 
-## Testing Before Release
+```powershell
+& "C:\Program Files\Rhino 9\System\Yak.exe" list
+```
 
-Validate at least:
+A local package installation is useful for testing a release before it is published to the package server. McNeel's [Yak command-line reference](https://developer.rhino3d.com/guides/yak/yak-cli-reference/) also covers macOS commands and custom package sources.
 
-- HTTP requests
-- JSON, XML, and HTML parsing
-- WebSocket client/server
-- MCP server plus bridge launch
-- Utility components
-- Packaging output for the intended target(s)
+## Upgrade an older installation
 
-## Troubleshooting
+Install the newer version through Package Manager or with its downloaded `.yak` file, then restart Rhino. Do not combine individual files from different Swiftlet versions.
 
-### Bridge Not Found
+The 0.3.3 to 0.4.0 upgrade was verified with Yak on Windows: the package manager selected 0.4.0, both Grasshopper versions loaded the new files together, and existing GH1 components remained available. Upgrading through the Package Manager window has not yet been checked separately.
 
-- Ensure the packaged plugin payload includes the appropriate bridge under `bridge/<rid>/`
-- Ensure the MCP host config points to the correct OS-specific bridge location when using stdio hosts such as Claude Desktop
+See [Grasshopper 2](Grasshopper-2) before opening an existing GH1 definition in GH2. Save the converted definition as a separate `.ghz` file.
 
-### MCP Connection Issues
+## Uninstall
 
-- Ensure the `MCP Server` component is running before starting the MCP host
-- For direct HTTP hosts, verify the server URL is `http://localhost:{port}/mcp/`
-- For stdio hosts, verify the generated config points at the packaged `SwiftletBridge`
+Remove Swiftlet in Package Manager, or close Rhino and run:
 
-### Rhino 9 Packaging Questions
+```powershell
+& "C:\Program Files\Rhino 9\System\Yak.exe" uninstall swiftlet
+```
 
-- The current Rhino 9 package is produced from the Rhino 8 shell
-- If Rhino 9 later requires a separate binary, the packaging target will need to move to a dedicated Rhino 9 shell
+Restart Rhino afterward. Rhino 8 and Rhino 9 have separate package installations; run the command for the Rhino version you want to change.
 
-## Platform Support
+## If something is missing
 
-The active Swiftlet Rhino 8+ packaging path is intended for Windows, Mac, and Linux. Bridge artifacts are currently staged for all three desktop operating-system families.
+- **No Swiftlet in GH2:** confirm you installed 0.4.0 or later using the Rhino 9 package, then restart Rhino. A Rhino 8 package provides GH1 only.
+- **A server or WebSocket component cannot start:** check its status message and choose an unused port between 1 and 65535. Keep the supporting files from the package together.
+- **An MCP client cannot connect:** start the MCP Server in the definition first. Copy the configuration for your client from the component, then use the address or helper path it provides. See [MCP](MCP).
+- **Duplicate or conflicting plug-ins:** check for an older manual Swiftlet installation as well as the Package Manager copy. Remove the obsolete copy and restart Rhino rather than mixing versions.
+
+## Package availability and platform checks
+
+The 0.4.0 packages are built in GitHub Actions and can be downloaded from the [package workflow](https://github.com/enmerk4r/Swiftlet/actions/workflows/package.yml). A workflow build does not publish them to Rhino's package server.
+
+Both packages include supporting programs for Windows, macOS and Linux. Windows installation and startup were checked in Rhino 8 and Rhino 9. Swiftlet inside Rhino for Mac and the Intel Mac helper still need runtime verification; Linux builds do not imply a desktop version of Rhino for Linux.
+
+To build or publish Swiftlet yourself, follow the repository's [packaging guide](https://github.com/enmerk4r/Swiftlet/blob/swiftlet-gh2/build/packaging/README.md). It covers the CI workflow, local builds, required tools and the separate publishing step. Ordinary installation needs only the appropriate `.yak` file and Rhino.

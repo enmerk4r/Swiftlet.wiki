@@ -2,6 +2,8 @@
 
 Components for parsing and querying HTML documents. Useful for web scraping and processing HTML responses.
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Read HTML](#read-html)
@@ -32,7 +34,9 @@ Parses an HTML string into a queryable document.
 
 **Abbreviation:** `HTML`
 
-![Read HTML](component-images/5_read_html.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Read HTML in Grasshopper 1](component-images/gh1/5_read_html.png) | ![Read HTML in Grasshopper 2](component-images/gh2/5_read_html.png) |
 
 ### Inputs
 
@@ -65,7 +69,9 @@ Finds a single element by its `id` attribute.
 
 **Abbreviation:** `BYID`
 
-![Get Element By ID](component-images/5_get_element_by_id.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Element By ID in Grasshopper 1](component-images/gh1/5_get_element_by_id.png) | ![Get Element By ID in Grasshopper 2](component-images/gh2/5_get_element_by_id.png) |
 
 ### Inputs
 
@@ -94,7 +100,9 @@ Finds all elements with a specific CSS class.
 
 **Abbreviation:** `BYCLASS`
 
-![Get Elements By Class Name](component-images/5_get_elements_by_class_name.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Elements By Class Name in Grasshopper 1](component-images/gh1/5_get_elements_by_class_name.png) | ![Get Elements By Class Name in Grasshopper 2](component-images/gh2/5_get_elements_by_class_name.png) |
 
 ### Inputs
 
@@ -129,7 +137,9 @@ Finds all elements with a specific HTML tag.
 
 **Abbreviation:** `BYTAG`
 
-![Get Elements By Tag Name](component-images/5_get_elements_by_tag_name.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Elements By Tag Name in Grasshopper 1](component-images/gh1/5_get_elements_by_tag_name.png) | ![Get Elements By Tag Name in Grasshopper 2](component-images/gh2/5_get_elements_by_tag_name.png) |
 
 ### Inputs
 
@@ -159,7 +169,9 @@ Finds elements using an XPath expression (most powerful query method).
 
 **Abbreviation:** `BYXPATH`
 
-![Get Elements By XPath](component-images/5_get_elements_by_xpath.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Elements By XPath in Grasshopper 1](component-images/gh1/5_get_elements_by_xpath.png) | ![Get Elements By XPath in Grasshopper 2](component-images/gh2/5_get_elements_by_xpath.png) |
 
 ### Inputs
 
@@ -201,16 +213,18 @@ Finds elements with a specific attribute value.
 
 **Abbreviation:** `BYATTR`
 
-![Get Elements By Attribute Value](component-images/5_get_elements_by_attribute_value.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Elements By Attribute Value in Grasshopper 1](component-images/gh1/5_get_elements_by_attribute_value.png) | ![Get Elements By Attribute Value in Grasshopper 2](component-images/gh2/5_get_elements_by_attribute_value.png) |
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
-|-------|------|------|-------------|
-| Parent | P | HTML Node | Parent node to search within |
-| Name | N | Text | Attribute name |
-| Value | V | Text | Attribute value to match |
-| Recursive | R | Boolean | Search all descendants (true) or direct children only (false). Default: true |
+|---|---|---|---|
+| Parent | P | HTML Node | Parent node |
+| Attribute | A | Text | Name of the HTML attribute |
+| Value | V | Text | Attribute value to search for |
+| Recursive | R | Boolean | Determines whether to search for specified attribute in all of the descendants, or only one level down (optional) (default: True) |
 
 ### Outputs
 
@@ -232,7 +246,9 @@ Gets the value of a specific attribute from an element.
 
 **Abbreviation:** `GATTR`
 
-![Get Attribute Value](component-images/5_get_attribute_value.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Attribute Value in Grasshopper 1](component-images/gh1/5_get_attribute_value.png) | ![Get Attribute Value in Grasshopper 2](component-images/gh2/5_get_attribute_value.png) |
 
 ### Inputs
 
@@ -261,7 +277,9 @@ Gets the HTML content inside an element (not including the element's own tag).
 
 **Abbreviation:** `INNER`
 
-![Get Inner HTML](component-images/5_get_inner_html.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Inner HTML in Grasshopper 1](component-images/gh1/5_get_inner_html.png) | ![Get Inner HTML in Grasshopper 2](component-images/gh2/5_get_inner_html.png) |
 
 ### Inputs
 
@@ -289,7 +307,9 @@ Gets all direct child nodes of an element.
 
 **Abbreviation:** `CHILDREN`
 
-![Get Node Children](component-images/5_get_child_nodes.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Node Children in Grasshopper 1](component-images/gh1/5_get_child_nodes.png) | ![Get Node Children in Grasshopper 2](component-images/gh2/5_get_child_nodes.png) |
 
 ### Inputs
 
@@ -317,7 +337,9 @@ Gets all attributes of an element as key-value pairs.
 
 **Abbreviation:** `ATTRS`
 
-![Get Attributes](component-images/5_get_html_attributes.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get Attributes in Grasshopper 1](component-images/gh1/5_get_html_attributes.png) | ![Get Attributes in Grasshopper 2](component-images/gh2/5_get_html_attributes.png) |
 
 ### Inputs
 
@@ -346,13 +368,15 @@ Converts an HTML node back to an HTML string (outer HTML).
 
 **Abbreviation:** `SHTML`
 
-![Stringify HTML Node](component-images/5_stringify_html_node.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Stringify HTML Node in Grasshopper 1](component-images/gh1/5_stringify_html_node.png) | ![Stringify HTML Node in Grasshopper 2](component-images/gh2/5_stringify_html_node.png) |
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
-|-------|------|------|-------------|
-| Node | N | HTML Node | Node to stringify |
+|---|---|---|---|
+| HTML Node | N | HTML Node | HTML Node object |
 
 ### Outputs
 

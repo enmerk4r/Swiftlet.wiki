@@ -2,6 +2,10 @@
 
 Components for building HTTP request URLs, headers, query parameters, and body content.
 
+Older Create Multipart Form Body Named/Unnamed components remain GH1-only. For new GH2 definitions, use Multipart Field Text or Bytes with Create Multipart Form Body; see [opening older definitions](Grasshopper-2#older-swiftlet-components).
+
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Create URL](#create-url)
@@ -33,7 +37,9 @@ Constructs a URL from its individual components.
 
 **Abbreviation:** `CURL`
 
-![Create URL](component-images/2_create_url.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create URL in Grasshopper 1](component-images/gh1/2_create_url.png) | ![Create URL in Grasshopper 2](component-images/gh2/2_create_url.png) |
 
 ### Inputs
 
@@ -64,7 +70,9 @@ Creates a URL query parameter (key-value pair).
 
 **Abbreviation:** `CQP`
 
-![Create Query Param](component-images/2_create_query_param.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Query Param in Grasshopper 1](component-images/gh1/2_create_query_param.png) | ![Create Query Param in Grasshopper 2](component-images/gh2/2_create_query_param.png) |
 
 ### Inputs
 
@@ -91,7 +99,9 @@ Creates a custom HTTP header.
 
 **Abbreviation:** `CH`
 
-![Create HTTP Header](component-images/2_create_http_header.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create HTTP Header in Grasshopper 1](component-images/gh1/2_create_http_header.png) | ![Create HTTP Header in Grasshopper 2](component-images/gh2/2_create_http_header.png) |
 
 ### Inputs
 
@@ -120,7 +130,11 @@ Creates a request body from text content with support for common MIME types.
 
 **Abbreviation:** `CTB`
 
-![Create Text Body](component-images/2_create_text_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Text Body in Grasshopper 1](component-images/gh1/2_create_text_body.png) | ![Create Text Body in Grasshopper 2](component-images/gh2/2_create_text_body.png) |
+
+**In Grasshopper 2:** Choose the plain-text content type in the input panel. This replaces the GH1 right-click choice.
 
 ### Inputs
 
@@ -136,14 +150,15 @@ Creates a request body from text content with support for common MIME types.
 
 ### Content Type Selection
 
-Right-click the component to select the MIME type:
+In GH1, right-click the component to choose the MIME type. In GH2, use its input panel:
+
 - **Text** - `text/plain`
 - **JavaScript** - `application/javascript`
 - **JSON** (default) - `application/json`
 - **HTML** - `text/html`
 - **XML** - `application/xml`
 
-The component displays the current content type in its message bubble.
+The label beneath the component shows the content type used for its output.
 
 ### Auto-Detection
 
@@ -156,7 +171,7 @@ When you connect a typed input, the content type is automatically detected:
 | HTML Node | `text/html` |
 | Text (string) | Keeps current selection |
 
-This works in both interactive and headless (Rhino Compute) environments.
+In 0.4.0, the detected type applies only to the current typed input; it does not change your saved choice. Switching back to plain text uses that choice again, in both GH1 and GH2.
 
 ### Example: JSON Body
 
@@ -172,7 +187,9 @@ Creates a request body with a custom Content-Type header (for non-standard MIME 
 
 **Abbreviation:** `CTBC`
 
-![Create Text Body Custom](component-images/2_create_text_body_custom.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Text Body Custom in Grasshopper 1](component-images/gh1/2_create_text_body_custom.png) | ![Create Text Body Custom in Grasshopper 2](component-images/gh2/2_create_text_body_custom.png) |
 
 ### Inputs
 
@@ -201,13 +218,15 @@ Creates a request body from binary data or text content encoded as bytes.
 
 **Abbreviation:** `CBAB`
 
-![Create Byte Array Body](component-images/2_create_byte_array_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Byte Array Body in Grasshopper 1](component-images/gh1/2_create_byte_array_body.png) | ![Create Byte Array Body in Grasshopper 2](component-images/gh2/2_create_byte_array_body.png) |
 
 ### Inputs
 
 | Input | Abbr | Type | Description |
 |-------|------|------|-------------|
-| Content | A | Generic | Binary or text content (see supported types below) |
+| Content | C | Generic | Binary or text content (see supported types below) |
 | ContentType | T | Text | MIME type for the content |
 
 ### Supported Input Types
@@ -240,7 +259,9 @@ Creates a request body by reading binary content directly from a file.
 
 **Abbreviation:** `BABFF`
 
-![Create Byte Array Body from File](component-images/2_create_byte_array_body_from_file.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Byte Array Body from File in Grasshopper 1](component-images/gh1/2_create_byte_array_body_from_file.png) | ![Create Byte Array Body from File in Grasshopper 2](component-images/gh2/2_create_byte_array_body_from_file.png) |
 
 ### Inputs
 
@@ -269,7 +290,9 @@ Creates a multipart/form-data request body for file uploads and form submissions
 
 **Abbreviation:** `CMFB`
 
-![Create Multipart Form Body](component-images/2_create_multipart_form_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Multipart Form Body in Grasshopper 1](component-images/gh1/2_create_multipart_form_body.png) | ![Create Multipart Form Body in Grasshopper 2](component-images/gh2/2_create_multipart_form_body.png) |
 
 ### Inputs
 
@@ -297,7 +320,9 @@ Creates a text field for multipart forms.
 
 **Abbreviation:** `CMFT`
 
-![Create Multipart Field Text](component-images/2_create_multipart_field_text.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Multipart Field Text in Grasshopper 1](component-images/gh1/2_create_multipart_field_text.png) | ![Create Multipart Field Text in Grasshopper 2](component-images/gh2/2_create_multipart_field_text.png) |
 
 ### Inputs
 
@@ -326,7 +351,9 @@ Creates a binary field for multipart forms (for file uploads).
 
 **Abbreviation:** `CMFBy`
 
-![Create Multipart Field Bytes](component-images/2_create_multipart_field_bytes.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Multipart Field Bytes in Grasshopper 1](component-images/gh1/2_create_multipart_field_bytes.png) | ![Create Multipart Field Bytes in Grasshopper 2](component-images/gh2/2_create_multipart_field_bytes.png) |
 
 ### Inputs
 
@@ -357,7 +384,9 @@ Converts a Grasshopper value into a JSON value.
 
 **Abbreviation:** `CJV`
 
-![Create JSON Value](component-images/2_create_json_value.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create JSON Value in Grasshopper 1](component-images/gh1/2_create_json_value.png) | ![Create JSON Value in Grasshopper 2](component-images/gh2/2_create_json_value.png) |
 
 ### Inputs
 
@@ -393,7 +422,9 @@ Creates a JSON object from key-value pairs.
 
 **Abbreviation:** `CJO`
 
-![Create JSON Object](component-images/2_create_json_object.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create JSON Object in Grasshopper 1](component-images/gh1/2_create_json_object.png) | ![Create JSON Object in Grasshopper 2](component-images/gh2/2_create_json_object.png) |
 
 ### Inputs
 
@@ -422,7 +453,9 @@ Creates a JSON array from a list of tokens.
 
 **Abbreviation:** `CJA`
 
-![Create JSON Array](component-images/2_create_json_array.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create JSON Array in Grasshopper 1](component-images/gh1/2_create_json_array.png) | ![Create JSON Array in Grasshopper 2](component-images/gh2/2_create_json_array.png) |
 
 ### Inputs
 
@@ -450,7 +483,9 @@ Adds or updates a key in a JSON object.
 
 **Abbreviation:** `SJK`
 
-![Set JSON Key](component-images/2_set_json_key.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Set JSON Key in Grasshopper 1](component-images/gh1/2_set_json_key.png) | ![Set JSON Key in Grasshopper 2](component-images/gh2/2_set_json_key.png) |
 
 ### Inputs
 
@@ -480,7 +515,9 @@ Removes a key from a JSON object.
 
 **Abbreviation:** `RJK`
 
-![Remove JSON Key](component-images/2_remove_json_key.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Remove JSON Key in Grasshopper 1](component-images/gh1/2_remove_json_key.png) | ![Remove JSON Key in Grasshopper 2](component-images/gh2/2_remove_json_key.png) |
 
 ### Inputs
 
@@ -509,7 +546,9 @@ Merges two JSON objects into one object. Nested objects are merged recursively.
 
 **Abbreviation:** `MJO`
 
-![Merge JSON Objects](component-images/2_merge_json_objects.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Merge JSON Objects in Grasshopper 1](component-images/gh1/2_merge_json_objects.png) | ![Merge JSON Objects in Grasshopper 2](component-images/gh2/2_merge_json_objects.png) |
 
 ### Inputs
 
@@ -541,7 +580,9 @@ Creates an XML element with optional attributes and child elements.
 
 **Abbreviation:** `CXE`
 
-![Create XML Element](component-images/2_create_xml_element.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create XML Element in Grasshopper 1](component-images/gh1/2_create_xml_element.png) | ![Create XML Element in Grasshopper 2](component-images/gh2/2_create_xml_element.png) |
 
 ### Inputs
 
@@ -574,7 +615,9 @@ Creates a request body with `application/x-www-form-urlencoded` content type. Co
 
 **Abbreviation:** `CFUEB`
 
-![Create Form URL Encoded Body](component-images/2_create_form_url_encoded_body.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Create Form URL Encoded Body in Grasshopper 1](component-images/gh1/2_create_form_url_encoded_body.png) | ![Create Form URL Encoded Body in Grasshopper 2](component-images/gh2/2_create_form_url_encoded_body.png) |
 
 ### Inputs
 

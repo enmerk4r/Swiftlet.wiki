@@ -2,6 +2,8 @@
 
 Components for parsing and querying XML documents. Useful for working with SOAP APIs, configuration files, and other XML-based data formats.
 
+The input and output tables apply to both versions. Component images compare GH1 and GH2; worked Grasshopper example images on this page show GH1. See [Examples](Examples) for GH2 downloads, prerequisites and verification notes.
+
 ## Components
 
 - [Parse XML](#parse-xml)
@@ -29,7 +31,9 @@ Parses an XML string into a queryable document.
 
 **Abbreviation:** `XML`
 
-![Parse XML](component-images/6_parse_xml.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Parse XML in Grasshopper 1](component-images/gh1/6_parse_xml.png) | ![Parse XML in Grasshopper 2](component-images/gh2/6_parse_xml.png) |
 
 ### Inputs
 
@@ -63,7 +67,9 @@ Finds all elements with a specific XML tag name.
 
 **Abbreviation:** `BYTAG`
 
-![Get XML Elements By Tag](component-images/6_get_xml_elements_by_tag.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Elements By Tag in Grasshopper 1](component-images/gh1/6_get_xml_elements_by_tag.png) | ![Get XML Elements By Tag in Grasshopper 2](component-images/gh2/6_get_xml_elements_by_tag.png) |
 
 ### Inputs
 
@@ -113,7 +119,9 @@ Finds elements using an XPath expression (most powerful query method).
 
 **Abbreviation:** `BYXPATH`
 
-![Get XML Elements By XPath](component-images/6_get_xml_elements_by_xpath.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Elements By XPath in Grasshopper 1](component-images/gh1/6_get_xml_elements_by_xpath.png) | ![Get XML Elements By XPath in Grasshopper 2](component-images/gh2/6_get_xml_elements_by_xpath.png) |
 
 ### Inputs
 
@@ -155,7 +163,9 @@ Gets the text content inside an XML element.
 
 **Abbreviation:** `XMLTEXT`
 
-![Get XML Inner Text](component-images/6_get_xml_inner_text.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Inner Text in Grasshopper 1](component-images/gh1/6_get_xml_inner_text.png) | ![Get XML Inner Text in Grasshopper 2](component-images/gh2/6_get_xml_inner_text.png) |
 
 ### Inputs
 
@@ -184,7 +194,9 @@ Gets all direct child nodes of an XML element.
 
 **Abbreviation:** `XMLCHILDREN`
 
-![Get XML Child Nodes](component-images/6_get_xml_child_nodes.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Child Nodes in Grasshopper 1](component-images/gh1/6_get_xml_child_nodes.png) | ![Get XML Child Nodes in Grasshopper 2](component-images/gh2/6_get_xml_child_nodes.png) |
 
 ### Inputs
 
@@ -217,7 +229,9 @@ Gets the value of a specific attribute from an XML element.
 
 **Abbreviation:** `XMLATTR`
 
-![Get XML Attribute Value](component-images/6_get_xml_attribute_value.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Attribute Value in Grasshopper 1](component-images/gh1/6_get_xml_attribute_value.png) | ![Get XML Attribute Value in Grasshopper 2](component-images/gh2/6_get_xml_attribute_value.png) |
 
 ### Inputs
 
@@ -246,7 +260,9 @@ Gets all attributes from an XML element as key-value pairs.
 
 **Abbreviation:** `XMLATTRS`
 
-![Get XML Attributes](component-images/6_get_xml_attributes.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Get XML Attributes in Grasshopper 1](component-images/gh1/6_get_xml_attributes.png) | ![Get XML Attributes in Grasshopper 2](component-images/gh2/6_get_xml_attributes.png) |
 
 ### Inputs
 
@@ -275,7 +291,9 @@ Converts an XML node back to a formatted XML string.
 
 **Abbreviation:** `XML2STR`
 
-![Stringify XML Node](component-images/6_stringify_xml_node.png)
+| Grasshopper 1 | Grasshopper 2 |
+|:---:|:---:|
+| ![Stringify XML Node in Grasshopper 1](component-images/gh1/6_stringify_xml_node.png) | ![Stringify XML Node in Grasshopper 2](component-images/gh2/6_stringify_xml_node.png) |
 
 ### Inputs
 
