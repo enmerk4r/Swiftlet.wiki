@@ -4,7 +4,7 @@
 
 **Swiftlet** is a Grasshopper plugin that lets you interact with web APIs directly from Grasshopper. It is essentially cURL for Grasshopper: a general-purpose HTTP client that also provides server-side capabilities for receiving HTTP requests, WebSocket communication, and implementing MCP (Model Context Protocol) servers.
 
-Swiftlet 0.4.0 works in **Grasshopper 1** (Rhino 8 and Rhino 9) and in **Grasshopper 2** (Rhino 9). On Rhino 9, one install gives you both. New to Grasshopper 2? The [Grasshopper 2](Grasshopper-2) page covers installing, opening your Grasshopper 1 files, and what is different between the two.
+Swiftlet 0.4.0 works in **Grasshopper 1** (Rhino 8 and Rhino 9) and in **Grasshopper 2** (Rhino 9). On Rhino 9, one install gives you both. New to Grasshopper 2? The [GH2](Grasshopper-2) page covers installing, opening your Grasshopper 1 files, and what is different between the two.
 
 The component reference is shared between GH1 and GH2. Windows is verified; Swiftlet inside Rhino for Mac is still awaiting verification.
 
